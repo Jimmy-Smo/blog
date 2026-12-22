@@ -11,7 +11,7 @@ const postSchema = ({ image }: { image: () => z.ZodTypeAny }) =>
 		date: z.coerce.date(),
 		updated: z.coerce.date().optional(),
 		/** 主题: 少而固定, 见 src/lib/posts.ts 的 TOPICS。 */
-		topic: z.enum(['engineering', 'ai', 'business', 'reading']),
+		topic: z.enum(['engineering', 'ai', 'business', 'reading', 'life']),
 		tags: z.array(z.string()).default([]),
 		status: z.enum(['evergreen', 'versioned', 'archived']).default('evergreen'),
 		draft: z.boolean().default(true),
