@@ -1,0 +1,448 @@
+/* ---------------------------------------------------------------------------
+   文章正文排版。
+   必须是全局样式, 不能写回 BlogPost.astro 的 <style>: 正文由 Markdown 经 <slot />
+   传入, 元素上没有 Astro 的 data-astro-cid 属性, 带作用域的 `.prose ul` 一条都匹配不到,
+   而 Tailwind preflight 又清掉了列表圆点和编号, 结果就是列表看起来像散掉的段落。
+  ------------------------------------------------------------------------- */
+.prose {
+	line-height: 1.85;
+}
+.prose > :first-child {
+	margin-top: 0;
+}
+.prose p {
+	margin: 0 0 1.25em;
+	text-wrap: pretty;
+}
+
+/* 分节只靠留白和字号, 不画横线 */
+.prose h2,
+.prose h3,
+.prose h4 {
+	scroll-margin-top: calc(var(--header-h) + 1.5rem);
+	text-wrap: pretty;
+}
+.prose h2 {
+	margin: 3.5rem 0 1rem;
+	font-size: 1.5em;
+	font-weight: 600;
+	line-height: 1.4;
+}
+.prose h3 {
+	margin: 2.5rem 0 0.75rem;
+	font-size: 1.2em;
+	font-weight: 600;
+}
+.prose h4 {
+	margin: 2rem 0 0.5rem;
+}
+.prose h2 + h3 {
+	margin-top: 1.5rem;
+}
+
+/* 链接用正文色加细下划线: 不靠颜色承担语义, 链接多的段落也不会花 */
+.prose a {
+	color: inherit;
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.22em;
+	text-decoration-color: var(--fg-3);
+	transition: text-decoration-color 0.16s ease;
+}
+.prose a:hover {
+	text-decoration-color: currentColor;
+}
+.prose strong {
+	font-weight: 600;
+}
+
+.prose ul,
+.prose ol {
+	margin: 1.25em 0;
+	padding-left: 1.4em;
+}
+.prose ul {
+	list-style: disc;
+}
+.prose ol {
+	list-style: decimal;
+}
+.prose li {
+	margin: 0.5em 0;
+	padding-left: 0.2em;
+}
+.prose li > :is(ul, ol) {
+	margin: 0.5em 0;
+}
+.prose li::marker {
+	color: var(--fg-3);
+	font-variant-numeric: tabular-nums;
+}
+.prose li > p {
+	margin-bottom: 0.5em;
+}
+
+/* 物品清单: 左名称、右说明。由 rehype-item-list 从「加粗名称 + 硬换行」的列表生成 */
+.prose .item-list {
+	margin: 1.75em 0;
+	border-top: 1px solid var(--border);
+}
+.prose .item-list > div {
+	display: grid;
+	grid-template-columns: 12.5rem minmax(0, 1fr);
+	column-gap: 2rem;
+	padding: 1em 0;
+	border-bottom: 1px solid var(--border);
+	font-size: 0.94em;
+	line-height: 1.7;
+}
+.prose .item-list dt {
+	font-weight: 600;
+	text-wrap: balance;
+}
+.prose .item-list dd {
+	margin: 0;
+	color: var(--fg-2);
+	text-wrap: pretty;
+}
+
+.prose blockquote {
+	margin: 1.75em 0;
+	padding: 0 0 0 1.1em;
+	border-left: 2px solid var(--border-2);
+	color: var(--fg-2);
+}
+.prose blockquote p {
+	margin-bottom: 0.5em;
+}
+.prose blockquote > :last-child {
+	margin-bottom: 0;
+}
+.prose hr {
+	border: none;
+	border-top: 1px solid var(--border);
+	margin: 3em 0;
+}
+
+/* 图片与图注 */
+.prose img {
+	border-radius: 8px;
+	max-width: 100%;
+	height: auto;
+}
+.prose figure {
+	margin: 2.25em 0;
+}
+.prose figure img {
+	display: block;
+	margin-inline: auto;
+}
+/* 竖图按栏宽铺开会比一屏还高, 收窄居中, 图和图注能一眼看全 */
+.prose figure.is-portrait img {
+	width: min(100%, 26rem);
+}
+.prose figcaption {
+	margin-top: 0.8em;
+	color: var(--fg-2);
+	font-size: 0.82em;
+	line-height: 1.6;
+	text-align: center;
+}
+
+/* 参考资料: 小字号、悬挂编号 */
+.prose .references {
+	margin-top: 4rem;
+	padding-top: 1.75rem;
+	border-top: 1px solid var(--border);
+	font-size: 0.875rem;
+	line-height: 1.6;
+	color: var(--fg-2);
+	overflow-wrap: anywhere;
+}
+.prose .references > h2 {
+	margin: 0 0 0.75rem;
+	color: var(--fg);
+	font-size: 1em;
+}
+.prose .references > p {
+	margin: 0 0 0.75em;
+}
+.prose .references > ol {
+	margin: 0;
+	padding-left: 1.8em;
+}
+.prose .references li {
+	margin: 0.3em 0;
+}
+.prose .references li p {
+	margin: 0;
+}
+
+/* 行内代码: 与正文同色, 只用淡底区分。侧边距避免紧贴汉字 */
+.prose code {
+	font-family: var(--font-code-stack);
+	font-size: 0.84em;
+	background: var(--code-bg);
+	color: var(--code-fg);
+	padding: 0.14em 0.4em;
+	border-radius: 4px;
+	margin: 0 0.12em;
+	word-break: break-word;
+}
+/* 中文标点挤压 (渐进增强, 不支持的浏览器无副作用) */
+@supports (text-spacing-trim: trim-start) {
+	.prose {
+		text-spacing-trim: trim-start;
+	}
+}
+
+/* ---- 代码块 ----
+   Shiki 双主题变量原样使用; 但背景改绑 --bg-subtle,
+   避免浅色下代码块底色与页面同为白、只靠一条边框存在。 */
+.prose .code-block {
+	position: relative;
+	margin: 1.5em 0;
+	border: 1px solid var(--border);
+	border-radius: 8px;
+	background: var(--bg-subtle);
+	overflow: hidden;
+}
+/* 顶栏: 语言 · 行数, 右侧是图标按钮。比代码再低一档, 不和正文抢注意力 */
+.prose .code-block__bar {
+	display: flex;
+	align-items: center;
+	gap: 0.55rem;
+	height: 2.15rem;
+	padding: 0 0.4rem 0 1rem;
+	border-bottom: 1px solid var(--border);
+	font-family: var(--font-code-stack);
+	font-size: 0.7rem;
+	line-height: 1;
+	color: var(--fg-3);
+	user-select: none;
+}
+.prose .code-block__lang {
+	color: var(--fg-2);
+	font-weight: 600;
+	letter-spacing: 0.04em;
+}
+.prose .code-block__lines::before {
+	content: '·';
+	margin-right: 0.55rem;
+}
+.prose .code-block__btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 1.75rem;
+	height: 1.75rem;
+	padding: 0;
+	border: 0;
+	border-radius: 5px;
+	background: none;
+	color: var(--fg-3);
+	cursor: pointer;
+	transition: background-color 160ms ease, color 160ms ease;
+}
+.prose .code-block__btn:hover {
+	background: color-mix(in oklab, var(--fg) 8%, transparent);
+	color: var(--fg);
+}
+.prose .code-block__wrap {
+	display: none;
+	margin-left: auto;
+}
+.prose .code-block.has-overflow .code-block__wrap,
+.prose .code-block.is-wrapped .code-block__wrap {
+	display: inline-flex;
+}
+.prose .code-block.is-wrapped .code-block__wrap {
+	color: var(--accent-text);
+	background: color-mix(in oklab, var(--accent) 12%, transparent);
+}
+/* 换行按钮不显示时, 复制按钮自己靠右 */
+.prose .code-block__copy {
+	margin-left: auto;
+}
+.prose .code-block.has-overflow .code-block__copy,
+.prose .code-block.is-wrapped .code-block__copy {
+	margin-left: 0;
+}
+.prose .code-block__icon--done {
+	display: none;
+}
+.prose .code-block__copy.is-copied {
+	color: var(--ok);
+}
+.prose .code-block__copy.is-copied .code-block__icon--idle {
+	display: none;
+}
+.prose .code-block__copy.is-copied .code-block__icon--done {
+	display: block;
+}
+/* 没有 JS 时按钮都用不了, 直接不显示; 长代码也保持全部展开 */
+html:not(.js) .prose .code-block__btn,
+html:not(.js) .prose .code-block__expand {
+	display: none;
+}
+
+.prose .code-block pre {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	font-family: var(--font-code-stack);
+	font-size: 0.8125rem; /* 固定 13px, 比 17px 正文小一档, 一行能放下更多代码 */
+	line-height: 1.7;
+	font-variant-ligatures: none; /* 不把 != -> 合成连字, 读者看到的就是要敲的字符 */
+	overflow: visible !important; /* 覆盖 Shiki 内联的 overflow-x:auto, 滚动交给内层 code */
+}
+.prose pre > code {
+	all: unset;
+	display: block;
+	overflow-x: auto;
+	padding: 0.95em 1.15em 1.05em;
+	tab-size: 2;
+	overscroll-behavior-x: contain; /* 横向滑到底不外泄成页面级滑动/返回手势 */
+	/* 左右两侧的滚动提示: 内容溢出时才出现, 纯 background-attachment 实现 */
+	background-image:
+		linear-gradient(to right, var(--bg-subtle), transparent),
+		linear-gradient(to left, var(--bg-subtle), transparent),
+		linear-gradient(to right, var(--edge), transparent),
+		linear-gradient(to left, var(--edge), transparent);
+	background-repeat: no-repeat;
+	background-size:
+		28px 100%,
+		28px 100%,
+		12px 100%,
+		12px 100%;
+	background-position:
+		0 0,
+		100% 0,
+		0 0,
+		100% 0;
+	background-attachment: local, local, scroll, scroll;
+}
+/* 报错、日志这类纯文本默认换行; 其他代码由读者用换行按钮切换 */
+.prose .code-block--wrap pre > code,
+.prose .code-block.is-wrapped pre > code {
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+/* 长代码: 有 JS 时先露出约 14 行, 底部渐隐, 点按钮展开全部 */
+html.js .prose .code-block--long:not(.is-expanded) pre {
+	max-height: calc(1.7em * 14 + 0.95em);
+	overflow: hidden !important;
+}
+html.js .prose .code-block--long:not(.is-expanded) pre::after {
+	content: '';
+	position: absolute;
+	inset: auto 0 0 0;
+	height: 4.5em;
+	background: linear-gradient(to bottom, transparent, var(--bg-subtle));
+	pointer-events: none;
+}
+.prose .code-block--long pre {
+	position: relative;
+}
+.prose .code-block__expand {
+	display: block;
+	width: 100%;
+	padding: 0.6rem 1rem;
+	border: 0;
+	border-top: 1px solid var(--border);
+	background: none;
+	color: var(--accent-text);
+	font-family: var(--font-code-stack);
+	font-size: 0.72rem;
+	cursor: pointer;
+	transition: background-color 160ms ease;
+}
+.prose .code-block__expand:hover {
+	background: color-mix(in oklab, var(--fg) 5%, transparent);
+}
+
+/* 不在 .code-block 里的 pre (例如 mermaid 之外的原始 HTML) 保持一个朴素外观 */
+.prose pre:not(.code-block pre) {
+	margin: 1.5em 0;
+	border: 1px solid var(--border);
+	border-radius: 8px;
+	font-size: 0.84em;
+	line-height: 1.7;
+}
+.astro-code {
+	background-color: var(--bg-subtle) !important;
+	color: var(--shiki-light) !important;
+}
+.astro-code span {
+	color: var(--shiki-light) !important;
+	background-color: transparent !important;
+}
+html[data-theme='dark'] .astro-code,
+html[data-theme='dark'] .astro-code span {
+	color: var(--shiki-dark) !important;
+}
+@media (prefers-color-scheme: dark) {
+	html:not([data-theme]) .astro-code,
+	html:not([data-theme]) .astro-code span {
+		color: var(--shiki-dark) !important;
+	}
+}
+
+/* ---- 表格 ---- */
+.prose table {
+	width: 100%;
+	margin: 1.75em 0;
+	border-collapse: collapse;
+	font-size: 0.88em;
+	line-height: 1.6;
+}
+.prose th,
+.prose td {
+	padding: 0.7em 1.25em 0.7em 0;
+	text-align: left;
+	vertical-align: top;
+}
+.prose :is(th, td):last-child {
+	padding-right: 0;
+}
+.prose th {
+	border-bottom: 1px solid var(--border-2);
+	color: var(--fg-2);
+	font-weight: 500;
+}
+.prose td {
+	border-bottom: 1px solid var(--border);
+	font-variant-numeric: tabular-nums;
+}
+
+/* ---- 手机阅读: 代码块出血到屏幕边缘, 表格放不下时自己横向滚动 ---- */
+@media (max-width: 620px) {
+	.prose .item-list > div {
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: 0.2em;
+	}
+	.prose table {
+		display: block;
+		overflow-x: auto;
+		overscroll-behavior-x: contain;
+	}
+	.prose :is(th, td) {
+		min-width: 6.5em;
+	}
+	.prose .code-block {
+		margin-inline: calc(-1 * var(--gutter));
+		border-inline: none;
+		border-radius: 0;
+	}
+	.prose .code-block pre {
+		font-size: 0.78rem;
+	}
+	.prose .code-block__bar {
+		padding-left: var(--gutter);
+	}
+	.prose pre > code {
+		padding-inline: var(--gutter);
+	}
+}

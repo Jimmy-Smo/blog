@@ -9,6 +9,7 @@ import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
 import { GITHUB_REPO } from '../consts';
 import { SERIES, STATUS_META, TOPICS } from '../lib/posts';
+import '../styles/prose.css';
 import { HTML_LANG, STATUS_META_EN, UI, enPostUrl, zhPostUrl, type Lang } from '../lib/i18n';
 
 type Props = CollectionEntry<'blog'>['data'] & {
@@ -77,23 +78,7 @@ const seriesIndex = seriesMeta && seriesMeta.index !== id && hasSeriesIndex ? se
 						</p>
 						<h1 class="article-title">{title}</h1>
 						<p class="article-lede">{description}</p>
-						{
-							tags.length > 0 && (
-								<div class="article-tags">
-									{tags.map((tag) => (
-										isEn ? (
-											<span class="tag">{tag}</span>
-										) : (
-											<a class="tag" href={`/tags/${tag}/`}>
-												{tag}
-											</a>
-										)
-									))}
-								</div>
-							)
-						}
-
-						{/* 一行元信息: 日期、修订、维护状态。详细说明放到文末, 不挡在正文前面。 */}
+						{/* 一行元信息: 日期、修订、时效状态、标签。「长期维护」是默认状态, 不占版面, 文末有说明。 */}
 						<p class="article-meta">
 							<span>
 								<FormattedDate date={date} lang={lang} />
@@ -105,18 +90,23 @@ const seriesIndex = seriesMeta && seriesMeta.index !== id && hasSeriesIndex ? se
 									</span>
 								)
 							}
-							<span class:list={['article-status', `article-status--${status}`]}>
-								<span class:list={['dot', meta.dot]} aria-hidden="true" />
-								{meta.label}
-							</span>
+							{
+								status !== 'evergreen' && (
+									<span class="article-status">
+										<span class:list={['dot', meta.dot]} aria-hidden="true" />
+										{meta.label}
+									</span>
+								)
+							}
 							{seriesIndex && <a href={`/blog/${seriesIndex.index}/`}>{t.series}{seriesIndex.label}</a>}
 							{altHref && (
 								<a href={altHref} hreflang={isEn ? 'zh-CN' : 'en'} lang={isEn ? 'zh-CN' : 'en'}>
 									{t.translationLink}
 								</a>
 							)}
+							{tags.map((tag) => (isEn ? <span>#{tag}</span> : <a href={`/tags/${tag}/`}>#{tag}</a>))}
 						</p>
-						{meta.staleness && <p class:list={['staleness', `staleness--${status}`]}>{meta.staleness}</p>}
+						{meta.staleness && <p class="staleness">{meta.staleness}</p>}
 						{
 							isEn && hasTranslation && (
 								<p class="staleness translation-note">
@@ -161,23 +151,23 @@ const seriesIndex = seriesMeta && seriesMeta.index !== id && hasSeriesIndex ? se
 					<footer class="article-foot" data-pagefind-ignore>
 						<div class="revision">
 							<p>{meta.revision}</p>
-							<a class="btn" href={sourceUrl} target="_blank" rel="noopener noreferrer">
+							<a href={sourceUrl} target="_blank" rel="noopener noreferrer">
 								{t.viewSource}
 							</a>
 						</div>
 						<nav class="article-nav" aria-label={t.articleNav}>
-							<a class="btn" href={isEn ? '/en/' : '/blog/'}>{t.allPosts}</a>
+							<a href={isEn ? '/en/' : '/blog/'}>{t.allPosts}</a>
 							{seriesIndex && (
-								<a class="btn" href={`/blog/${seriesIndex.index}/`}>{t.seriesIndex}{seriesIndex.label}</a>
+								<a href={`/blog/${seriesIndex.index}/`}>{t.seriesIndex}{seriesIndex.label}</a>
 							)}
 							{isEn ? (
 								altHref && (
-									<a class="btn" href={altHref} lang="zh-CN">
+									<a href={altHref} lang="zh-CN">
 										{t.translationLink}
 									</a>
 								)
 							) : (
-								<a class="btn" href={`/topics/${topic}/`}>{t.morePosts(topicLabel)}</a>
+								<a href={`/topics/${topic}/`}>{t.morePosts(topicLabel)}</a>
 							)}
 						</nav>
 					</footer>
@@ -301,7 +291,7 @@ const seriesIndex = seriesMeta && seriesMeta.index !== id && hasSeriesIndex ? se
 		inset: 0 0 auto 0;
 		height: 2px;
 		z-index: 20;
-		background: var(--accent);
+		background: var(--fg-3);
 		transform-origin: 0 50%;
 		transform: scaleX(0);
 		display: none;
@@ -335,7 +325,7 @@ const seriesIndex = seriesMeta && seriesMeta.index !== id && hasSeriesIndex ? se
 	@media (min-width: 1040px) {
 		.article-layout {
 			grid-template-columns: var(--rail) minmax(0, var(--measure));
-			column-gap: 40px;
+			column-gap: 80px; /* 200 + 80 + 680 = --shell, 目录和正文两侧都与页头对齐 */
 		}
 	}
 
@@ -361,45 +351,35 @@ const seriesIndex = seriesMeta && seriesMeta.index !== id && hasSeriesIndex ? se
 		list-style: none;
 		margin: 0;
 		padding: 0;
-		border-left: 1px solid var(--border);
+	}
+	.toc-list li {
+		margin: 0;
 	}
 	.toc-list a {
 		display: block;
-		padding: 0.3rem 0 0.3rem 0.8rem;
-		margin-left: -1px;
-		border-left: 2px solid transparent;
+		padding: 0.3rem 0;
 		color: var(--fg-2);
 		font-size: 0.8rem;
 		line-height: 1.55;
-		transition:
-			color 0.16s ease,
-			border-color 0.16s ease,
-			background-color 0.16s ease;
+		transition: color 0.16s ease;
 	}
 	.toc-list a:hover {
 		color: var(--fg);
-		border-left-color: var(--border-2);
 		text-decoration: none;
 	}
 	.toc-list .lv3 a {
-		padding-left: 1.6rem;
-		font-size: 0.765rem;
+		padding-left: 0.9rem;
 	}
-	/* 当前小节: scrollspy 脚本切换, 高亮不会变淡只会加深 */
+	/* 当前小节: scrollspy 脚本切换。只变颜色不变字重, 避免长标题高亮时重新折行 */
 	.toc-list a.is-active {
 		color: var(--fg);
-		font-weight: 600;
-		border-left-color: var(--fg);
 	}
 
 	/* ---- 目录 (窄屏折叠, 零 JS) ---- */
 	.toc-inline {
 		display: block;
-		max-width: 24rem;
-		margin: 0 0 2.25rem;
-		border: 1px solid var(--border);
-		border-radius: 8px;
-		background: var(--bg-subtle);
+		margin: 0 0 2.5rem;
+		border-block: 1px solid var(--border);
 	}
 	@media (min-width: 1040px) {
 		.toc-inline {
@@ -412,7 +392,7 @@ const seriesIndex = seriesMeta && seriesMeta.index !== id && hasSeriesIndex ? se
 		gap: 0.6rem;
 		cursor: pointer;
 		list-style: none;
-		padding: 0.8rem 1rem;
+		padding: 0.8rem 0;
 		font-size: 0.85rem;
 		color: var(--fg);
 		min-height: 44px;
@@ -431,20 +411,15 @@ const seriesIndex = seriesMeta && seriesMeta.index !== id && hasSeriesIndex ? se
 	.toc-inline[open] summary::after {
 		content: '–';
 	}
-	.toc-inline summary:hover {
-		background: color-mix(in oklab, var(--bg-subtle) 90%, var(--fg));
-	}
 	.toc-inline summary b {
 		font-weight: 600;
 	}
 	.toc-inline summary span {
 		color: var(--fg-2);
-		font-family: var(--font-mono);
-		font-size: 0.76rem;
-		letter-spacing: 0.04em;
+		font-size: 0.8rem;
 	}
 	.toc-inline .toc-list {
-		margin: 0 1rem 1rem;
+		margin: 0 0 1rem;
 	}
 	/* 行高按指针类型区分: 触屏 44px 可点目标, 鼠标指针下收紧 */
 	.toc-inline .toc-list a {
@@ -460,7 +435,7 @@ const seriesIndex = seriesMeta && seriesMeta.index !== id && hasSeriesIndex ? se
 
 	/* ---- 标题区 ---- */
 	.article-head {
-		margin-bottom: 2rem;
+		margin-bottom: 3.5rem;
 	}
 	.breadcrumb {
 		display: flex;
@@ -479,30 +454,23 @@ const seriesIndex = seriesMeta && seriesMeta.index !== id && hasSeriesIndex ? se
 	}
 	.article-title {
 		font-family: var(--font-kai);
-		font-size: 2rem;
-		font-weight: 700;
-		line-height: 1.4;
-		margin: 0 0 0.8rem;
+		font-size: 2.3rem;
+		font-weight: 400; /* 霞鹜文楷只引入了 regular, 700 是浏览器合成的假粗体 */
+		line-height: 1.35;
+		margin: 0 0 1rem;
 		text-wrap: pretty;
 	}
 	@media (max-width: 620px) {
 		.article-title {
-			font-size: 1.6rem;
+			font-size: 1.8rem;
 		}
 	}
 	.article-lede {
-		font-family: var(--font-kai);
 		margin: 0 0 1.5rem;
 		color: var(--fg-2);
 		font-size: 1.05rem;
 		line-height: 1.85;
 		text-wrap: pretty;
-	}
-	.article-tags {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.5rem;
-		margin-bottom: 1.75rem;
 	}
 	.hero-image {
 		width: 100%;
@@ -520,24 +488,14 @@ const seriesIndex = seriesMeta && seriesMeta.index !== id && hasSeriesIndex ? se
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		gap: 0.3rem 0;
+		gap: 0.3rem 1.25rem;
 		margin: 0;
-		padding-bottom: 1.25rem;
-		border-bottom: 1px solid var(--border);
 		font-size: 0.85rem;
 		color: var(--fg-2);
 		font-variant-numeric: tabular-nums;
 	}
-	.article-meta > * + *::before {
-		content: '·';
-		margin: 0 0.6em;
-		color: var(--fg-3);
-	}
 	.article-meta a {
 		color: var(--fg-2);
-		text-decoration: underline;
-		text-underline-offset: 3px;
-		text-decoration-color: var(--border-2);
 	}
 	.article-meta a:hover {
 		color: var(--fg);
@@ -547,24 +505,16 @@ const seriesIndex = seriesMeta && seriesMeta.index !== id && hasSeriesIndex ? se
 		align-items: center;
 		gap: 0.4em;
 	}
-	.article-status--versioned {
-		color: var(--warn);
-	}
 	.staleness {
-		margin: 1rem 0 0;
-		padding: 0.65rem 0.85rem;
-		border-radius: 6px;
-		background: var(--bg-subtle);
+		margin: 0.6rem 0 0;
 		color: var(--fg-2);
-		font-size: 0.82rem;
+		font-size: 0.85rem;
 		line-height: 1.65;
 	}
-	/* 楷体只为中文准备, 英文版标题和导语回到无衬线 */
-	html[lang='en'] .article-title,
-	html[lang='en'] .article-lede {
-		font-family: var(--font-sans);
-	}
+	/* 楷体只为中文准备, 英文版标题回到无衬线 */
 	html[lang='en'] .article-title {
+		font-family: var(--font-sans);
+		font-weight: 600;
 		letter-spacing: -0.01em;
 	}
 	.translation-note a {
@@ -572,527 +522,45 @@ const seriesIndex = seriesMeta && seriesMeta.index !== id && hasSeriesIndex ? se
 		text-decoration: underline;
 		text-underline-offset: 3px;
 	}
-	.staleness--versioned {
-		color: var(--warn);
-		background: color-mix(in oklab, var(--warn) 10%, var(--bg));
-	}
-
-	/* ---- 正文 ---- */
-	.prose {
-		line-height: 1.85;
-		padding-top: 2rem;
-	}
-	.prose > :first-child {
-		margin-top: 0;
-	}
-	/* 首个 h2 紧跟元信息行, 去掉分隔线, 避免两条横线叠在一起 */
-	.prose > h2:first-child {
-		border-top: none;
-		padding-top: 0;
-	}
-	.prose p {
-		margin: 0 0 1.25em;
-		text-wrap: pretty;
-	}
-	.prose h2,
-	.prose h3 {
-		scroll-margin-top: calc(var(--header-h) + 1.5rem);
-		position: relative;
-	}
-	/* 标题阶梯: h2 提到 ~24px (长文分节的骨架), h3 与正文拉开到 ~20px */
-	.prose h2 {
-		margin: 3rem 0 1rem;
-		padding-top: 1.25rem;
-		border-top: 1px solid var(--border);
-		font-size: 1.45em;
-		font-weight: 600;
-		line-height: 1.4;
-	}
-	.prose h3 {
-		margin: 2.25rem 0 0.7rem;
-		font-size: 1.18em;
-		font-weight: 600;
-	}
-	/* 单栏书目: 小字号、悬挂编号, 标题下方的细线区分正文。 */
-	.prose :global(.references) {
-		margin-top: 2.5rem;
-		font-size: 0.875rem;
-		font-weight: 400;
-		line-height: 1.55;
-		color: var(--fg-2);
-		overflow-wrap: anywhere;
-	}
-	.prose :global(.references > h2) {
-		margin: 0 0 0.65rem;
-		padding: 0 0 0.45rem;
-		border-top: 0;
-		border-bottom: 1px solid var(--border);
-		font-size: 1em;
-		font-weight: 600;
-		line-height: 1.4;
-		scroll-margin-top: calc(var(--header-h) + 4rem);
-	}
-	.prose :global(.references > p) {
-		margin: 0 0 0.75em;
-		color: var(--fg-2);
-	}
-	.prose :global(.references > ol) {
-		list-style: decimal outside;
-		margin: 0;
-		padding-left: 1.8em;
-	}
-	.prose :global(.references li) {
-		margin: 0.25em 0;
-		padding-left: 0.2em;
-	}
-	.prose :global(.references li::marker) {
-		color: var(--fg-2);
-		font-variant-numeric: tabular-nums;
-	}
-	.prose :global(.references li p) {
-		margin: 0;
-	}
-	.prose :global(.references a) {
-		color: var(--accent-text);
-		text-decoration: underline;
-		text-decoration-thickness: 1px;
-		text-underline-offset: 2px;
-		text-decoration-color: color-mix(in oklab, var(--accent-text) 30%, transparent);
-	}
-	.prose :global(.references a:hover) {
-		text-decoration-color: currentColor;
-	}
-	/* 命中锚点时给标题一个位置确认标记 */
-	.prose :is(h2, h3):target::before {
-		content: '';
-		position: absolute;
-		margin-left: -0.85rem;
-		margin-top: 0.55em;
-		width: 3px;
-		height: 1.1em;
-		border-radius: 2px;
-		background: var(--fg-3);
-	}
-
-	/* 长文里的链接默认带下划线: 不靠颜色单独承担语义 */
-	.prose a {
-		color: var(--accent-text);
-		text-decoration: underline;
-		text-decoration-thickness: 1px;
-		text-underline-offset: 3px;
-		text-decoration-color: color-mix(in oklab, var(--accent-text) 40%, transparent);
-	}
-	.prose a:hover {
-		text-decoration-color: currentColor;
-	}
-	.prose strong {
-		font-weight: 700;
-	}
-	.prose ul,
-	.prose ol {
-		margin: 1.15em 0;
-		padding-left: 1.6em;
-	}
-	.prose ul {
-		list-style: disc;
-	}
-	.prose ol {
-		list-style: decimal;
-	}
-	.prose li {
-		margin: 0.45em 0;
-	}
-	.prose li::marker {
-		color: var(--fg-3);
-	}
-	.prose li > p {
-		margin-bottom: 0.5em;
-	}
-	.prose blockquote {
-		font-family: var(--font-kai);
-		margin: 1.5em 0;
-		padding: 0.1em 0 0.1em 1em;
-		border-left: 3px solid var(--border-2);
-		color: var(--fg-2);
-	}
-	.prose blockquote p {
-		margin-bottom: 0.5em;
-	}
-	.prose hr {
-		border: none;
-		border-top: 1px solid var(--border);
-		margin: 2.5em 0;
-	}
-	.prose img {
-		border-radius: 6px;
-		max-width: 100%;
-		height: auto;
-	}
-
-	/* 中西混排: 行内代码给出侧边距, 否则会紧贴汉字 */
-	.prose :global(code) {
-		font-family: var(--font-code-stack);
-		font-size: 0.84em;
-		background: var(--code-bg);
-		color: var(--code-fg);
-		padding: 0.12em 0.4em;
-		border-radius: 3px;
-		margin: 0 0.12em;
-		word-break: break-word;
-	}
-	/* 中文标点挤压 (渐进增强, 不支持的浏览器无副作用) */
-	@supports (text-spacing-trim: trim-start) {
-		.prose {
-			text-spacing-trim: trim-start;
-		}
-	}
-
-	/* ---- 代码块 ----
-	   Shiki 双主题变量原样使用; 但背景改绑 --bg-subtle,
-	   避免浅色下代码块底色与页面同为白、只靠一条边框存在。 */
-	.prose :global(.code-block) {
-		position: relative;
-		margin: 1.5em 0;
-		border: 1px solid var(--border);
-		border-radius: 8px;
-		background: var(--bg-subtle);
-		overflow: hidden;
-	}
-	/* 顶栏: 语言 · 行数, 右侧是图标按钮。比代码再低一档, 不和正文抢注意力 */
-	.prose :global(.code-block__bar) {
-		display: flex;
-		align-items: center;
-		gap: 0.55rem;
-		height: 2.15rem;
-		padding: 0 0.4rem 0 1rem;
-		border-bottom: 1px solid var(--border);
-		font-family: var(--font-code-stack);
-		font-size: 0.7rem;
-		line-height: 1;
-		color: var(--fg-3);
-		user-select: none;
-	}
-	.prose :global(.code-block__lang) {
-		color: var(--fg-2);
-		font-weight: 600;
-		letter-spacing: 0.04em;
-	}
-	.prose :global(.code-block__lines::before) {
-		content: '·';
-		margin-right: 0.55rem;
-	}
-	.prose :global(.code-block__btn) {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		width: 1.75rem;
-		height: 1.75rem;
-		padding: 0;
-		border: 0;
-		border-radius: 5px;
-		background: none;
-		color: var(--fg-3);
-		cursor: pointer;
-		transition: background-color 160ms ease, color 160ms ease;
-	}
-	.prose :global(.code-block__btn:hover) {
-		background: color-mix(in oklab, var(--fg) 8%, transparent);
-		color: var(--fg);
-	}
-	.prose :global(.code-block__wrap) {
-		display: none;
-		margin-left: auto;
-	}
-	.prose :global(.code-block.has-overflow .code-block__wrap),
-	.prose :global(.code-block.is-wrapped .code-block__wrap) {
-		display: inline-flex;
-	}
-	.prose :global(.code-block.is-wrapped .code-block__wrap) {
-		color: var(--accent-text);
-		background: color-mix(in oklab, var(--accent) 12%, transparent);
-	}
-	/* 换行按钮不显示时, 复制按钮自己靠右 */
-	.prose :global(.code-block__copy) {
-		margin-left: auto;
-	}
-	.prose :global(.code-block.has-overflow .code-block__copy),
-	.prose :global(.code-block.is-wrapped .code-block__copy) {
-		margin-left: 0;
-	}
-	.prose :global(.code-block__icon--done) {
-		display: none;
-	}
-	.prose :global(.code-block__copy.is-copied) {
-		color: var(--ok);
-	}
-	.prose :global(.code-block__copy.is-copied .code-block__icon--idle) {
-		display: none;
-	}
-	.prose :global(.code-block__copy.is-copied .code-block__icon--done) {
-		display: block;
-	}
-	/* 没有 JS 时按钮都用不了, 直接不显示; 长代码也保持全部展开 */
-	:global(html:not(.js)) .prose :global(.code-block__btn),
-	:global(html:not(.js)) .prose :global(.code-block__expand) {
-		display: none;
-	}
-
-	.prose :global(.code-block pre) {
-		margin: 0;
-		padding: 0;
-		border: 0;
-		border-radius: 0;
-		font-family: var(--font-code-stack);
-		font-size: 0.8125rem; /* 固定 13px, 比 17px 正文小一档, 一行能放下更多代码 */
-		line-height: 1.7;
-		font-variant-ligatures: none; /* 不把 != -> 合成连字, 读者看到的就是要敲的字符 */
-		overflow: visible !important; /* 覆盖 Shiki 内联的 overflow-x:auto, 滚动交给内层 code */
-	}
-	.prose :global(pre > code) {
-		all: unset;
-		display: block;
-		overflow-x: auto;
-		padding: 0.95em 1.15em 1.05em;
-		tab-size: 2;
-		overscroll-behavior-x: contain; /* 横向滑到底不外泄成页面级滑动/返回手势 */
-		/* 左右两侧的滚动提示: 内容溢出时才出现, 纯 background-attachment 实现 */
-		background-image:
-			linear-gradient(to right, var(--bg-subtle), transparent),
-			linear-gradient(to left, var(--bg-subtle), transparent),
-			linear-gradient(to right, var(--edge), transparent),
-			linear-gradient(to left, var(--edge), transparent);
-		background-repeat: no-repeat;
-		background-size:
-			28px 100%,
-			28px 100%,
-			12px 100%,
-			12px 100%;
-		background-position:
-			0 0,
-			100% 0,
-			0 0,
-			100% 0;
-		background-attachment: local, local, scroll, scroll;
-	}
-	/* 报错、日志这类纯文本默认换行; 其他代码由读者用换行按钮切换 */
-	.prose :global(.code-block--wrap pre > code),
-	.prose :global(.code-block.is-wrapped pre > code) {
-		white-space: pre-wrap;
-		overflow-wrap: anywhere;
-	}
-
-	/* 长代码: 有 JS 时先露出约 14 行, 底部渐隐, 点按钮展开全部 */
-	:global(html.js) .prose :global(.code-block--long:not(.is-expanded) pre) {
-		max-height: calc(1.7em * 14 + 0.95em);
-		overflow: hidden !important;
-	}
-	:global(html.js) .prose :global(.code-block--long:not(.is-expanded) pre::after) {
-		content: '';
-		position: absolute;
-		inset: auto 0 0 0;
-		height: 4.5em;
-		background: linear-gradient(to bottom, transparent, var(--bg-subtle));
-		pointer-events: none;
-	}
-	.prose :global(.code-block--long pre) {
-		position: relative;
-	}
-	.prose :global(.code-block__expand) {
-		display: block;
-		width: 100%;
-		padding: 0.6rem 1rem;
-		border: 0;
-		border-top: 1px solid var(--border);
-		background: none;
-		color: var(--accent-text);
-		font-family: var(--font-code-stack);
-		font-size: 0.72rem;
-		cursor: pointer;
-		transition: background-color 160ms ease;
-	}
-	.prose :global(.code-block__expand:hover) {
-		background: color-mix(in oklab, var(--fg) 5%, transparent);
-	}
-
-	/* 不在 .code-block 里的 pre (例如 mermaid 之外的原始 HTML) 保持一个朴素外观 */
-	.prose :global(pre:not(.code-block pre)) {
-		margin: 1.5em 0;
-		border: 1px solid var(--border);
-		border-radius: 8px;
-		font-size: 0.84em;
-		line-height: 1.7;
-	}
-	:global(.astro-code) {
-		background-color: var(--bg-subtle) !important;
-		color: var(--shiki-light) !important;
-	}
-	:global(.astro-code span) {
-		color: var(--shiki-light) !important;
-		background-color: transparent !important;
-	}
-	:global(html[data-theme='dark'] .astro-code),
-	:global(html[data-theme='dark'] .astro-code span) {
-		color: var(--shiki-dark) !important;
-	}
-	@media (prefers-color-scheme: dark) {
-		:global(html:not([data-theme]) .astro-code),
-		:global(html:not([data-theme]) .astro-code span) {
-			color: var(--shiki-dark) !important;
-		}
-	}
-
-	/* ---- 表格 ---- */
-	.prose table {
-		width: 100%;
-		margin: 1.75em 0;
-		border-collapse: collapse;
-		font-size: 0.88em;
-		line-height: 1.6;
-	}
-	.prose caption {
-		caption-side: top;
-		text-align: left;
-		padding-bottom: 0.6em;
-		color: var(--fg-2);
-		font-family: var(--font-mono);
-		font-size: 0.8em;
-		letter-spacing: 0.02em;
-	}
-	.prose th {
-		text-align: left;
-		padding: 0.55em 0.7em;
-		border-bottom: 1px solid var(--border-2);
-		font-weight: 600;
-		color: var(--fg);
-		white-space: nowrap;
-	}
-	.prose td {
-		padding: 0.6em 0.7em;
-		border-bottom: 1px solid var(--border);
-		color: var(--fg-2);
-		vertical-align: top;
-		font-variant-numeric: tabular-nums;
-	}
-	.prose tbody tr:hover td {
-		background: var(--bg-subtle);
-	}
-	.prose td code {
-		white-space: nowrap;
-	}
-
-	/* 窄屏: 表格自己变成横向滚动容器, 首列吸附, 不做无意义的挤压 */
-	@media (max-width: 860px) {
-		.prose table {
-			display: block;
-			width: max-content;
-			min-width: 100%;
-			max-width: 100%;
-			overflow-x: auto;
-			overscroll-behavior-x: contain;
-			background-image:
-				linear-gradient(to right, var(--bg), transparent),
-				linear-gradient(to left, var(--bg), transparent),
-				linear-gradient(to right, var(--edge), transparent),
-				linear-gradient(to left, var(--edge), transparent);
-			background-repeat: no-repeat;
-			background-size:
-				24px 100%,
-				24px 100%,
-				12px 100%,
-				12px 100%;
-			background-position:
-				0 0,
-				100% 0,
-				0 0,
-				100% 0;
-			background-attachment: local, local, scroll, scroll;
-		}
-		.prose thead th:first-child,
-		.prose tbody td:first-child {
-			position: sticky;
-			left: 0;
-			z-index: 1;
-			background: var(--bg);
-			border-right: 1px solid var(--border);
-		}
-		.prose tbody tr:hover td:first-child {
-			background: var(--bg-subtle);
-		}
-		.prose td,
-		.prose th {
-			white-space: nowrap;
-		}
-		.prose td:not(:first-child) {
-			white-space: normal;
-			min-width: 15em;
-		}
-	}
 
 	/* ---- 文末 ---- */
 	.article-foot {
-		margin-top: 3.5rem;
+		margin-top: 4.5rem;
 		padding-top: 1.75rem;
 		border-top: 1px solid var(--border);
 	}
 	.revision {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: 0.6rem 1rem;
-		padding: 1rem 1.15rem;
-		border: 1px solid var(--border);
-		border-radius: 8px;
 		color: var(--fg-2);
 		font-size: 0.86rem;
 		line-height: 1.7;
 	}
 	.revision p {
-		margin: 0;
-		flex: 1 1 20rem;
+		margin: 0 0 0.4rem;
 		text-wrap: pretty;
+	}
+	.revision a {
+		color: inherit;
+		text-decoration: underline;
+		text-underline-offset: 0.22em;
+		text-decoration-color: var(--fg-3);
+	}
+	.revision a:hover {
+		color: var(--fg);
 	}
 	.article-nav {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.75rem;
-		margin-top: 1.5rem;
+		gap: 0.6rem 1.75rem;
+		margin-top: 1.75rem;
+		font-size: 0.92rem;
+	}
+	.article-nav a {
+		color: var(--fg);
 	}
 
-	/* ---- 手机阅读: 代码块与表格出血到屏幕边缘 ---- */
 	@media (max-width: 620px) {
 		.article-layout {
-			padding-top: 2rem;
-		}
-		/* 窄屏头部折成两行, 锚点跳转要多让出一行的高度 */
-		.prose h2,
-		.prose h3 {
-			scroll-margin-top: calc(var(--header-h) + 3.75rem);
-		}
-		.prose :global(.code-block) {
-			margin-inline: calc(-1 * var(--gutter));
-			border-inline: none;
-			border-radius: 0;
-		}
-		.prose :global(.code-block pre) {
-			font-size: 0.78rem;
-		}
-		.prose :global(.code-block__bar) {
-			padding-left: var(--gutter);
-		}
-		.prose :global(pre > code) {
-			padding-inline: var(--gutter);
-		}
-		.prose table {
-			margin-inline: calc(-1 * var(--gutter));
-			min-width: calc(100% + 2 * var(--gutter));
-			max-width: calc(100% + 2 * var(--gutter));
-		}
-		.prose caption {
-			padding-left: var(--gutter);
-		}
-		.prose thead th:first-child,
-		.prose tbody td:first-child {
-			padding-left: var(--gutter);
+			padding-top: 1.5rem;
 		}
 	}
 </style>

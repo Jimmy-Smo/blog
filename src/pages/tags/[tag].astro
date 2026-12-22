@@ -40,10 +40,12 @@ const iso = formatPostDate;
 								<a class="entry" href={`/blog/${post.id}/`}>
 									<div class="entry-stamp">
 										<b>{iso(post.data.date)}</b>
-										<span class="entry-status">
-											<span class:list={['dot', meta.dot]} aria-hidden="true" />
-											{meta.label}
-										</span>
+										{post.data.status !== 'evergreen' && (
+											<span class="entry-status">
+												<span class:list={['dot', meta.dot]} aria-hidden="true" />
+												{meta.label}
+											</span>
+										)}
 									</div>
 									<div class="entry-body">
 										<h3 class="entry-title">{post.data.title}</h3>
@@ -84,14 +86,13 @@ const iso = formatPostDate;
 	}
 	.tag-title {
 		font-family: var(--font-kai);
-		font-size: 1.75rem;
-		font-weight: 700;
+		font-size: 2rem;
+		font-weight: 400;
 		margin: 0 0 0.2rem;
 	}
 	.count {
 		margin: 0 0 2rem;
 		color: var(--fg-2);
 		font-size: 0.85rem;
-		font-family: var(--font-mono);
 	}
 </style>

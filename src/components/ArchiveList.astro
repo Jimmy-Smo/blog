@@ -1,6 +1,6 @@
 ---
 import { formatPostDate } from '../lib/post-dates.mjs';
-import { groupByYear, type Post } from '../lib/posts';
+import { groupByYear, TOPICS, type Post } from '../lib/posts';
 
 interface Props {
 	posts: Post[];
@@ -10,7 +10,6 @@ const { posts } = Astro.props;
 const years = groupByYear(posts);
 const splitByYear = years.length > 1;
 
-const ym = (d: Date) => formatPostDate(d).slice(0, 7);
 ---
 
 {
@@ -25,12 +24,10 @@ const ym = (d: Date) => formatPostDate(d).slice(0, 7);
 				{items.map((post) => (
 					<li>
 						<a class="row" href={`/blog/${post.id}/`}>
-							<span class="row-main">
-								<span class="title">{post.data.title}</span>
-								<span class="desc">{post.data.description}</span>
-							</span>
+							<span class="title">{post.data.title}</span>
+							<span class="row-topic">{TOPICS[post.data.topic].label}</span>
 							<time class="row-date" datetime={post.data.date.toISOString()}>
-								{ym(post.data.date)}
+								{formatPostDate(post.data.date)}
 							</time>
 						</a>
 					</li>
@@ -41,78 +38,65 @@ const ym = (d: Date) => formatPostDate(d).slice(0, 7);
 }
 
 <style>
+	/* 目录式列表: 一行一篇, 只留标题、主题、日期。摘要在首页和主题页才出现 */
 	.year-block + .year-block {
-		margin-top: 2.4em;
+		margin-top: 2.5rem;
 	}
 	.year {
 		margin: 0 0 0.3em;
-		font-size: 0.8em;
+		font-size: 0.85rem;
 		font-weight: 600;
-		letter-spacing: 0.06em;
-		color: var(--fg-3);
-		font-family: var(--font-mono);
+		color: var(--fg-2);
 		font-variant-numeric: tabular-nums;
 	}
 	.post-list {
 		list-style: none;
 		margin: 0;
 		padding: 0;
+		border-top: 1px solid var(--border);
 	}
 	.post-list li {
+		margin: 0;
 		border-bottom: 1px solid var(--border);
 	}
-	.post-list li:last-child {
-		border-bottom: none;
-	}
 	.row {
-		display: flex;
-		justify-content: space-between;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 6.5rem auto;
+		column-gap: 2rem;
 		align-items: baseline;
-		gap: 1.5em;
-		padding: 0.9em 0.25em;
-		text-decoration: none;
-	}
-	.row-main {
-		display: flex;
-		flex-direction: column;
-		min-width: 0;
+		padding: 0.72rem 0;
+		color: var(--fg-2);
+		font-size: 0.82rem;
 	}
 	.title {
 		color: var(--fg);
+		font-size: 1rem;
 		font-weight: 500;
-		line-height: 1.5;
-	}
-	.desc {
-		color: var(--fg-3);
-		font-size: 0.85em;
-		line-height: 1.6;
-		margin-top: 0.1em;
-		display: -webkit-box;
-		-webkit-line-clamp: 1;
-		-webkit-box-orient: vertical;
-		overflow: hidden;
+		line-height: 1.55;
+		text-wrap: pretty;
 	}
 	.row-date {
-		flex-shrink: 0;
-		font-family: var(--font-mono);
-		font-size: 0.8em;
-		color: var(--fg-3);
 		font-variant-numeric: tabular-nums;
 	}
+	.row:hover {
+		text-decoration: none;
+	}
 	.row:hover .title {
-		color: var(--accent);
+		text-decoration: underline;
+		text-decoration-color: var(--fg-3);
+		text-underline-offset: 0.25em;
 	}
 	.empty {
-		color: var(--fg-3);
+		color: var(--fg-2);
 	}
 	@media (max-width: 620px) {
 		.row {
-			flex-direction: column;
-			align-items: stretch;
-			gap: 0.35em;
+			grid-template-columns: auto minmax(0, 1fr);
+			gap: 0.15rem 0.85rem;
+			padding: 0.85rem 0;
 		}
-		.row-date {
-			order: -1;
+		.title {
+			grid-column: 1 / -1;
 		}
 	}
 </style>
