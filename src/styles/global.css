@@ -10,7 +10,7 @@
   ------------------------------------------------------------------------- */
 :root {
 	--shell: 960px;
-	--measure: 640px;
+	--measure: 680px;
 	--rail: 200px;
 	--gutter: 1.25rem;
 	--header-h: 3.6rem;
@@ -24,9 +24,9 @@
 	--border: #2d313817;
 	--border-2: #2d31382b;
 	--accent: #2383e2;
-	--code-bg: #46505e1f;
-	/* 行内代码用冷绯红, 与蓝灰底同族 */
-	--code-fg: #c7254e;
+	--code-bg: #46505e17;
+	/* 行内代码与正文同色: 技术文里行内代码很密, 上色会把段落切碎 */
+	--code-fg: var(--fg);
 
 	/* 语义色: 只用于「时效性」这一件事 */
 	--ok: #2f7d51;
@@ -38,9 +38,9 @@
 	   填充、进度条、focus ring 仍用原始 --accent。 */
 	--accent-text: color-mix(in oklab, var(--accent) 82%, var(--fg));
 
-	/* Atkinson 只覆盖拉丁字符, 中文回落到系统字体 */
+	/* 拉丁和中文都用系统字体 (SF Pro + 苹方 / Segoe UI + 雅黑), 字重和基线天然一致 */
 	--font-sans:
-		var(--font-atkinson), -apple-system, BlinkMacSystemFont, 'Segoe UI',
+		-apple-system, BlinkMacSystemFont, 'Segoe UI',
 		'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
 	--font-mono:
 		ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
@@ -48,7 +48,7 @@
 	--font-code-stack:
 		var(--font-code), 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, 'PingFang SC',
 		'Microsoft YaHei', monospace;
-	/* 楷体栈用于标题/导语/引用: 霞鹜文楷 (SIL OFL) 由 BaseHead 引入, 分块加载;
+	/* 楷体栈用于文章标题和首页导语: 霞鹜文楷 (SIL OFL) 由 BaseHead 引入, 分块加载;
 	   缺字/未加载时回落系统楷体。 */
 	--font-kai: 'LXGW WenKai', 'Kaiti SC', 'KaiTi', 'STKaiti', serif;
 }
@@ -63,7 +63,6 @@ html[data-theme='dark'] {
 	--border-2: #e8ebf025;
 	--accent: #529cca;
 	--code-bg: #e8ebf01a;
-	--code-fg: #f09aac;
 	--ok: #6cbb8b;
 	--warn: #d4a343;
 	--edge: #00000059;
@@ -79,8 +78,7 @@ html[data-theme='dark'] {
 		--border-2: #e8ebf025;
 		--accent: #529cca;
 		--code-bg: #e8ebf01a;
-		--code-fg: #f09aac;
-		--ok: #6cbb8b;
+			--ok: #6cbb8b;
 		--warn: #d4a343;
 		--edge: #00000059;
 	}
@@ -326,12 +324,9 @@ main {
 	font-variant-numeric: tabular-nums;
 }
 
-/* 小号全大写标签: 0.12em 字距, 低于 0.06em 会挤成一团 */
+/* 区块小标题: 中文没有大小写, 等宽加宽字距只会显得松散, 用正文字体即可 */
 .eyebrow {
-	font-family: var(--font-mono);
-	font-size: 0.72rem;
-	letter-spacing: 0.12em;
-	text-transform: uppercase;
+	font-size: 0.85rem;
 	color: var(--fg-2);
 	font-weight: 500;
 }
@@ -412,28 +407,6 @@ main {
 	background: var(--fg-3);
 }
 
-.tag {
-	display: inline-flex;
-	align-items: center;
-	padding: 0.2em 0.65em;
-	border-radius: 5px;
-	border: 1px solid var(--border-2);
-	background: var(--bg);
-	font-family: var(--font-mono);
-	font-size: 0.76rem;
-	color: var(--fg-2);
-	transition:
-		background-color 0.16s ease,
-		border-color 0.16s ease,
-		color 0.16s ease;
-}
-.tag:hover {
-	background: var(--bg-subtle);
-	border-color: var(--fg-3);
-	color: var(--fg);
-	text-decoration: none;
-}
-
 /* ---------------------------------------------------------------------------
    文章条目列表: 首页与标签页共用。日期是一列独立的时间轴。
   ------------------------------------------------------------------------- */
@@ -460,24 +433,16 @@ main {
 	background: var(--bg-subtle);
 	text-decoration: none;
 }
-/* 标题 1.19rem/600 属于「大号文本」, 强调色在此处仍满足 3:1;
-   更小的字号上一律不用强调色着色, 改用下划线。 */
-.entry:hover .entry-title {
-	color: var(--accent);
-}
 .entry-stamp {
-	font-family: var(--font-mono);
 	font-variant-numeric: tabular-nums;
-	font-size: 0.76rem;
+	font-size: 0.82rem;
 	color: var(--fg-2);
 	line-height: 1.9;
 	padding-top: 0.15rem;
 }
 .entry-stamp b {
 	display: block;
-	font-weight: 500;
-	color: var(--fg);
-	letter-spacing: 0.02em;
+	font-weight: 400;
 }
 .entry-body {
 	min-width: 0;
@@ -501,35 +466,14 @@ main {
 .entry-tags {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 0.5rem;
-	margin-top: 0.85rem;
-	font-family: var(--font-mono);
-	font-size: 0.76rem;
+	gap: 0.25rem 0.85rem;
+	margin-top: 0.6rem;
+	font-size: 0.8rem;
 	color: var(--fg-2);
-	letter-spacing: 0.02em;
 }
-/* 主题排在标签前面, 用正文字体和更重的字重区分出层级 */
+/* 主题排在标签前面, 颜色深一档 */
 .entry-tags .entry-topic {
-	font-family: var(--font-sans);
-	font-weight: 600;
 	color: var(--fg);
-	letter-spacing: 0;
-}
-/* 头条: 多给一段真实正文摘录, 让读者判断文风 */
-.entry--lead {
-	padding-top: 1.6rem;
-}
-.entry--lead .entry-title {
-	font-size: 1.38rem;
-	line-height: 1.45;
-}
-.entry-excerpt {
-	margin: 1rem 0 0;
-	padding: 0.1em 0 0.1em 1rem;
-	border-left: 2px solid var(--border-2);
-	color: var(--fg-2);
-	font-size: 0.9rem;
-	line-height: 1.8;
 }
 .entry-status {
 	display: inline-flex;
@@ -710,14 +654,18 @@ html[data-theme='dark'] .theme-toggle .icon-sun {
 		justify-content: center;
 	}
 }
-/* 窄屏头部允许折行。取消 ml:auto, 避免第二行导航被挤到右侧。 */
+/* 窄屏头部仍允许折行, 兜底极窄的屏幕。 */
 @media (max-width: 620px) {
 	.site-header nav {
 		gap: 0.4rem 0.8rem;
 		padding: 0.7em 0;
 	}
-	.internal-links {
-		margin-left: 0;
+	/* 社交图标在页脚都有, 窄屏让位给导航, 整个头部收成一行 */
+	.icon-links .icon-social {
+		display: none;
+	}
+	.internal-links a {
+		padding-inline: 0.45em;
 	}
 }
 

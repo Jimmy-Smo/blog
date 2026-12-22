@@ -1,0 +1,97 @@
+---
+import { collectTopics, TOPICS, type Post, type Topic } from '../lib/posts';
+
+interface Props {
+	title: string;
+	note: string;
+	/** 全部已发布文章: 只为有文章的主题生成导航项。 */
+	posts: Post[];
+	/** 当前主题; 不传表示「全部文章」。 */
+	current?: Topic;
+}
+
+// 全部文章页和主题页共用的页头。标题、说明、导航三行位置固定,
+// 在主题之间切换时只有列表在变。每一项都是普通链接, 不依赖 JS。
+const { title, note, posts, current } = Astro.props;
+const items = [
+	{ href: '/blog/', label: '全部', active: !current },
+	...collectTopics(posts).map(({ topic }) => ({
+		href: `/topics/${topic}/`,
+		label: TOPICS[topic].label,
+		active: topic === current,
+	})),
+];
+---
+
+<h1 class="list-title">{title}</h1>
+<p class="list-note">{note}</p>
+<nav class="topic-nav" aria-label="按主题浏览">
+	{
+		items.map(({ href, label, active }) => (
+			<a href={href} aria-current={active ? 'page' : undefined}>
+				{label}
+			</a>
+		))
+	}
+</nav>
+
+<style>
+	.list-title {
+		margin: 0 0 0.3rem;
+		font-family: var(--font-kai);
+		font-size: 2.3rem;
+		font-weight: 400;
+		line-height: 1.35;
+	}
+	.list-note {
+		margin: 0;
+		color: var(--fg-2);
+		font-size: 0.88rem;
+	}
+	.topic-nav {
+		display: flex;
+		gap: 1.6rem;
+		margin: 2rem 0 1rem;
+		overflow-x: auto; /* 窄屏横向滑动, 不折行 */
+		scrollbar-width: none;
+		white-space: nowrap;
+	}
+	.topic-nav a {
+		padding: 0.4rem 0;
+		color: var(--fg-2);
+		font-size: 1.05rem;
+		transition: color 0.16s ease;
+	}
+	.topic-nav a:hover {
+		color: var(--fg);
+		text-decoration: none;
+	}
+	.topic-nav a[aria-current] {
+		color: var(--fg);
+		font-weight: 600;
+	}
+	.topic-nav a:focus-visible {
+		outline-offset: -2px; /* 滚动容器会裁掉外扩的焦点框 */
+	}
+	@media (max-width: 620px) {
+		.list-title {
+			font-size: 1.8rem;
+		}
+		.topic-nav {
+			gap: 0.85rem; /* 390px 宽下六项刚好全部露出 */
+			margin-top: 1.5rem;
+			margin-inline: calc(-1 * var(--gutter));
+			padding-inline: var(--gutter);
+		}
+		.topic-nav a {
+			font-size: 0.95rem;
+		}
+	}
+	@media (pointer: coarse) {
+		.topic-nav a {
+			display: inline-flex;
+			align-items: center;
+			min-height: 44px;
+		}
+	}
+</style>

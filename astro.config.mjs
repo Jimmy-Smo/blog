@@ -9,6 +9,7 @@ import pagefind from 'astro-pagefind';
 
 import tailwindcss from '@tailwindcss/vite';
 import rehypeCodeFold from './src/plugins/rehype-code-fold.mjs';
+import rehypeItemList from './src/plugins/rehype-item-list.mjs';
 import rehypeProseImages from './src/plugins/rehype-prose-images.mjs';
 import rehypeReferences from './src/plugins/rehype-references.mjs';
 
@@ -46,7 +47,7 @@ export default defineConfig({
   // 代码块双主题: 输出 --shiki-light/--shiki-dark 两组 CSS 变量,
   // global.css 里按 prefers-color-scheme 切换。
   markdown: {
-    processor: unified({ rehypePlugins: [rehypeCodeFold, rehypeProseImages, rehypeReferences] }),
+    processor: unified({ rehypePlugins: [rehypeCodeFold, rehypeItemList, rehypeProseImages, rehypeReferences] }),
     shikiConfig: {
       themes: { light: 'github-light', dark: 'github-dark' },
       defaultColor: false,
@@ -54,28 +55,6 @@ export default defineConfig({
   },
 
   fonts: [
-      {
-          provider: fontProviders.local(),
-          name: 'Atkinson',
-          cssVariable: '--font-atkinson',
-          fallbacks: ['sans-serif'],
-          options: {
-              variants: [
-                  {
-                      src: ['./src/assets/fonts/atkinson-regular.woff'],
-                      weight: 400,
-                      style: 'normal',
-                      display: 'swap',
-                  },
-                  {
-                      src: ['./src/assets/fonts/atkinson-bold.woff'],
-                      weight: 700,
-                      style: 'normal',
-                      display: 'swap',
-                  },
-              ],
-          },
-      },
       {
           // 代码字体: JetBrains Mono 可变字重, 只取拉丁子集 (约 40KB), 中文注释回落到系统字体。
           provider: fontProviders.local(),

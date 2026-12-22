@@ -3,6 +3,7 @@ import ArchiveList from '../../components/ArchiveList.astro';
 import BaseHead from '../../components/BaseHead.astro';
 import Footer from '../../components/Footer.astro';
 import Header from '../../components/Header.astro';
+import ListHead from '../../components/ListHead.astro';
 import { SITE_TITLE } from '../../consts';
 import { getPublishedPosts } from '../../lib/posts';
 
@@ -17,23 +18,9 @@ const posts = await getPublishedPosts();
 	<body>
 		<Header />
 		<main id="main" data-pagefind-ignore>
-			<h1>全部文章</h1>
-			<p class="count">{posts.length} 篇 · 从新到旧</p>
+			<ListHead title="全部文章" note={`${posts.length} 篇 · 从新到旧`} posts={posts} />
 			<ArchiveList posts={posts} />
 		</main>
 		<Footer />
 	</body>
 </html>
-
-<style>
-	h1 {
-		margin-bottom: 0.15em;
-	}
-	.count {
-		margin: 0 0 1.75em;
-		color: var(--fg-3);
-		font-size: 0.85em;
-	}
-</style>
-
-

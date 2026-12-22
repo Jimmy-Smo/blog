@@ -27,14 +27,17 @@ Wrangler commands are prefixed with `env -u all_proxy` because wrangler's undici
 - Post ID = path under `content/` without extension (e.g. `java/soap-wsdl-parameter-order`), which becomes the URL `/blog/<id>/`. Subdirectories are for the author's filing only; the site navigates by date, topics (`/topics/<topic>/`), and tags (`/tags/<tag>/`), never by directory. Old shelf-tag URLs are redirected to topic pages in `public/_redirects`.
 - `src/lib/posts.ts#getPublishedPosts` is the single gate for drafts: it filters `draft: true` only when `import.meta.env.PROD`. All pages (index, blog, topics, tags, RSS) go through it. Schema default is `draft: true`.
 - English versions are a second collection `en` (`content/en/`, same id as the Chinese original, URL `/en/blog/<id>/`, index `/en/`). Only selected posts are translated. UI strings for both languages live in `src/lib/i18n.ts`; `BlogPost.astro` takes `lang` and `hasTranslation`, and the header language switch points to the counterpart page when one exists. Pagefind builds separate indexes per `html[lang]`.
+- `/blog/` and `/topics/<topic>/` share `ListHead.astro` (title, note, topic nav) so switching topics only changes the list. `/blog/` is a one-line-per-post index without descriptions; the home page shows the newest item as a large lead and the rest as a compact list.
 - `STATUS_META` in the same file drives the `evergreen` / `versioned` / `archived` labels and notices shown on posts.
 - `BlogPost.astro` links each post to its GitHub source at `content/<id>.md` on `main`, and computes "x 天前" at build time.
 
 **Markdown pipeline** (`astro.config.mjs`), custom rehype plugins in `src/plugins/`:
 - `rehype-code-fold`: wraps Shiki code blocks in `div.code-block` with a bar (language, line count, copy button). Blocks of 26+ lines get a ~14-line preview with an expand button, only when JS is on; without JS everything is shown. `text` blocks wrap. Labels switch to English for files under `content/en/`. After changing a rehype plugin, delete `.astro/data-store.json` (and `node_modules/.astro/data-store.json`) or the build reuses cached HTML.
-- `rehype-prose-images`: adds `loading=lazy`/`decoding=async` to body `<img>` and `width`/`height` from `src/data/image-sizes.json` (written by `npm run img`) to prevent layout shift.
+- `rehype-item-list`: a `ul` whose every item is `- **name**\` (hard break) + description becomes `dl.item-list`, a two-column name/description list. Ordinary `**term**：…` lists are left alone.
+- `rehype-prose-images`: wraps standalone images in `<figure>`, turns a directly following all-italic paragraph into `<figcaption>`, narrows known portrait images (`is-portrait`), and adds `loading=lazy`/`decoding=async` to body `<img>` and `width`/`height` from `src/data/image-sizes.json` (written by `npm run img`) to prevent layout shift.
 - `rehype-references`: an `## 参考` / `## 参考资料` section is wrapped in `section.references` and its `ul` becomes a numbered `ol`.
-- Shiki uses dual themes with `defaultColor: false` (CSS variables switched in `global.css`).
+- Shiki uses dual themes with `defaultColor: false` (CSS variables switched in `prose.css`).
+- Article body styles live in `src/styles/prose.css`, not in `BlogPost.astro`'s scoped `<style>`: slotted Markdown elements carry no `data-astro-cid`, so scoped `.prose ul` rules never match.
 - `astro-mermaid` renders ```` ```mermaid ```` fences client-side; `autoTheme` follows `html[data-theme]`, which an inline script in `BaseHead.astro` always sets before first paint. Don't hardcode colors in `mermaidConfig.themeVariables`; it is shared by both themes.
 - `pagefind()` must stay last in `integrations`; it indexes `dist/*.html` after build. Chrome (header, footer, list pages) is marked `data-pagefind-ignore`.
 

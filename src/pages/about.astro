@@ -59,9 +59,9 @@ import avatar from '../assets/avatar.webp';
 
 <style>
 	/* class 选择器会盖掉 global.css 里 main 的 max-width（含 gutter）。
-	   只收阅读宽度，窄屏仍受视口约束，避免整页被撑到 640px。 */
+	   只收阅读宽度，窄屏仍受视口约束，避免整页被撑到固定宽度。 */
 	.about {
-		max-width: min(640px, calc(100% - 2 * var(--gutter)));
+		max-width: min(var(--measure), calc(100% - 2 * var(--gutter)));
 	}
 	.profile {
 		display: flex;

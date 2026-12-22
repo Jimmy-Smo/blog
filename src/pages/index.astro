@@ -6,11 +6,12 @@ import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import { GITHUB_REPO, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
-import { collapseSeries, collectTopics, getPublishedPosts, SERIES, STATUS_META, TOPICS } from '../lib/posts';
+import { collapseSeries, collectTopics, getPublishedPosts, STATUS_META, TOPICS } from '../lib/posts';
 
 const posts = await getPublishedPosts();
 // 一个系列只占一条, 一次发一批也不会刷满首页。
-const recent = collapseSeries(posts).slice(0, 8);
+// 最新一条单独做头条, 其余收紧成列表。
+const [lead, ...rest] = collapseSeries(posts).slice(0, 8);
 const topics = collectTopics(posts);
 
 const iso = formatPostDate;
@@ -35,6 +36,8 @@ function excerptOf(body: string | undefined, max = 110): string {
 	}
 	return '';
 }
+
+const leadExcerpt = lead && !lead.seriesCount ? excerptOf(lead.post.body) : '';
 ---
 
 <!doctype html>
@@ -70,18 +73,37 @@ function excerptOf(body: string | undefined, max = 110): string {
 					<a class="link-quiet" href="/blog/">全部文章 →</a>
 				</div>
 
-				<ul class="entries">
+				{
+					lead && (
+						<a class="lead" href={`/blog/${lead.post.id}/`}>
+							<p class="lead-meta">
+								<span>{iso(lead.post.data.date)}</span>
+								<span>{TOPICS[lead.post.data.topic].label}</span>
+								{lead.seriesCount && <span>系列 · {lead.seriesCount} 篇</span>}
+								{lead.post.data.status !== 'evergreen' && (
+									<span class="entry-status">
+										<span class:list={['dot', STATUS_META[lead.post.data.status].dot]} aria-hidden="true" />
+										{STATUS_META[lead.post.data.status].label}
+									</span>
+								)}
+							</p>
+							<h3 class="lead-title">{lead.post.data.title}</h3>
+							<p class="lead-desc">{lead.post.data.description}</p>
+							{leadExcerpt && <p class="lead-excerpt">{leadExcerpt}</p>}
+						</a>
+					)
+				}
+
+				<ul class="entries entries--compact">
 					{
-						recent.map(({ post, seriesCount }, i) => {
+						rest.map(({ post, seriesCount }, i) => {
 							const meta = STATUS_META[post.data.status];
-							const excerpt = i === 0 && !seriesCount ? excerptOf(post.body) : '';
 							const day = iso(post.data.date);
 							// 日期只在变化时显示, 状态只在不是「长期维护」时显示: 重复的信息不占版面。
-							const showDay = i === 0 || day !== iso(recent[i - 1].post.data.date);
-							const series = seriesCount && post.data.series ? SERIES[post.data.series] : undefined;
+							const showDay = i === 0 || day !== iso(rest[i - 1].post.data.date);
 							return (
 								<li>
-									<a class:list={['entry', { 'entry--lead': i === 0 }]} href={`/blog/${post.id}/`}>
+									<a class="entry" href={`/blog/${post.id}/`}>
 										<div class="entry-stamp">
 											{showDay && <b>{day}</b>}
 											{post.data.status !== 'evergreen' && (
@@ -92,16 +114,9 @@ function excerptOf(body: string | undefined, max = 110): string {
 											)}
 										</div>
 										<div class="entry-body">
-											{series && <p class="entry-series">系列 · {seriesCount} 篇</p>}
+											{seriesCount && <p class="entry-series">系列 · {seriesCount} 篇</p>}
 											<h3 class="entry-title">{post.data.title}</h3>
 											<p class="entry-desc">{post.data.description}</p>
-											{excerpt && <p class="entry-excerpt">{excerpt}</p>}
-											<div class="entry-tags">
-												<span class="entry-topic">{TOPICS[post.data.topic].label}</span>
-												{post.data.tags.map((tag) => (
-													<span>{tag}</span>
-												))}
-											</div>
 										</div>
 									</a>
 								</li>
@@ -161,8 +176,6 @@ function excerptOf(body: string | undefined, max = 110): string {
 		display: flex;
 		gap: 1.25rem;
 		align-items: flex-start;
-		padding-bottom: 3rem;
-		border-bottom: 1px solid var(--border);
 	}
 	.identity-avatar {
 		width: 64px;
@@ -191,6 +204,66 @@ function excerptOf(body: string | undefined, max = 110): string {
 		text-wrap: pretty;
 	}
 
+	/* ---- 头条: 整栏宽, 字号拉开一档, 和下面的列表分出主次 ---- */
+	.lead {
+		display: block;
+		padding: 0.5rem 0 2.75rem;
+		border-bottom: 1px solid var(--border);
+		color: inherit;
+	}
+	.lead:hover {
+		text-decoration: none;
+	}
+	.lead:hover .lead-title {
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-decoration-color: var(--fg-3);
+		text-underline-offset: 0.22em;
+	}
+	.lead-meta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.2rem 1.25rem;
+		margin: 0 0 0.7rem;
+		color: var(--fg-2);
+		font-size: 0.85rem;
+		font-variant-numeric: tabular-nums;
+	}
+	.lead-title {
+		margin: 0 0 0.8rem;
+		font-family: var(--font-kai);
+		font-size: 2.3rem;
+		font-weight: 400;
+		line-height: 1.35;
+		text-wrap: pretty;
+	}
+	.lead-desc,
+	.lead-excerpt {
+		max-width: var(--measure);
+		margin: 0;
+		color: var(--fg-2);
+		font-size: 1.05rem;
+		line-height: 1.8;
+		text-wrap: pretty;
+	}
+	.lead-excerpt {
+		margin-top: 0.9rem;
+		font-size: 0.94rem;
+	}
+
+	/* ---- 其余文章: 收紧行距和字号 ---- */
+	.entries--compact .entry {
+		padding-block: 1.05rem 1.1rem;
+	}
+	.entries--compact .entry-title {
+		margin-bottom: 0.15rem;
+		font-size: 1.05rem;
+	}
+	.entries--compact .entry-desc {
+		font-size: 0.88rem;
+		line-height: 1.65;
+	}
+
 	.entry-series {
 		margin: 0 0 0.3rem;
 		font-size: 0.78rem;
@@ -200,7 +273,7 @@ function excerptOf(body: string | undefined, max = 110): string {
 
 	/* ---- 区块标题 ---- */
 	.section {
-		padding-top: 3.25rem;
+		padding-top: 4rem;
 	}
 	.section-head {
 		display: flex;
@@ -215,10 +288,9 @@ function excerptOf(body: string | undefined, max = 110): string {
 
 	/* ---- 列表尾部的诚实空状态 ---- */
 	.tail {
-		margin-top: 1.75rem;
-		padding: 1.25rem 1.35rem;
-		border: 1px dashed var(--border-2);
-		border-radius: 8px;
+		margin-top: 0;
+		padding-top: 1.5rem;
+		border-top: 1px solid var(--border);
 		color: var(--fg-2);
 		font-size: 0.88rem;
 		line-height: 1.75;
@@ -226,6 +298,15 @@ function excerptOf(body: string | undefined, max = 110): string {
 	.tail p {
 		margin: 0;
 		text-wrap: pretty;
+	}
+	.tail a {
+		color: inherit;
+		text-decoration: underline;
+		text-underline-offset: 0.22em;
+		text-decoration-color: var(--fg-3);
+	}
+	.tail a:hover {
+		color: var(--fg);
 	}
 	.tail p + p {
 		margin-top: 0.5rem;
@@ -243,16 +324,11 @@ function excerptOf(body: string | undefined, max = 110): string {
 		justify-content: space-between;
 		align-items: baseline;
 		gap: 0.7rem;
-		padding: 0.7rem 0.75rem;
-		margin-inline: -0.75rem;
+		padding: 0.85rem 0;
 		border-bottom: 1px solid var(--border);
-		border-radius: 6px;
 		color: inherit;
-		font-family: var(--font-mono);
-		transition: background-color 0.18s ease;
 	}
 	.tag-row:hover {
-		background: var(--bg-subtle);
 		text-decoration: none;
 	}
 	.tag-row:hover .tag-row-name {
@@ -298,6 +374,9 @@ function excerptOf(body: string | undefined, max = 110): string {
 		.identity-avatar {
 			width: 52px;
 			height: 52px;
+		}
+		.lead-title {
+			font-size: 1.8rem;
 		}
 		.identity-name {
 			font-size: 1.32rem;
