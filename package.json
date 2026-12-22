@@ -37,6 +37,6 @@
 	},
 	"devDependencies": {
 		"lxgw-wenkai-webfont": "^1.7.0",
-		"wrangler": "^4.125.0"
+		"wrangler": "^4.177.0"
 	}
 }
