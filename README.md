@@ -10,7 +10,7 @@
 npm install
 npm run dev        # 本地开发，包含草稿
 npm run build      # 构建 dist/ 和搜索索引
-node --test scripts/post-dates.test.mjs  # 时间排序与发文脚本回归
+npm test           # 时间排序与发文脚本回归
 npm run cf:dev     # 按线上环境预览，需要先 build
 ```
 
