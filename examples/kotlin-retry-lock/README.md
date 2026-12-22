@@ -2,7 +2,7 @@
 
 对应 [Kotlin + Spring Boot 工程实践清单](https://jimmy42x.com/blog/java/kotlin-spring-engineering-notes/)。
 
-基线：JDK 21、Kotlin CLI 2.0.21、Spring Retry 2.0.12、Spring Core 6.2.12、Maven 3.9.x。此目录用 Maven 解析依赖，用 Kotlin CLI 编译检查程序；不是 Spring Boot 工程模板。
+基线：JDK 21、Kotlin CLI 2.0.21、Spring Retry 2.0.13、Spring Core 6.2.19、Maven 3.9.x。此目录用 Maven 解析依赖，用 Kotlin CLI 编译检查程序；不是 Spring Boot 工程模板。
 
 ```bash
 bash verify.sh
