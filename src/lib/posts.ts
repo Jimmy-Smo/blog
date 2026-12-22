@@ -109,6 +109,7 @@ export function collectTopics(posts: Post[]): Array<{ topic: Topic; count: numbe
  * 指向系列索引页, 避免一次发一批时把首页刷满。/blog 和标签页仍逐篇列出。
  */
 export const SERIES: Record<string, { index: string; label: string }> = {
+	'digital-payments': { index: 'business/app-store-regions-and-subscription-pricing', label: '日常订阅与跨境支付' },
 	'hn-books': { index: 'reading/hacker-news-book-list', label: '二十本技术人的书' },
 };
 
