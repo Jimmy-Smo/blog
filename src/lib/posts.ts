@@ -93,6 +93,7 @@ export const TOPICS = {
 	ai: { label: 'AI', note: 'AI 编程工具、Agent 与开发者工作流' },
 	business: { label: 'Business', note: '商业判断、战略与产品，材料来自公开演讲与报道' },
 	reading: { label: 'Reading', note: '一本书一篇的解读' },
+	life: { label: 'Life', note: '年度总结、旅行和日常好物' },
 } as const;
 
 export type Topic = keyof typeof TOPICS;
