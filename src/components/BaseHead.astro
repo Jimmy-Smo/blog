@@ -75,25 +75,33 @@ const { title, description, image = FallbackImage, alternates } = Astro.props;
 	(function () {
 		var root = document.documentElement;
 		root.classList.add('js');
-		var stored = null;
-		try {
-			stored = localStorage.getItem('theme');
-		} catch (e) {}
-		var manual = stored === 'light' || stored === 'dark';
 		var mq = matchMedia('(prefers-color-scheme: dark)');
+		function system() {
+			return mq.matches ? 'dark' : 'light';
+		}
+		function forget() {
+			try {
+				localStorage.removeItem('theme');
+			} catch (e) {}
+		}
 		function apply(t) {
 			root.dataset.theme = t;
 			var m = document.querySelector('meta[name="theme-color"]');
 			if (m) m.setAttribute('content', t === 'dark' ? '#15171d' : '#ffffff');
 		}
-		apply(manual ? stored : mq.matches ? 'dark' : 'light');
-		// 没有手动选择时, 系统主题中途变化要跟上。
-		mq.addEventListener('change', function (e) {
-			var s = null;
-			try {
-				s = localStorage.getItem('theme');
-			} catch (err) {}
-			if (s !== 'light' && s !== 'dark') apply(e.matches ? 'dark' : 'light');
+		// 手动选择只是临时覆盖: 只在与系统相反时才存, 所以存值一旦等于系统主题,
+		// 说明系统在页面关闭期间变过, 这个选择已经过期。
+		var stored = null;
+		try {
+			stored = localStorage.getItem('theme');
+		} catch (e) {}
+		var manual = (stored === 'light' || stored === 'dark') && stored !== system();
+		if (stored && !manual) forget();
+		apply(manual ? stored : system());
+		// 系统主题变化时丢掉手动选择, 重新跟随系统。
+		mq.addEventListener('change', function () {
+			forget();
+			apply(system());
 		});
 	})();
 </script>
