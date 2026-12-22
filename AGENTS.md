@@ -16,7 +16,7 @@ npm run post:publish -- <topic/slug>       # flips draft:false only; date/update
 npm run img -- <topic/slug> <images...>    # resize -> WebP -> upload to R2, record size
 ```
 
-There is no test suite, linter, or `astro check` setup. `npm run build` is the verification step: it validates every post's frontmatter against the content schema and fails on bad data.
+Verify a change with `npm test` (post date sorting and the `post:*` scripts) and `npm run build`, which validates every post's frontmatter against the content schema and fails on bad data. `.github/workflows/ci.yml` runs both on every PR, because merging to `main` deploys. There is no linter or `astro check` setup.
 
 Wrangler commands are prefixed with `env -u all_proxy` because wrangler's undici fails behind the local socks5 proxy. Keep that prefix when adding wrangler calls.
 
