@@ -112,6 +112,16 @@
 	border-left: 2px solid var(--border-2);
 	color: var(--fg-2);
 }
+/* 文章开头的引用是「整理自 / 核验于」这类说明, 不是引文: 收成一块小字, 和正文里的引用分开 */
+.prose > blockquote:first-child {
+	margin: 0 0 2.25em;
+	padding: 0.85em 1.1em;
+	border-left: 0;
+	border-radius: 8px;
+	background: var(--bg-subtle);
+	font-size: 0.85em;
+	line-height: 1.75;
+}
 .prose blockquote p {
 	margin-bottom: 0.5em;
 }
@@ -207,12 +217,12 @@
 	background: var(--bg-subtle);
 	overflow: hidden;
 }
-/* 顶栏: 语言 · 行数, 右侧是图标按钮。比代码再低一档, 不和正文抢注意力 */
+/* 顶栏: 语言 (长块加行数), 右侧是图标按钮。比代码再低一档, 不和正文抢注意力 */
 .prose .code-block__bar {
 	display: flex;
 	align-items: center;
 	gap: 0.55rem;
-	height: 2.15rem;
+	height: 1.9rem;
 	padding: 0 0.4rem 0 1rem;
 	border-bottom: 1px solid var(--border);
 	font-family: var(--font-code-stack);
@@ -234,8 +244,8 @@
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	width: 1.75rem;
-	height: 1.75rem;
+	width: 1.6rem;
+	height: 1.6rem;
 	padding: 0;
 	border: 0;
 	border-radius: 5px;
@@ -279,6 +289,39 @@
 }
 .prose .code-block__copy.is-copied .code-block__icon--done {
 	display: block;
+}
+/* 短块和纯文本: 没有顶栏, 复制按钮浮在右上角, 鼠标移上去才出现, 触屏常显 */
+.prose .code-block--bare {
+	position: relative;
+}
+.prose .code-block--bare .code-block__bar {
+	position: absolute;
+	top: 0.4rem;
+	right: 0.4rem;
+	z-index: 1;
+	height: auto;
+	padding: 0;
+	border: 0;
+	border-radius: 5px;
+	background: var(--bg-subtle); /* 示意图横向滚动时, 代码从按钮下面经过 */
+}
+.prose .code-block--bare pre > code {
+	padding: 0.8em 3em 0.85em 1.15em;
+}
+.prose .code-block--single pre > code {
+	padding-block: 0.55em 0.6em;
+}
+.prose .code-block--single .code-block__bar {
+	top: 0.3rem;
+}
+@media (hover: hover) {
+	.prose .code-block--bare .code-block__copy:not(.is-copied) {
+		opacity: 0;
+	}
+	.prose .code-block--bare:hover .code-block__copy,
+	.prose .code-block--bare .code-block__copy:focus-visible {
+		opacity: 1;
+	}
 }
 /* 没有 JS 时按钮都用不了, 直接不显示; 长代码也保持全部展开 */
 html:not(.js) .prose .code-block__btn,
@@ -390,19 +433,83 @@ html[data-theme='dark'] .astro-code span {
 	}
 }
 
+/* ---- Mermaid 图 ----
+   默认配色是淡紫, 和全站的中性灰不搭。颜色走 CSS 变量, 深浅主题一起换;
+   mermaid 把样式写在 svg 内部的 #id 规则里, 只能用 !important 覆盖。 */
+.prose pre.mermaid {
+	background: var(--bg-subtle);
+}
+.prose .mermaid :is(.node, .actor):is(rect, polygon, circle),
+.prose .mermaid .node :is(rect, polygon, circle, path) {
+	fill: var(--bg) !important;
+	stroke: var(--fg-3) !important;
+	filter: none !important;
+}
+.prose .mermaid .cluster rect {
+	fill: transparent !important;
+	stroke: var(--border-2) !important;
+	filter: none !important;
+}
+.prose .mermaid rect.note {
+	fill: var(--code-bg) !important;
+	stroke: none !important;
+	filter: none !important;
+}
+.prose .mermaid .actor-line {
+	stroke: var(--fg-3) !important;
+}
+.prose .mermaid :is(.nodeLabel, .edgeLabel, .cluster-label span) {
+	color: var(--fg) !important;
+}
+.prose .mermaid :is(.labelBkg, .edgeLabel, .edgeLabel p) {
+	background: var(--bg-subtle) !important;
+}
+.prose .mermaid text:not(.sequenceNumber),
+.prose .mermaid text:not(.sequenceNumber) > tspan {
+	fill: var(--fg) !important;
+}
+
 /* ---- 表格 ---- */
+/* 外层由 rehype-table-scroll 生成。滚动提示和代码块同一套写法: 溢出时才出现 */
+.prose .table-scroll {
+	margin: 1.75em 0;
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	background-image:
+		linear-gradient(to right, var(--bg) 45%, transparent),
+		linear-gradient(to left, var(--bg) 45%, transparent),
+		linear-gradient(to right, var(--edge), transparent),
+		linear-gradient(to left, var(--edge), transparent);
+	background-repeat: no-repeat;
+	background-size:
+		28px 100%,
+		28px 100%,
+		12px 100%,
+		12px 100%;
+	background-position:
+		0 0,
+		100% 0,
+		0 0,
+		100% 0;
+	background-attachment: local, local, scroll, scroll;
+}
 .prose table {
 	width: 100%;
-	margin: 1.75em 0;
+	margin: 0;
 	border-collapse: collapse;
 	font-size: 0.88em;
 	line-height: 1.6;
 }
 .prose th,
 .prose td {
+	min-width: 6.5em; /* 汉字可以逐字折行, 不设下限会被挤成竖条 */
 	padding: 0.7em 1.25em 0.7em 0;
 	text-align: left;
 	vertical-align: top;
+}
+/* 参数名不从中间断开, 放不下就让表格滚动 */
+.prose :is(th, td) code {
+	word-break: normal;
 }
 .prose :is(th, td):last-child {
 	padding-right: 0;
@@ -417,19 +524,11 @@ html[data-theme='dark'] .astro-code span {
 	font-variant-numeric: tabular-nums;
 }
 
-/* ---- 手机阅读: 代码块出血到屏幕边缘, 表格放不下时自己横向滚动 ---- */
+/* ---- 手机阅读: 代码块出血到屏幕边缘 ---- */
 @media (max-width: 620px) {
 	.prose .item-list > div {
 		grid-template-columns: minmax(0, 1fr);
 		row-gap: 0.2em;
-	}
-	.prose table {
-		display: block;
-		overflow-x: auto;
-		overscroll-behavior-x: contain;
-	}
-	.prose :is(th, td) {
-		min-width: 6.5em;
 	}
 	.prose .code-block {
 		margin-inline: calc(-1 * var(--gutter));
@@ -444,5 +543,8 @@ html[data-theme='dark'] .astro-code span {
 	}
 	.prose pre > code {
 		padding-inline: var(--gutter);
+	}
+	.prose .code-block--bare pre > code {
+		padding-inline: var(--gutter) 3em;
 	}
 }
