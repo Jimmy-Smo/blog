@@ -10,9 +10,10 @@
 .prose > :first-child {
 	margin-top: 0;
 }
+/* 正文不用 text-wrap: pretty: Safari 会为它重排整段, 中文窄屏下每行都提前折, 右侧空一大块。
+   标题行数少, 保留。 */
 .prose p {
 	margin: 0 0 1.25em;
-	text-wrap: pretty;
 }
 
 /* 分节只靠留白和字号, 不画横线 */
@@ -103,7 +104,6 @@
 .prose .item-list dd {
 	margin: 0;
 	color: var(--fg-2);
-	text-wrap: pretty;
 }
 
 .prose blockquote {
