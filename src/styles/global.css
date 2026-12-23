@@ -6,12 +6,11 @@
 
 /* ---------------------------------------------------------------------------
    设计令牌: 冷调中性灰 (GitHub 系蓝灰), 取代原 Notion 暖灰。
-   --shell 是页面外壳, --measure 是正文阅读宽度, --rail 是文章页目录栏。
+   --shell 是页面外壳, --measure 是正文阅读宽度。
   ------------------------------------------------------------------------- */
 :root {
 	--shell: 960px;
 	--measure: 680px;
-	--rail: 200px;
 	--gutter: 1.25rem;
 	--header-h: 3.6rem;
 
@@ -28,9 +27,7 @@
 	/* 行内代码与正文同色: 技术文里行内代码很密, 上色会把段落切碎 */
 	--code-fg: var(--fg);
 
-	/* 语义色: 只用于「时效性」这一件事 */
-	--ok: #2f7d51;
-	--warn: #966a12;
+	--ok: #2f7d51; /* 复制成功 */
 	--edge: #2d31381f;
 
 	/* 正文链接专用: --accent 原值在 17px 正文上只有 3.7:1。
@@ -64,7 +61,6 @@ html[data-theme='dark'] {
 	--accent: #529cca;
 	--code-bg: #e8ebf01a;
 	--ok: #6cbb8b;
-	--warn: #d4a343;
 	--edge: #00000059;
 }
 @media (prefers-color-scheme: dark) {
@@ -78,8 +74,7 @@ html[data-theme='dark'] {
 		--border-2: #e8ebf025;
 		--accent: #529cca;
 		--code-bg: #e8ebf01a;
-			--ok: #6cbb8b;
-		--warn: #d4a343;
+		--ok: #6cbb8b;
 		--edge: #00000059;
 	}
 }
@@ -391,20 +386,14 @@ main {
 	text-underline-offset: 3px;
 }
 
-/* 状态点: 时效性在列表层就要可见 */
+/* 状态点: 目前只用于「已归档」 */
 .dot {
 	display: inline-block;
 	width: 6px;
 	height: 6px;
 	border-radius: 50%;
-	background: var(--ok);
-	flex-shrink: 0;
-}
-.dot--warn {
-	background: var(--warn);
-}
-.dot--archived {
 	background: var(--fg-3);
+	flex-shrink: 0;
 }
 
 /* ---------------------------------------------------------------------------

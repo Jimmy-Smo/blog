@@ -1,7 +1,7 @@
 ---
 import { render } from 'astro:content';
 import BlogPost from '../../layouts/BlogPost.astro';
-import { getPublishedPosts, getTranslatedIds, SERIES } from '../../lib/posts';
+import { getPublishedPosts, getTranslatedIds, SERIES, topicNeighbors } from '../../lib/posts';
 
 export async function getStaticPaths() {
 	const posts = await getPublishedPosts();
@@ -10,16 +10,20 @@ export async function getStaticPaths() {
 		const series = post.data.series ? SERIES[post.data.series] : undefined;
 		return {
 			params: { slug: post.id },
-			props: { post, hasSeriesIndex: series ? publishedIds.has(series.index) : false },
+			props: {
+				post,
+				hasSeriesIndex: series ? publishedIds.has(series.index) : false,
+				...topicNeighbors(posts, post),
+			},
 		};
 	});
 }
 
-const { post, hasSeriesIndex } = Astro.props;
+const { post, hasSeriesIndex, prev, next } = Astro.props;
 const { Content, headings } = await render(post);
 const translated = await getTranslatedIds();
 ---
 
-<BlogPost {...post.data} id={post.id} headings={headings} hasTranslation={translated.has(post.id)} hasSeriesIndex={hasSeriesIndex}>
+<BlogPost {...post.data} id={post.id} headings={headings} hasTranslation={translated.has(post.id)} hasSeriesIndex={hasSeriesIndex} prev={prev} next={next}>
 	<Content />
 </BlogPost>

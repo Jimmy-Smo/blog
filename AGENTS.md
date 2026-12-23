@@ -28,13 +28,16 @@ Wrangler commands are prefixed with `env -u all_proxy` because wrangler's undici
 - `src/lib/posts.ts#getPublishedPosts` is the single gate for drafts: it filters `draft: true` only when `import.meta.env.PROD`. All pages (index, blog, topics, tags, RSS) go through it. Schema default is `draft: true`.
 - English versions are a second collection `en` (`content/en/`, same id as the Chinese original, URL `/en/blog/<id>/`, index `/en/`). Only selected posts are translated. UI strings for both languages live in `src/lib/i18n.ts`; `BlogPost.astro` takes `lang` and `hasTranslation`, and the header language switch points to the counterpart page when one exists. Pagefind builds separate indexes per `html[lang]`.
 - `/blog/` and `/topics/<topic>/` share `ListHead.astro` (title, note, topic nav) so switching topics only changes the list. `/blog/` is a one-line-per-post index without descriptions; the home page shows the newest item as a large lead and the rest as a compact list.
-- `STATUS_META` in the same file drives the `evergreen` / `versioned` / `archived` labels and notices shown on posts.
+- `STATUS_META` in the same file drives the notices shown on posts. Only `archived` has a visible badge; `versioned` shows just a one-line reminder on the post page, never a label in lists.
+- `TOPICS` holds the Chinese `label` and the `labelEn` used on English pages; the slug in URLs and frontmatter stays English.
+- The post TOC (`nav#toc`, H2 only) exists visually only at ≥1280px with a mouse: a column of ticks floating beside the text that expands to titles on hover, keyboard focus, or when pinned (`localStorage['toc-pinned']`). Below that it is hidden on purpose, with no button or fallback.
 - `BlogPost.astro` links each post to its GitHub source at `content/<id>.md` on `main`, and computes "x 天前" at build time.
 
 **Markdown pipeline** (`astro.config.mjs`), custom rehype plugins in `src/plugins/`:
-- `rehype-code-fold`: wraps Shiki code blocks in `div.code-block` with a bar (language, line count, copy button). Blocks of 26+ lines get a ~14-line preview with an expand button, only when JS is on; without JS everything is shown. `text` blocks wrap. Labels switch to English for files under `content/en/`. After changing a rehype plugin, delete `.astro/data-store.json` (and `node_modules/.astro/data-store.json`) or the build reuses cached HTML.
+- `rehype-code-fold`: wraps Shiki code blocks in `div.code-block` with a bar (language, copy button; line count only on long blocks). Blocks of 1–5 lines and plain `text` blocks have no bar (`code-block--bare`), just a floating copy button, and wrap unless the text is space-aligned (ASCII diagrams, columns), which scrolls. Blocks of 26+ lines get a ~14-line preview with an expand button, only when JS is on; without JS everything is shown. `text` blocks wrap. Labels switch to English for files under `content/en/`. After changing a rehype plugin, delete `.astro/data-store.json` (and `node_modules/.astro/data-store.json`) or the build reuses cached HTML.
 - `rehype-item-list`: a `ul` whose every item is `- **name**\` (hard break) + description becomes `dl.item-list`, a two-column name/description list. Ordinary `**term**：…` lists are left alone.
 - `rehype-prose-images`: wraps standalone images in `<figure>`, turns a directly following all-italic paragraph into `<figcaption>`, narrows known portrait images (`is-portrait`), and adds `loading=lazy`/`decoding=async` to body `<img>` and `width`/`height` from `src/data/image-sizes.json` (written by `npm run img`) to prevent layout shift.
+- `rehype-table-scroll`: wraps each table in `div.table-scroll`, so wide tables scroll sideways instead of squeezing columns.
 - `rehype-references`: an `## 参考` / `## 参考资料` section is wrapped in `section.references` and its `ul` becomes a numbered `ol`.
 - Shiki uses dual themes with `defaultColor: false` (CSS variables switched in `prose.css`).
 - Article body styles live in `src/styles/prose.css`, not in `BlogPost.astro`'s scoped `<style>`: slotted Markdown elements carry no `data-astro-cid`, so scoped `.prose ul` rules never match.
@@ -47,7 +50,7 @@ Wrangler commands are prefixed with `env -u all_proxy` because wrangler's undici
 
 From `content/README.md` and `README.md`. Follow these when creating or editing posts:
 
-- Start from `content/_template.md` (prefer `npm run post:new`). Title comes from frontmatter; never write an H1 in the body. Organize with H2/H3 (TOC uses those, shown only when there are ≥2).
+- Start from `content/_template.md` (prefer `npm run post:new`). Title comes from frontmatter; never write an H1 in the body. Organize with H2/H3 (the TOC lists H2 only, shown when there are ≥2).
 - `date` is the article date, maintained by hand and never bumped on publish. `updated` = last substantive revision.
 - Classification has two layers. `topic` (required, exactly one): `engineering` `ai` `business` `reading` `life`; Java/JVM posts go under `engineering`. `tags`: English lowercase slugs shown as-is, usually 1–2, may be empty, chosen from the existing list in `content/README.md`. Only add a new tag word if another post on it is clearly coming. No one-off, chapter-name, or person tags.
 - Version-sensitive content (versions, products, prices, policy) must state the version or verification date; use `status: versioned` where appropriate.

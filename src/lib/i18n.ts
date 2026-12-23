@@ -12,14 +12,16 @@ export const enPostUrl = (id: string) => `/en/blog/${id}/`;
 export const UI = {
 	zh: {
 		toc: '本文目录',
-		tocSections: (n: number) => `${n} 节`,
+		tocPin: '固定目录',
 		posts: '文章',
 		postsHref: '/blog/',
 		revised: '修订',
 		series: '系列：',
 		seriesIndex: '系列目录：',
 		allPosts: '← 全部文章',
-		morePosts: (topic: string) => `更多 ${topic} 文章`,
+		morePosts: (topic: string) => `更多「${topic}」文章`,
+		prevPost: '上一篇',
+		nextPost: '下一篇',
 		viewSource: '在 GitHub 上查看源文件',
 		articleNav: '文章导航',
 		switchLabel: 'EN',
@@ -28,7 +30,7 @@ export const UI = {
 	},
 	en: {
 		toc: 'Contents',
-		tocSections: (n: number) => `${n} sections`,
+		tocPin: 'Keep contents open',
 		posts: 'English',
 		postsHref: '/en/',
 		revised: 'revised',
@@ -36,6 +38,8 @@ export const UI = {
 		seriesIndex: 'Series: ',
 		allPosts: '← All English posts',
 		morePosts: () => '',
+		prevPost: 'Previous',
+		nextPost: 'Next',
 		viewSource: 'View source on GitHub',
 		articleNav: 'Article navigation',
 		switchLabel: '中',
@@ -47,17 +51,17 @@ export const UI = {
 /** 英文版的维护状态文案, 和 posts.ts 里中文的 STATUS_META 一一对应。 */
 export const STATUS_META_EN = {
 	evergreen: {
-		label: 'Maintained',
+		badge: undefined,
 		staleness: undefined,
 		revision: 'This post is maintained. The source lives on GitHub; issues and corrections are welcome.',
 	},
 	versioned: {
-		label: 'Version-specific',
-		staleness: 'Parts of this post depend on specific versions or dates. Check them against your own environment before relying on them.',
-		revision: 'This post is tied to specific versions. If yours differ, feel free to open an issue.',
+		badge: undefined,
+		staleness: 'Details may change with versions or policies; check the dates given in the text.',
+		revision: 'Found something outdated or wrong? Feel free to open an issue on GitHub.',
 	},
 	archived: {
-		label: 'Archived',
+		badge: 'Archived',
 		staleness: 'This post is no longer maintained and may be out of date.',
 		revision: 'This post is archived and kept for reference only.',
 	},

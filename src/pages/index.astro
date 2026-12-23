@@ -62,7 +62,7 @@ const leadExcerpt = lead && !lead.seriesCount ? excerptOf(lead.post.body) : '';
 				<div class="identity-body">
 					<h1 class="identity-name">{SITE_TITLE}</h1>
 					<p class="identity-lede">
-						Java / Kotlin 后端，在这里写踩过的坑、读过的书和想明白的事。不求多，想清楚了再发。
+						我是 Jimmy，写代码，也读书。<br />这里记下做过的事、踩过的坑，和慢慢想明白的道理。
 					</p>
 				</div>
 			</section>
@@ -80,10 +80,10 @@ const leadExcerpt = lead && !lead.seriesCount ? excerptOf(lead.post.body) : '';
 								<span>{iso(lead.post.data.date)}</span>
 								<span>{TOPICS[lead.post.data.topic].label}</span>
 								{lead.seriesCount && <span>系列 · {lead.seriesCount} 篇</span>}
-								{lead.post.data.status !== 'evergreen' && (
+								{STATUS_META[lead.post.data.status].badge && (
 									<span class="entry-status">
-										<span class:list={['dot', STATUS_META[lead.post.data.status].dot]} aria-hidden="true" />
-										{STATUS_META[lead.post.data.status].label}
+										<span class="dot" aria-hidden="true" />
+										{STATUS_META[lead.post.data.status].badge}
 									</span>
 								)}
 							</p>
@@ -99,17 +99,17 @@ const leadExcerpt = lead && !lead.seriesCount ? excerptOf(lead.post.body) : '';
 						rest.map(({ post, seriesCount }, i) => {
 							const meta = STATUS_META[post.data.status];
 							const day = iso(post.data.date);
-							// 日期只在变化时显示, 状态只在不是「长期维护」时显示: 重复的信息不占版面。
+							// 日期只在变化时显示, 状态只标「已归档」: 重复的信息不占版面。
 							const showDay = i === 0 || day !== iso(rest[i - 1].post.data.date);
 							return (
 								<li>
 									<a class="entry" href={`/blog/${post.id}/`}>
 										<div class="entry-stamp">
 											{showDay && <b>{day}</b>}
-											{post.data.status !== 'evergreen' && (
+											{meta.badge && (
 												<span class="entry-status">
-													<span class:list={['dot', meta.dot]} aria-hidden="true" />
-													{meta.label}
+													<span class="dot" aria-hidden="true" />
+													{meta.badge}
 												</span>
 											)}
 										</div>

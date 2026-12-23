@@ -12,6 +12,7 @@ import rehypeCodeFold from './src/plugins/rehype-code-fold.mjs';
 import rehypeItemList from './src/plugins/rehype-item-list.mjs';
 import rehypeProseImages from './src/plugins/rehype-prose-images.mjs';
 import rehypeReferences from './src/plugins/rehype-references.mjs';
+import rehypeTableScroll from './src/plugins/rehype-table-scroll.mjs';
 
 // https://astro.build/config
 export default defineConfig({
@@ -47,7 +48,7 @@ export default defineConfig({
   // 代码块双主题: 输出 --shiki-light/--shiki-dark 两组 CSS 变量,
   // global.css 里按 prefers-color-scheme 切换。
   markdown: {
-    processor: unified({ rehypePlugins: [rehypeCodeFold, rehypeItemList, rehypeProseImages, rehypeReferences] }),
+    processor: unified({ rehypePlugins: [rehypeCodeFold, rehypeItemList, rehypeProseImages, rehypeReferences, rehypeTableScroll] }),
     shikiConfig: {
       themes: { light: 'github-light', dark: 'github-dark' },
       defaultColor: false,

@@ -54,31 +54,20 @@ export function groupByYear(posts: Post[]): Array<{ year: number; posts: Post[] 
 type Status = Post['data']['status'];
 
 /**
- * 维护状态的展示元数据。首页条目只用到 label/dot, 文章页的维护状态条用全量字段。
- * dot 是追加在 .dot 上的修饰类名 ('' 表示默认的绿色)。
+ * 维护状态的展示元数据。badge 只给「已归档」: 它会改变读者要不要点开;
+ * versioned 占大多数, 在列表里标出来没有区分作用, 只在文章页用一句 staleness 提醒。
  */
-export const STATUS_META: Record<
-	Status,
-	{ label: string; dot: string; note: string; staleness?: string; revision: string }
-> = {
+export const STATUS_META: Record<Status, { badge?: string; staleness?: string; revision: string }> = {
 	evergreen: {
-		label: '长期维护',
-		dot: '',
-		note: '内容会持续修订',
 		revision:
 			'这篇处于长期维护状态，源文件放在 GitHub 仓库里。发现事实错误、版本对不上或结论有出入，欢迎直接提 Issue。',
 	},
 	versioned: {
-		label: '版本相关',
-		dot: 'dot--warn',
-		note: '结论与命令绑定特定版本，时效性强',
-		staleness: '这篇涉及具体版本的命令行为，使用前请对照你所在环境的版本核对。',
-		revision: '这篇的内容绑定特定版本。如果你环境里的版本对不上，欢迎在 Issue 里指出。',
+		staleness: '内容可能随版本或政策变化，请留意文中的日期。',
+		revision: '发现内容过时或有出入，欢迎在 GitHub 上提 Issue。',
 	},
 	archived: {
-		label: '已归档',
-		dot: 'dot--archived',
-		note: '仅作历史参考，不再更新',
+		badge: '已归档',
 		staleness: '这篇已停止维护，内容可能已过时，请谨慎参考。',
 		revision: '这篇已归档，源文件还留在 GitHub 仓库里，仅作历史参考。',
 	},
@@ -89,11 +78,11 @@ export const STATUS_META: Record<
  * 标签 (`tags`) 是更细的二级关键词, 可以多, 一律英文 slug。
  */
 export const TOPICS = {
-	engineering: { label: 'Engineering', note: '后端、数据库、构建、网络与交付' },
-	ai: { label: 'AI', note: 'AI 编程工具、Agent 与开发者工作流' },
-	business: { label: 'Business', note: '商业判断、战略与产品，材料来自公开演讲与报道' },
-	reading: { label: 'Reading', note: '一本书一篇的解读' },
-	life: { label: 'Life', note: '年度总结、旅行和日常好物' },
+	engineering: { label: '工程', labelEn: 'Engineering', note: '后端、数据库、构建、网络与交付' },
+	ai: { label: 'AI', labelEn: 'AI', note: 'AI 编程工具、Agent 与开发者工作流' },
+	business: { label: '商业', labelEn: 'Business', note: '商业判断、战略与产品，材料来自公开演讲与报道' },
+	reading: { label: '阅读', labelEn: 'Reading', note: '一本书一篇的解读' },
+	life: { label: '生活', labelEn: 'Life', note: '年度总结、旅行和日常好物' },
 } as const;
 
 export type Topic = keyof typeof TOPICS;
@@ -143,4 +132,11 @@ export function collapseSeries(posts: Post[]): FeedItem[] {
 		items.push({ post: index, seriesCount: counts.get(s) });
 	}
 	return items;
+}
+
+/** 同主题里紧挨着的两篇, posts 需已按时间倒序。prev 是更早的一篇, next 是更新的一篇。 */
+export function topicNeighbors(posts: Post[], post: Post): { prev?: Post; next?: Post } {
+	const same = posts.filter((p) => p.data.topic === post.data.topic);
+	const i = same.findIndex((p) => p.id === post.id);
+	return { prev: same[i + 1], next: same[i - 1] };
 }
