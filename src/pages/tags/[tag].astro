@@ -40,10 +40,10 @@ const iso = formatPostDate;
 								<a class="entry" href={`/blog/${post.id}/`}>
 									<div class="entry-stamp">
 										<b>{iso(post.data.date)}</b>
-										{post.data.status !== 'evergreen' && (
+										{meta.badge && (
 											<span class="entry-status">
-												<span class:list={['dot', meta.dot]} aria-hidden="true" />
-												{meta.label}
+												<span class="dot" aria-hidden="true" />
+												{meta.badge}
 											</span>
 										)}
 									</div>

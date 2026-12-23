@@ -21,19 +21,22 @@ type Props = CollectionEntry<'blog'>['data'] & {
 	hasTranslation?: boolean;
 	/** 系列索引已通过发布门槛; 未发布时成员页不链接到它。 */
 	hasSeriesIndex?: boolean;
+	/** 同主题里更早 / 更新的一篇, 文末导航用。 */
+	prev?: CollectionEntry<'blog'>;
+	next?: CollectionEntry<'blog'>;
 };
 
-const { title, description, date, updated, topic, tags, status, heroImage, id, headings, series, lang = 'zh', hasTranslation = false, hasSeriesIndex = false } = Astro.props;
+const { title, description, date, updated, topic, tags, status, heroImage, id, headings, series, lang = 'zh', hasTranslation = false, hasSeriesIndex = false, prev, next } = Astro.props;
 const t = UI[lang];
 const isEn = lang === 'en';
 
-// 目录只收 h2/h3; 少于 2 节的短文不出目录, 版面回到单栏。
-const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+// 目录只收 h2, 带上 h3 会太长; 少于 2 节的短文不出目录。
+const toc = headings.filter((h) => h.depth === 2);
 const meta = isEn ? { ...STATUS_META[status], ...STATUS_META_EN[status] } : STATUS_META[status];
 // 修订日期只在和文章日期不同的时候显示。
 const day = formatPostDate;
 const revised = updated && day(updated) !== day(date) ? updated : undefined;
-const topicLabel = TOPICS[topic].label;
+const topicLabel = isEn ? TOPICS[topic].labelEn : TOPICS[topic].label;
 const sourceUrl = `${GITHUB_REPO}/blob/main/content/${isEn ? 'en/' : ''}${id}.md`;
 // 语言切换: 有对应版本就互指, 没有就交给 Header 的默认值 (另一语言首页)。
 const altHref = hasTranslation ? (isEn ? zhPostUrl(id) : enPostUrl(id)) : undefined;
@@ -56,16 +59,26 @@ const seriesIndex = seriesMeta && seriesMeta.index !== id && hasSeriesIndex ? se
 			<div class="article-layout">
 				{
 					toc.length >= 2 && (
-						<nav class="toc-rail" aria-label={t.toc} data-pagefind-ignore>
-							<p class="eyebrow toc-title">{t.toc}</p>
+						<>
+						<nav id="toc" class="toc" aria-label={t.toc} data-pagefind-ignore>
+							<button type="button" class="toc-pin" aria-pressed="false" aria-label={t.tocPin} title={t.tocPin}>
+								<svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"></path><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"></path></svg>
+							</button>
 							<ul class="toc-list">
 								{toc.map((h) => (
-									<li class={h.depth === 3 ? 'lv3' : ''}>
-										<a href={`#${h.slug}`}>{h.text}</a>
+									<li>
+										<a href={`#${h.slug}`} title={h.text}><span>{h.text}</span></a>
 									</li>
 								))}
 							</ul>
 						</nav>
+						<script is:inline>
+							// 固定状态要在首帧前恢复, 否则目录会先收起再弹开
+							try {
+								if (localStorage.getItem('toc-pinned')) document.getElementById('toc').classList.add('is-pinned');
+							} catch (e) {}
+						</script>
+						</>
 					)
 				}
 
@@ -78,7 +91,7 @@ const seriesIndex = seriesMeta && seriesMeta.index !== id && hasSeriesIndex ? se
 						</p>
 						<h1 class="article-title">{title}</h1>
 						<p class="article-lede">{description}</p>
-						{/* 一行元信息: 日期、修订、时效状态、标签。「长期维护」是默认状态, 不占版面, 文末有说明。 */}
+						{/* 一行元信息: 日期、修订、时效状态、标签。状态只标「已归档」。 */}
 						<p class="article-meta">
 							<span>
 								<FormattedDate date={date} lang={lang} />
@@ -91,10 +104,10 @@ const seriesIndex = seriesMeta && seriesMeta.index !== id && hasSeriesIndex ? se
 								)
 							}
 							{
-								status !== 'evergreen' && (
+								meta.badge && (
 									<span class="article-status">
-										<span class:list={['dot', meta.dot]} aria-hidden="true" />
-										{meta.label}
+										<span class="dot" aria-hidden="true" />
+										{meta.badge}
 									</span>
 								)
 							}
@@ -118,24 +131,6 @@ const seriesIndex = seriesMeta && seriesMeta.index !== id && hasSeriesIndex ? se
 					</header>
 
 					{
-						toc.length >= 2 && (
-							<details class="toc-inline" data-pagefind-ignore>
-								<summary>
-									<b>{t.toc}</b>
-									<span>{t.tocSections(toc.filter((h) => h.depth === 2).length)}</span>
-								</summary>
-								<ul class="toc-list">
-									{toc.map((h) => (
-										<li class={h.depth === 3 ? 'lv3' : ''}>
-											<a href={`#${h.slug}`}>{h.text}</a>
-										</li>
-									))}
-								</ul>
-							</details>
-						)
-					}
-
-					{
 						heroImage && (
 							<div class="hero-image">
 								<Image width={1020} height={510} src={heroImage} alt="" />
@@ -155,6 +150,22 @@ const seriesIndex = seriesMeta && seriesMeta.index !== id && hasSeriesIndex ? se
 								{t.viewSource}
 							</a>
 						</div>
+						{(prev || next) && (
+							<nav class="neighbors" aria-label={`${t.prevPost} / ${t.nextPost}`}>
+								{prev && (
+									<a class="neighbor" href={`/blog/${prev.id}/`} rel="prev">
+										<span>← {t.prevPost}</span>
+										{prev.data.title}
+									</a>
+								)}
+								{next && (
+									<a class="neighbor neighbor--next" href={`/blog/${next.id}/`} rel="next">
+										<span>{t.nextPost} →</span>
+										{next.data.title}
+									</a>
+								)}
+							</nav>
+						)}
 						<nav class="article-nav" aria-label={t.articleNav}>
 							<a href={isEn ? '/en/' : '/blog/'}>{t.allPosts}</a>
 							{seriesIndex && (
@@ -228,11 +239,11 @@ const seriesIndex = seriesMeta && seriesMeta.index !== id && hasSeriesIndex ? se
 		</script>
 
 		<script is:inline>
-			// 目录滚动跟随 (scrollspy): 替代设计稿里写死的 :has(#…:target) 选择器,
-			// 对任意文章的标题都生效。滚动经过哪个小节, 就高亮对应目录项。
+			// 目录: 滚动经过哪个小节就高亮对应项。窗口不够宽时目录由 CSS 整个隐藏。
 			(function () {
-				var links = document.querySelectorAll('.toc-rail .toc-list a[href^="#"]');
-				if (!links.length) return;
+				var toc = document.getElementById('toc');
+				if (!toc) return;
+				var links = toc.querySelectorAll('.toc-list a[href^="#"]');
 				var byHeading = new Map();
 				links.forEach(function (a) {
 					var h = document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));
@@ -246,6 +257,15 @@ const seriesIndex = seriesMeta && seriesMeta.index !== id && hasSeriesIndex ? se
 				function top(h) {
 					return h.getBoundingClientRect().top + window.scrollY;
 				}
+				// 长目录里让当前项保持可见。只动目录自己的滚动条, scrollIntoView 会带着页面一起滚。
+				function reveal() {
+					var a = toc.querySelector('a.is-active');
+					if (!a || !toc.clientHeight) return;
+					var box = toc.getBoundingClientRect();
+					var item = a.getBoundingClientRect();
+					if (item.top < box.top + 40 || item.bottom > box.bottom - 40)
+						toc.scrollTop += item.top - box.top - (box.height - item.height) / 2;
+				}
 				function setActive(h) {
 					if (h === current) return;
 					current = h;
@@ -256,6 +276,7 @@ const seriesIndex = seriesMeta && seriesMeta.index !== id && hasSeriesIndex ? se
 						byHeading.get(h).forEach(function (a) {
 							a.classList.add('is-active');
 						});
+					reveal();
 				}
 				function onScroll() {
 					var pos = window.scrollY + 120; // 粘性头部 + 一点余量
@@ -270,6 +291,21 @@ const seriesIndex = seriesMeta && seriesMeta.index !== id && hasSeriesIndex ? se
 					}
 					setActive(active);
 				}
+				toc.addEventListener('mouseenter', reveal); // 刻度展开成文字后, 当前项可能在可视范围外
+				toc.addEventListener('click', function (e) {
+					if (e.target.closest('a')) close();
+				});
+				// 图钉: 固定后目录一直展开, 换文章也记得
+				var pin = toc.querySelector('.toc-pin');
+				pin.setAttribute('aria-pressed', String(toc.classList.contains('is-pinned')));
+				pin.addEventListener('click', function () {
+					var on = toc.classList.toggle('is-pinned');
+					pin.setAttribute('aria-pressed', String(on));
+					try {
+						if (on) localStorage.setItem('toc-pinned', '1');
+						else localStorage.removeItem('toc-pinned');
+					} catch (e) {}
+				});
 				heads.sort(function (a, b) {
 					return top(a) - top(b);
 				});
@@ -315,37 +351,60 @@ const seriesIndex = seriesMeta && seriesMeta.index !== id && hasSeriesIndex ? se
 		}
 	}
 
-	/* ---- 版面: 目录活在左侧留白里, 一寸正文宽度都不占 ---- */
+	/* ---- 版面: 正文居中单栏, 目录浮在右侧留白里, 不占列 ---- */
 	.article-layout {
 		display: grid;
 		grid-template-columns: minmax(0, var(--measure));
 		justify-content: center;
 		padding: 2.75rem 0 1rem;
 	}
-	@media (min-width: 1040px) {
-		.article-layout {
-			grid-template-columns: var(--rail) minmax(0, var(--measure));
-			column-gap: 80px; /* 200 + 80 + 680 = --shell, 目录和正文两侧都与页头对齐 */
-		}
-	}
 
-	/* ---- 目录 (宽屏侧栏) ---- */
-	.toc-rail {
+	/* ---- 目录: 做法参考少数派。窗口够宽才出现, 不够宽就完全不显示, 只留正文。
+	   平时是一列刻度, 垂直居中悬在正文右侧; 移上去、键盘聚焦或用图钉固定时展开成文字 ---- */
+	.toc {
 		display: none;
 	}
-	@media (min-width: 1040px) {
-		.toc-rail {
+	@media (min-width: 1280px) and (hover: hover) {
+		.toc {
 			display: block;
-			position: sticky;
-			top: calc(var(--header-h) + 1.5rem);
-			max-height: calc(100dvh - var(--header-h) - 4rem);
+			position: fixed;
+			inset: calc(var(--header-h) + 1rem) auto 2rem calc(50% + var(--measure) / 2 + 2.5rem);
+			width: min(17rem, calc(50% - var(--measure) / 2 - 3.5rem));
+			height: fit-content;
+			max-height: calc(100dvh - var(--header-h) - 3rem);
+			margin-block: auto;
+			padding-bottom: 2rem; /* 和图钉那一行等高, 展开前后列表中心不动 */
 			overflow-y: auto;
-			padding-right: 0.5rem;
+			overscroll-behavior: contain;
 			scrollbar-width: thin;
 		}
 	}
-	.toc-title {
-		margin-bottom: 0.75rem;
+	.toc-pin {
+		position: sticky;
+		top: 0;
+		z-index: 1;
+		display: flex;
+		align-items: center;
+		justify-content: flex-end;
+		width: 100%;
+		height: 2rem;
+		padding: 0 0.5rem 0 0;
+		border: 0;
+		background: var(--bg);
+		color: var(--fg-3);
+		cursor: pointer;
+	}
+	.toc-pin svg {
+		transform: rotate(45deg);
+		transition: transform 0.18s ease;
+	}
+	.toc-pin:hover,
+	.toc.is-pinned .toc-pin {
+		color: var(--fg);
+	}
+	.toc.is-pinned .toc-pin svg {
+		transform: none;
+		fill: currentColor;
 	}
 	.toc-list {
 		list-style: none;
@@ -356,81 +415,64 @@ const seriesIndex = seriesMeta && seriesMeta.index !== id && hasSeriesIndex ? se
 		margin: 0;
 	}
 	.toc-list a {
+		position: relative;
 		display: block;
-		padding: 0.3rem 0;
+		padding: 0.36rem 0.5rem 0.36rem 1.1rem;
+		overflow: hidden;
 		color: var(--fg-2);
-		font-size: 0.8rem;
+		font-size: 0.86rem;
 		line-height: 1.55;
+		white-space: nowrap;
+		text-overflow: ellipsis;
 		transition: color 0.16s ease;
 	}
 	.toc-list a:hover {
 		color: var(--fg);
 		text-decoration: none;
 	}
-	.toc-list .lv3 a {
-		padding-left: 0.9rem;
+	.toc-list a::before {
+		content: '';
+		position: absolute;
+		inset: 0.4rem auto 0.4rem 0;
+		width: 2px;
+		border-radius: 1px;
+		background: var(--border-2);
+		transition: background-color 0.16s ease;
 	}
-	/* 当前小节: scrollspy 脚本切换。只变颜色不变字重, 避免长标题高亮时重新折行 */
+	.toc-list a span {
+		transition: opacity 0.24s ease;
+	}
+	/* 当前小节: scrollspy 脚本切换。只变颜色不变字重 */
 	.toc-list a.is-active {
-		color: var(--fg);
+		color: var(--accent-text);
 	}
-
-	/* ---- 目录 (窄屏折叠, 零 JS) ---- */
-	.toc-inline {
-		display: block;
-		margin: 0 0 2.5rem;
-		border-block: 1px solid var(--border);
+	.toc-list a.is-active::before {
+		background: var(--accent-text);
 	}
-	@media (min-width: 1040px) {
-		.toc-inline {
-			display: none;
-		}
+	.toc :focus-visible {
+		outline-offset: -2px; /* 滚动容器会裁掉外扩的焦点框 */
 	}
-	.toc-inline summary {
-		display: flex;
-		align-items: center;
-		gap: 0.6rem;
-		cursor: pointer;
-		list-style: none;
-		padding: 0.8rem 0;
-		font-size: 0.85rem;
-		color: var(--fg);
-		min-height: 44px;
+	/* 收起状态 */
+	.toc:not(:hover, :has(:focus-visible), .is-pinned) {
+		width: 2.5rem;
+		padding: 0.5rem 0;
+		overflow: hidden;
 	}
-	.toc-inline summary::-webkit-details-marker {
+	.toc:not(:hover, :has(:focus-visible), .is-pinned) .toc-pin {
 		display: none;
 	}
-	.toc-inline summary::after {
-		content: '+';
-		margin-left: auto;
-		font-family: var(--font-mono);
-		font-size: 1.05rem;
-		color: var(--fg-3);
-		line-height: 1;
+	.toc:not(:hover, :has(:focus-visible), .is-pinned) .toc-list a {
+		height: 12px;
+		padding: 0;
 	}
-	.toc-inline[open] summary::after {
-		content: '–';
+	.toc:not(:hover, :has(:focus-visible), .is-pinned) .toc-list a::before {
+		inset: 3px auto 3px 0;
 	}
-	.toc-inline summary b {
-		font-weight: 600;
+	.toc:not(:hover, :has(:focus-visible), .is-pinned) .toc-list a.is-active::before {
+		background: var(--fg-2);
 	}
-	.toc-inline summary span {
-		color: var(--fg-2);
-		font-size: 0.8rem;
-	}
-	.toc-inline .toc-list {
-		margin: 0 0 1rem;
-	}
-	/* 行高按指针类型区分: 触屏 44px 可点目标, 鼠标指针下收紧 */
-	.toc-inline .toc-list a {
-		min-height: 38px;
-		display: flex;
-		align-items: center;
-	}
-	@media (pointer: coarse) {
-		.toc-inline .toc-list a {
-			min-height: 44px;
-		}
+	.toc:not(:hover, :has(:focus-visible), .is-pinned) .toc-list a span {
+		opacity: 0; /* 不用 visibility: 读屏仍要能读到链接名 */
 	}
 
 	/* ---- 标题区 ---- */
@@ -545,6 +587,26 @@ const seriesIndex = seriesMeta && seriesMeta.index !== id && hasSeriesIndex ? se
 	.revision a:hover {
 		color: var(--fg);
 	}
+	.neighbors {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1.25rem 2.5rem;
+		margin-top: 1.75rem;
+	}
+	.neighbor {
+		color: var(--fg);
+		font-size: 0.95rem;
+		line-height: 1.6;
+	}
+	.neighbor span {
+		display: block;
+		color: var(--fg-2);
+		font-size: 0.8rem;
+	}
+	.neighbor--next {
+		grid-column: 2;
+		text-align: right;
+	}
 	.article-nav {
 		display: flex;
 		flex-wrap: wrap;
@@ -559,6 +621,13 @@ const seriesIndex = seriesMeta && seriesMeta.index !== id && hasSeriesIndex ? se
 	@media (max-width: 620px) {
 		.article-layout {
 			padding-top: 1.5rem;
+		}
+		.neighbors {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.neighbor--next {
+			grid-column: auto;
+			text-align: left;
 		}
 	}
 </style>

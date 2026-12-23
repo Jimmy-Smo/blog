@@ -39,15 +39,15 @@ const posts = await getEnglishPosts();
 							<a class="entry" href={`/en/blog/${post.id}/`}>
 								<div class="entry-stamp">
 									<b>{formatPostDate(post.data.date)}</b>
-									{post.data.status !== 'evergreen' && (
-										<span class="entry-status">{STATUS_META_EN[post.data.status].label}</span>
+									{STATUS_META_EN[post.data.status].badge && (
+										<span class="entry-status">{STATUS_META_EN[post.data.status].badge}</span>
 									)}
 								</div>
 								<div class="entry-body">
 									<h2 class="entry-title">{post.data.title}</h2>
 									<p class="entry-desc">{post.data.description}</p>
 									<div class="entry-tags">
-										<span class="entry-topic">{TOPICS[post.data.topic].label}</span>
+										<span class="entry-topic">{TOPICS[post.data.topic].labelEn}</span>
 										{post.data.tags.map((tag) => (
 											<span>{tag}</span>
 										))}
