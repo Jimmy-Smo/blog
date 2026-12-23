@@ -461,7 +461,6 @@ main {
 	font-size: 0.92rem;
 	line-height: 1.75;
 	margin: 0;
-	text-wrap: pretty;
 }
 .entry-tags {
 	display: flex;
