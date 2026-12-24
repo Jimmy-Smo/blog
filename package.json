@@ -28,7 +28,7 @@
 		"@astrojs/sitemap": "^3.7.3",
 		"@fontsource-variable/jetbrains-mono": "5.3.1",
 		"@tailwindcss/vite": "^4.3.3",
-		"astro": "^7.2.8",
+		"astro": "^7.5.2",
 		"astro-mermaid": "^2.1.0",
 		"astro-pagefind": "^2.0.1",
 		"mermaid": "^12.4.1",
@@ -38,6 +38,6 @@
 	},
 	"devDependencies": {
 		"lxgw-wenkai-webfont": "^1.7.0",
-		"wrangler": "^4.125.0"
+		"wrangler": "^4.175.0"
 	}
 }
