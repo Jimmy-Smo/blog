@@ -292,9 +292,6 @@ const seriesIndex = seriesMeta && seriesMeta.index !== id && hasSeriesIndex ? se
 					setActive(active);
 				}
 				toc.addEventListener('mouseenter', reveal); // 刻度展开成文字后, 当前项可能在可视范围外
-				toc.addEventListener('click', function (e) {
-					if (e.target.closest('a')) close();
-				});
 				// 图钉: 固定后目录一直展开, 换文章也记得
 				var pin = toc.querySelector('.toc-pin');
 				pin.setAttribute('aria-pressed', String(toc.classList.contains('is-pinned')));
