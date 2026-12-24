@@ -6,7 +6,7 @@ updated: 2026-12-24T15:55:07+08:00
 topic: business
 tags: []
 status: evergreen
-draft: true
+draft: false
 ---
 
 前阵子听中信书院播客《知本论》第 133 期，主播孙冰洁对谈中国人民大学经济学教授聂辉华，聊「经济下行期，体制内是避险最优解吗？」。
