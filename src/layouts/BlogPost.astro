@@ -15,13 +15,13 @@ import { HTML_LANG, STATUS_META_EN, UI, enPostUrl, zhPostUrl, type Lang } from '
 type Props = CollectionEntry<'blog'>['data'] & {
 	id: string;
 	headings: MarkdownHeading[];
-	/** 默认中文; 英文版文章传 'en'。 */
+	/** 默認中文; 英文版文章傳 'en'。 */
 	lang?: Lang;
-	/** 这篇有另一种语言的版本 (中文原文有英文版, 或英文版本身)。 */
+	/** 這篇有另一種語言的版本 (中文原文有英文版, 或英文版本身)。 */
 	hasTranslation?: boolean;
-	/** 系列索引已通过发布门槛; 未发布时成员页不链接到它。 */
+	/** 系列索引已通過發佈門檻; 未發佈時成員頁不鏈接到它。 */
 	hasSeriesIndex?: boolean;
-	/** 同主题里更早 / 更新的一篇, 文末导航用。 */
+	/** 同主題裡更早 / 更新的一篇, 文末導航用。 */
 	prev?: CollectionEntry<'blog'>;
 	next?: CollectionEntry<'blog'>;
 };
@@ -30,18 +30,18 @@ const { title, description, date, updated, topic, tags, status, heroImage, id, h
 const t = UI[lang];
 const isEn = lang === 'en';
 
-// 目录只收 h2, 带上 h3 会太长; 少于 2 节的短文不出目录。
+// 目錄只收 h2, 帶上 h3 會太長; 少於 2 節的短文不出目錄。
 const toc = headings.filter((h) => h.depth === 2);
 const meta = isEn ? { ...STATUS_META[status], ...STATUS_META_EN[status] } : STATUS_META[status];
-// 修订日期只在和文章日期不同的时候显示。
+// 修訂日期只在和文章日期不同的時候顯示。
 const day = formatPostDate;
 const revised = updated && day(updated) !== day(date) ? updated : undefined;
 const topicLabel = isEn ? TOPICS[topic].labelEn : TOPICS[topic].label;
 const sourceUrl = `${GITHUB_REPO}/blob/main/content/${isEn ? 'en/' : ''}${id}.md`;
-// 语言切换: 有对应版本就互指, 没有就交给 Header 的默认值 (另一语言首页)。
+// 語言切換: 有對應版本就互指, 沒有就交給 Header 的默認值 (另一語言首頁)。
 const altHref = hasTranslation ? (isEn ? zhPostUrl(id) : enPostUrl(id)) : undefined;
 const alternates = hasTranslation ? { zh: zhPostUrl(id), en: enPostUrl(id) } : undefined;
-// 系列文章 (非索引页本身) 在标题区和文末给一条回索引页的路。
+// 系列文章 (非索引頁本身) 在標題區和文末給一條回索引頁的路。
 const seriesMeta = series && !isEn ? SERIES[series] : undefined;
 const seriesIndex = seriesMeta && seriesMeta.index !== id && hasSeriesIndex ? seriesMeta : undefined;
 ---
@@ -53,7 +53,7 @@ const seriesIndex = seriesMeta && seriesMeta.index !== id && hasSeriesIndex ? se
 
 	<body>
 		<Header lang={lang} altHref={altHref} />
-		{/* 阅读进度: 纯 CSS 滚动驱动动画, 不支持时整条隐藏 */}
+		{/* 閱讀進度: 純 CSS 滾動驅動動畫, 不支持時整條隱藏 */}
 		<div class="reading-progress" aria-hidden="true"></div>
 		<main id="main" class="shell article-main">
 			<div class="article-layout">
@@ -96,7 +96,7 @@ const seriesIndex = seriesMeta && seriesMeta.index !== id && hasSeriesIndex ? se
 							</ul>
 						</nav>
 						<script is:inline>
-							// 固定状态要在首帧前恢复, 否则目录会先收起再弹开
+							// 固定狀態要在首幀前恢復, 否則目錄會先收起再彈開
 							try {
 								if (localStorage.getItem('toc-pinned')) document.getElementById('toc').classList.add('is-pinned');
 							} catch (e) {}
@@ -114,7 +114,7 @@ const seriesIndex = seriesMeta && seriesMeta.index !== id && hasSeriesIndex ? se
 						</p>
 						<h1 class="article-title">{title}</h1>
 						<p class="article-lede">{description}</p>
-						{/* 一行元信息: 日期、修订、时效状态、标签。状态只标「已归档」。 */}
+						{/* 一行元信息: 日期、修訂、時效狀態、標籤。狀態只標「已歸檔」。 */}
 						<p class="article-meta">
 							<span>
 								<FormattedDate date={date} lang={lang} />
@@ -136,7 +136,7 @@ const seriesIndex = seriesMeta && seriesMeta.index !== id && hasSeriesIndex ? se
 							}
 							{seriesIndex && <a href={`/blog/${seriesIndex.index}/`}>{t.series}{seriesIndex.label}</a>}
 							{altHref && (
-								<a href={altHref} hreflang={isEn ? 'zh-CN' : 'en'} lang={isEn ? 'zh-CN' : 'en'}>
+								<a href={altHref} hreflang={isEn ? 'zh-Hant' : 'en'} lang={isEn ? 'zh-Hant' : 'en'}>
 									{t.translationLink}
 								</a>
 							)}
@@ -146,7 +146,7 @@ const seriesIndex = seriesMeta && seriesMeta.index !== id && hasSeriesIndex ? se
 						{
 							isEn && hasTranslation && (
 								<p class="staleness translation-note">
-									Translated from the <a href={zhPostUrl(id)} lang="zh-CN">Chinese original</a> with AI
+									Translated from the <a href={zhPostUrl(id)} lang="zh-Hant">Chinese original</a> with AI
 									assistance. Where the two differ, the Chinese version is authoritative.
 								</p>
 							)
@@ -161,7 +161,7 @@ const seriesIndex = seriesMeta && seriesMeta.index !== id && hasSeriesIndex ? se
 						)
 					}
 
-					{/* data-pagefind-body 让 Pagefind 只索引正文, 摘要里不会混进导航和页脚 */}
+					{/* data-pagefind-body 讓 Pagefind 只索引正文, 摘要裡不會混進導航和頁腳 */}
 					<div class="prose" data-pagefind-body>
 						<slot />
 					</div>
@@ -196,7 +196,7 @@ const seriesIndex = seriesMeta && seriesMeta.index !== id && hasSeriesIndex ? se
 							)}
 							{isEn ? (
 								altHref && (
-									<a href={altHref} lang="zh-CN">
+									<a href={altHref} lang="zh-Hant">
 										{t.translationLink}
 									</a>
 								)
@@ -211,11 +211,11 @@ const seriesIndex = seriesMeta && seriesMeta.index !== id && hasSeriesIndex ? se
 		<Footer lang={lang} />
 
 		<script is:inline>
-			// 代码块: 复制、长行换行、长代码展开。无 JS 时按钮由 CSS 隐藏, 代码全部显示。
+			// 代碼塊: 複製、長行換行、長代碼展開。無 JS 時按鈕由 CSS 隱藏, 代碼全部顯示。
 			(function () {
 				var blocks = document.querySelectorAll('.code-block');
 				if (!blocks.length) return;
-				// 只有代码真的横向溢出时才出现换行按钮
+				// 只有代碼真的橫向溢出時才出現換行按鈕
 				function measure() {
 					blocks.forEach(function (b) {
 						if (b.classList.contains('is-wrapped')) return;
@@ -254,7 +254,7 @@ const seriesIndex = seriesMeta && seriesMeta.index !== id && hasSeriesIndex ? se
 						btn.setAttribute('aria-expanded', open ? 'true' : 'false');
 						if (!btn.dataset.expand) btn.dataset.expand = btn.textContent;
 						btn.textContent = open ? btn.dataset.collapse : btn.dataset.expand;
-						// 收起时如果块顶已经滚出视口, 拉回来, 免得读者停在后文中间
+						// 收起時如果塊頂已經滾出視口, 拉回來, 免得讀者停在後文中間
 						if (!open && block.getBoundingClientRect().top < 0) block.scrollIntoView({ block: 'start' });
 					}
 				});
@@ -262,7 +262,7 @@ const seriesIndex = seriesMeta && seriesMeta.index !== id && hasSeriesIndex ? se
 		</script>
 
 		<script is:inline>
-			// 目录: 桌面端右侧悬浮刻度 + 滚动高亮; 移动端/窄屏右下角悬浮按钮 + 底部抽屉。
+			// 目錄: 桌面端右側懸浮刻度 + 滾動高亮; 移動端/窄屏右下角懸浮按鈕 + 底部抽屜。
 			(function () {
 				var toc = document.getElementById('toc');
 				if (!toc) return;
@@ -284,7 +284,7 @@ const seriesIndex = seriesMeta && seriesMeta.index !== id && hasSeriesIndex ? se
 				function top(h) {
 					return h.getBoundingClientRect().top + window.scrollY;
 				}
-				// 长目录里让当前项保持可见。只动目录自己的滚动条, scrollIntoView 会带着页面一起滚。
+				// 長目錄裡讓當前項保持可見。只動目錄自己的滾動條, scrollIntoView 會帶著頁面一起滾。
 				function reveal() {
 					var a = toc.querySelector('a.is-active');
 					if (!a || !toc.clientHeight) return;
@@ -323,15 +323,15 @@ const seriesIndex = seriesMeta && seriesMeta.index !== id && hasSeriesIndex ? se
 				}
 				function onScroll() {
 					updateFab();
-					// 移动端抽屉未打开时跳过计算, 打开瞬间再同步当前小节
+					// 移動端抽屜未打開時跳過計算, 打開瞬間再同步當前小節
 					if (!desktopMq.matches && !toc.classList.contains('is-open')) return;
-					var pos = window.scrollY + 120; // 粘性头部 + 一点余量
+					var pos = window.scrollY + 120; // 粘性頭部 + 一點餘量
 					var active = null;
 					for (var i = 0; i < heads.length; i++) {
 						if (top(heads[i]) <= pos) active = heads[i];
 						else break;
 					}
-					// 滚到页尾时高亮最后一节
+					// 滾到頁尾時高亮最後一節
 					if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) {
 						active = heads[heads.length - 1];
 					}
@@ -385,8 +385,8 @@ const seriesIndex = seriesMeta && seriesMeta.index !== id && hasSeriesIndex ? se
 						onScroll();
 					}
 				});
-				toc.addEventListener('mouseenter', reveal); // 刻度展开成文字后, 当前项可能在可视范围外
-				// 图钉: 固定后目录一直展开, 换文章也记得
+				toc.addEventListener('mouseenter', reveal); // 刻度展開成文字後, 當前項可能在可視範圍外
+				// 圖釘: 固定後目錄一直展開, 換文章也記得
 				var pin = toc.querySelector('.toc-pin');
 				pin.setAttribute('aria-pressed', String(toc.classList.contains('is-pinned')));
 				pin.addEventListener('click', function () {
@@ -412,7 +412,7 @@ const seriesIndex = seriesMeta && seriesMeta.index !== id && hasSeriesIndex ? se
 		padding: 0;
 	}
 
-	/* ---- 阅读进度: 纯 CSS 滚动驱动动画, 不支持时整条隐藏而不是卡在 0% ---- */
+	/* ---- 閱讀進度: 純 CSS 滾動驅動動畫, 不支持時整條隱藏而不是卡在 0% ---- */
 	.reading-progress {
 		position: fixed;
 		inset: 0 0 auto 0;
@@ -427,7 +427,7 @@ const seriesIndex = seriesMeta && seriesMeta.index !== id && hasSeriesIndex ? se
 		.reading-progress {
 			display: block;
 			animation-name: read-through;
-			animation-duration: auto; /* 滚动时间轴下必须显式声明, 简写会把它重置成 0s */
+			animation-duration: auto; /* 滾動時間軸下必須顯式聲明, 簡寫會把它重置成 0s */
 			animation-timing-function: linear;
 			animation-fill-mode: both;
 			animation-timeline: scroll(root block);
@@ -442,7 +442,7 @@ const seriesIndex = seriesMeta && seriesMeta.index !== id && hasSeriesIndex ? se
 		}
 	}
 
-	/* ---- 版面: 正文居中单栏, 目录浮在右侧留白里, 不占列 ---- */
+	/* ---- 版面: 正文居中單欄, 目錄浮在右側留白裡, 不佔列 ---- */
 	.article-layout {
 		display: grid;
 		grid-template-columns: minmax(0, var(--measure));
@@ -450,9 +450,9 @@ const seriesIndex = seriesMeta && seriesMeta.index !== id && hasSeriesIndex ? se
 		padding: 2.75rem 0 1rem;
 	}
 
-	/* ---- 目录: 做法参考少数派。
-	   桌面宽屏 (>=1280px 且有鼠标): 右侧悬浮刻度, 移上去/聚焦/图钉固定时展开成文字。
-	   移动端 / 窄屏: 右下角悬浮按钮, 点击从底部弹起目录抽屉。 ---- */
+	/* ---- 目錄: 做法參考少數派。
+	   桌面寬屏 (>=1280px 且有鼠標): 右側懸浮刻度, 移上去/聚焦/圖釘固定時展開成文字。
+	   移動端 / 窄屏: 右下角懸浮按鈕, 點擊從底部彈起目錄抽屜。 ---- */
 	.toc-fab,
 	.toc-backdrop,
 	.toc-head,
@@ -490,7 +490,7 @@ const seriesIndex = seriesMeta && seriesMeta.index !== id && hasSeriesIndex ? se
 	.toc-list a span {
 		transition: opacity 0.24s ease;
 	}
-	/* 当前小节: scrollspy 脚本切换。只变颜色不变字重 */
+	/* 當前小節: scrollspy 腳本切換。只變顏色不變字重 */
 	.toc-list a.is-active {
 		color: var(--accent-text);
 	}
@@ -498,7 +498,7 @@ const seriesIndex = seriesMeta && seriesMeta.index !== id && hasSeriesIndex ? se
 		background: var(--accent-text);
 	}
 	.toc :focus-visible {
-		outline-offset: -2px; /* 滚动容器会裁掉外扩的焦点框 */
+		outline-offset: -2px; /* 滾動容器會裁掉外擴的焦點框 */
 	}
 
 	@media (min-width: 1280px) and (hover: hover) {
@@ -510,7 +510,7 @@ const seriesIndex = seriesMeta && seriesMeta.index !== id && hasSeriesIndex ? se
 			height: fit-content;
 			max-height: calc(100dvh - var(--header-h) - 3rem);
 			margin-block: auto;
-			padding-bottom: 2rem; /* 和图钉那一行等高, 展开前后列表中心不动 */
+			padding-bottom: 2rem; /* 和圖釘那一行等高, 展開前後列表中心不動 */
 			overflow-y: auto;
 			overscroll-behavior: contain;
 			scrollbar-width: thin;
@@ -551,7 +551,7 @@ const seriesIndex = seriesMeta && seriesMeta.index !== id && hasSeriesIndex ? se
 		.toc-list a::before {
 			inset: 0.4rem auto 0.4rem 0;
 		}
-		/* 收起状态 */
+		/* 收起狀態 */
 		.toc:not(:hover, :has(:focus-visible), .is-pinned) {
 			width: 2.5rem;
 			padding: 0.5rem 0;
@@ -571,7 +571,7 @@ const seriesIndex = seriesMeta && seriesMeta.index !== id && hasSeriesIndex ? se
 			background: var(--fg-2);
 		}
 		.toc:not(:hover, :has(:focus-visible), .is-pinned) .toc-list a span {
-			opacity: 0; /* 不用 visibility: 读屏仍要能读到链接名 */
+			opacity: 0; /* 不用 visibility: 讀屏仍要能讀到鏈接名 */
 		}
 	}
 
@@ -714,7 +714,7 @@ const seriesIndex = seriesMeta && seriesMeta.index !== id && hasSeriesIndex ? se
 		}
 	}
 
-	/* ---- 标题区 ---- */
+	/* ---- 標題區 ---- */
 	.article-head {
 		margin-bottom: 3.5rem;
 	}
@@ -736,7 +736,7 @@ const seriesIndex = seriesMeta && seriesMeta.index !== id && hasSeriesIndex ? se
 	.article-title {
 		font-family: var(--font-kai);
 		font-size: 2.3rem;
-		font-weight: 400; /* 霞鹜文楷只引入了 regular, 700 是浏览器合成的假粗体 */
+		font-weight: 400; /* 霞鶩文楷只引入了 regular, 700 是瀏覽器合成的假粗體 */
 		line-height: 1.35;
 		margin: 0 0 1rem;
 		text-wrap: pretty;
@@ -791,7 +791,7 @@ const seriesIndex = seriesMeta && seriesMeta.index !== id && hasSeriesIndex ? se
 		font-size: 0.85rem;
 		line-height: 1.65;
 	}
-	/* 楷体只为中文准备, 英文版标题回到无衬线 */
+	/* 楷體只為中文準備, 英文版標題回到無襯線 */
 	html[lang='en'] .article-title {
 		font-family: var(--font-sans);
 		font-weight: 600;

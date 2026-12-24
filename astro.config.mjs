@@ -16,21 +16,21 @@ import rehypeTableScroll from './src/plugins/rehype-table-scroll.mjs';
 
 // https://astro.build/config
 export default defineConfig({
-  // 必填: sitemap / RSS / canonical 都靠它拼绝对 URL, 漏了会在构建 RSS 时报错。
+  // 必填: sitemap / RSS / canonical 都靠它拼絕對 URL, 漏了會在構建 RSS 時報錯。
   site: 'https://jimmy42x.com',
 
-  // 产出 /blog/xxx/index.html, URL 带尾斜杠。
-  // 与 Workers 的 html_handling 默认值 auto-trailing-slash 保持一致, 避免来回 301。
+  // 產出 /blog/xxx/index.html, URL 帶尾斜槓。
+  // 與 Workers 的 html_handling 默認值 auto-trailing-slash 保持一致, 避免來回 301。
   build: { format: 'directory' },
 
-  // pagefind() 必须排在最后: 它在构建结束后扫描 dist/*.html 生成静态索引。
-  // mermaid() 是客户端渲染: 只有含 ```mermaid 围栏的页面才会拉 mermaid chunk,
-  // autoTheme 跟随 html[data-theme], 由 BaseHead 的内联脚本保证该属性始终存在。
+  // pagefind() 必須排在最後: 它在構建結束後掃描 dist/*.html 生成靜態索引。
+  // mermaid() 是客戶端渲染: 只有含 ```mermaid 圍欄的頁面才會拉 mermaid chunk,
+  // autoTheme 跟隨 html[data-theme], 由 BaseHead 的內聯腳本保證該屬性始終存在。
   //
-  // mermaidConfig 是静态对象, 两个主题共用, 所以这里只能放与明暗无关的值。
-  // 颜色交给 autoTheme 在 default/dark 两套内置主题之间切换: 往 themeVariables
-  // 里塞死 hex 会让其中一边配色错乱。字体不参与 mermaid 的颜色运算, 可以安全覆盖,
-  // 否则中文标签会掉进 mermaid 默认的 trebuchet 栈, 和正文不一致。
+  // mermaidConfig 是靜態對象, 兩個主題共用, 所以這裡只能放與明暗無關的值。
+  // 顏色交給 autoTheme 在 default/dark 兩套內置主題之間切換: 往 themeVariables
+  // 裡塞死 hex 會讓其中一邊配色錯亂。字體不參與 mermaid 的顏色運算, 可以安全覆蓋,
+  // 否則中文標籤會掉進 mermaid 默認的 trebuchet 棧, 和正文不一致。
   integrations: [
     mdx(),
     mermaid({
@@ -45,8 +45,8 @@ export default defineConfig({
     pagefind(),
   ],
 
-  // 代码块双主题: 输出 --shiki-light/--shiki-dark 两组 CSS 变量,
-  // global.css 里按 prefers-color-scheme 切换。
+  // 代碼塊雙主題: 輸出 --shiki-light/--shiki-dark 兩組 CSS 變量,
+  // global.css 裡按 prefers-color-scheme 切換。
   markdown: {
     processor: unified({ rehypePlugins: [rehypeCodeFold, rehypeItemList, rehypeProseImages, rehypeReferences, rehypeTableScroll] }),
     shikiConfig: {
@@ -57,7 +57,7 @@ export default defineConfig({
 
   fonts: [
       {
-          // 代码字体: JetBrains Mono 可变字重, 只取拉丁子集 (约 40KB), 中文注释回落到系统字体。
+          // 代碼字體: JetBrains Mono 可變字重, 只取拉丁子集 (約 40KB), 中文註釋回落到系統字體。
           provider: fontProviders.local(),
           name: 'JetBrains Mono',
           cssVariable: '--font-code',

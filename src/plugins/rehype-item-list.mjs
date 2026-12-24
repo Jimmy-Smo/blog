@@ -1,17 +1,17 @@
-// 物品清单: 把「加粗名称 + 硬换行 + 说明」的无序列表转成 <dl class="item-list">,
-// 样式里排成左名称、右说明两栏。Markdown 写法:
+// 物品清單: 把「加粗名稱 + 硬換行 + 說明」的無序列表轉成 <dl class="item-list">,
+// 樣式裡排成左名稱、右說明兩欄。Markdown 寫法:
 //
-//   - **闪极小灵充 67W**\
-//     体积够小, 出门带这一颗头就够。
+//   - **閃極小靈充 67W**\
+//     體積夠小, 出門帶這一顆頭就夠。
 //
-// 硬换行是作者的显式开关: 整个列表每一项都这样写才转换, 普通的「**术语**: 解释」
-// 列表不受影响。源文件在 GitHub 或 RSS 里仍是正常的列表。
+// 硬換行是作者的顯式開關: 整個列表每一項都這樣寫才轉換, 普通的「**術語**: 解釋」
+// 列表不受影響。源文件在 GitHub 或 RSS 裡仍是正常的列表。
 const isBlank = (node) => node.type === 'text' && node.value.trim() === '';
 const isTag = (node, name) => node?.type === 'element' && node.tagName === name;
 
 function splitItem(li) {
 	const nodes = li.children.filter((n) => !isBlank(n));
-	// 列表项之间空行时, 内容会多包一层 <p>
+	// 列表項之間空行時, 內容會多包一層 <p>
 	const parts = nodes.length === 1 && isTag(nodes[0], 'p') ? nodes[0].children : li.children;
 	const start = parts.findIndex((n) => !isBlank(n));
 	if (!isTag(parts[start], 'strong') || !isTag(parts[start + 1], 'br')) return null;

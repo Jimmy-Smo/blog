@@ -1,19 +1,19 @@
 version: 2
 updates:
-  # 版本更新的 PR 提到 dev, 合并后随正常发布流程进 main, 不会直接触发部署。
-  # 安全更新不受 target-branch 和 cooldown 影响, 会直接提到 main。
+  # 版本更新的 PR 提到 dev, 合併後隨正常發佈流程進 main, 不會直接觸發部署。
+  # 安全更新不受 target-branch 和 cooldown 影響, 會直接提到 main。
   - package-ecosystem: npm
     directory: /
     target-branch: dev
     schedule:
       interval: monthly
-    # 新版本先放 7 天再升, 避开刚发布就被撤回或投毒的版本。
+    # 新版本先放 7 天再升, 避開剛發佈就被撤回或投毒的版本。
     cooldown:
       default-days: 7
     commit-message:
       prefix: "chore(deps)"
     groups:
-      # 小版本合成一个 PR; 大版本各自单独一个, 方便逐个验证。
+      # 小版本合成一個 PR; 大版本各自單獨一個, 方便逐個驗證。
       npm-minor:
         update-types: [minor, patch]
 

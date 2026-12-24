@@ -1,10 +1,10 @@
 // 全站共用的常量。
 
-export const SITE_TITLE = '拾雾';
-export const SITE_DESCRIPTION = '一个个人博客，写学到的，也写看到的、想到的。';
+export const SITE_TITLE = '拾霧';
+export const SITE_DESCRIPTION = '一個個人博客，寫學到的，也寫看到的、想到的。';
 export const SITE_URL = 'https://jimmy42x.com';
 
-/** R2 图床域名，文章里的图片一律写这个绝对 URL。 */
+/** R2 圖床域名，文章裡的圖片一律寫這個絕對 URL。 */
 export const IMAGE_HOST = 'https://img.jimmy42x.com';
 
 export const GITHUB_REPO = 'https://github.com/Jimmy-Smo/blog';

@@ -1,15 +1,15 @@
-# 2026-11 标签拆成「主题 + 标签」后, 原来的四个货架标签改成了主题页。
+# 2026-11 標籤拆成「主題 + 標籤」後, 原來的四個貨架標籤改成了主題頁。
 /tags/engineering/ /topics/engineering/ 301
 /tags/ai-tools/ /topics/ai/ 301
 /tags/business/ /topics/business/ 301
 /tags/reading/ /topics/reading/ 301
 
-# AI 编程工作流重写后不再使用 cursor 标签, 保留旧入口。
+# AI 編程工作流重寫後不再使用 cursor 標籤, 保留舊入口。
 /tags/cursor/ /topics/ai/ 301
 
-# 商业高手心法五篇笔记合并, 旧地址跳到对应章节。
-/blog/business/macro-lenses-for-business/ /blog/business/business-judgment-notes/#%E7%9C%8B%E6%87%82%E5%AE%8F%E8%A7%82 301
-/blog/business/finding-opportunities/ /blog/business/business-judgment-notes/#%E5%AF%BB%E6%89%BE%E6%9C%BA%E4%BC%9A 301
-/blog/business/strategy-under-uncertainty/ /blog/business/business-judgment-notes/#%E5%88%B6%E5%AE%9A%E6%88%98%E7%95%A5 301
-/blog/business/building-products/ /blog/business/business-judgment-notes/#%E6%89%93%E9%80%A0%E4%BA%A7%E5%93%81 301
-/blog/business/long-term-survival/ /blog/business/business-judgment-notes/#%E9%95%BF%E6%9C%9F%E4%B8%8D%E8%B4%A5 301
+# 商業高手心法五篇筆記合併, 舊地址跳到對應章節。
+/blog/business/macro-lenses-for-business/ /blog/business/business-judgment-notes/#%E7%9C%8B%E6%87%82%E5%AE%8F%E8%A7%80 301
+/blog/business/finding-opportunities/ /blog/business/business-judgment-notes/#%E5%B0%8B%E6%89%BE%E6%A9%9F%E6%9C%83 301
+/blog/business/strategy-under-uncertainty/ /blog/business/business-judgment-notes/#%E5%88%B6%E5%AE%9A%E6%88%B0%E7%95%A5 301
+/blog/business/building-products/ /blog/business/business-judgment-notes/#%E6%89%93%E9%80%A0%E7%94%A2%E5%93%81 301
+/blog/business/long-term-survival/ /blog/business/business-judgment-notes/#%E9%95%B7%E6%9C%9F%E4%B8%8D%E6%95%97 301

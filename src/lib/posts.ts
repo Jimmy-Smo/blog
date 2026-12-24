@@ -5,15 +5,15 @@ export type Post = CollectionEntry<'blog'>;
 export type EnPost = CollectionEntry<'en'>;
 
 /**
- * 已发布文章, 按完整文章时间倒序。
- * draft 只在生产构建时过滤——`astro dev` 里仍能预览草稿。
+ * 已發佈文章, 按完整文章時間倒序。
+ * draft 只在生產構建時過濾——`astro dev` 裡仍能預覽草稿。
  */
 export async function getPublishedPosts(): Promise<Post[]> {
 	const posts = await getCollection('blog', ({ data }) => !data.draft || !import.meta.env.PROD);
 	return posts.sort((a, b) => comparePostDates(a.data.date, b.data.date, a.id, b.id));
 }
 
-/** 英文版文章, 和中文同样的草稿规则, 按完整文章时间倒序。 */
+/** 英文版文章, 和中文同樣的草稿規則, 按完整文章時間倒序。 */
 export async function getEnglishPosts(): Promise<EnPost[]> {
 	const posts = await getCollection('en', ({ data }) => !data.draft || !import.meta.env.PROD);
 	return posts.sort((a, b) => comparePostDates(a.data.date, b.data.date, a.id, b.id));
@@ -24,7 +24,7 @@ export async function getTranslatedIds(): Promise<Set<string>> {
 	return new Set((await getEnglishPosts()).map((p) => p.id));
 }
 
-/** 汇总标签及出现次数, 按数量倒序。 */
+/** 彙總標籤及出現次數, 按數量倒序。 */
 export function collectTags(posts: Post[]): Array<{ tag: string; count: number }> {
 	const map = new Map<string, number>();
 	for (const post of posts) {
@@ -37,7 +37,7 @@ export function collectTags(posts: Post[]): Array<{ tag: string; count: number }
 		.sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag));
 }
 
-/** 按站点时区的年份分组, 新的年份在前。跨年才需要把结果渲染成带标题的多段。 */
+/** 按站點時區的年份分組, 新的年份在前。跨年才需要把結果渲染成帶標題的多段。 */
 export function groupByYear(posts: Post[]): Array<{ year: number; posts: Post[] }> {
 	const map = new Map<number, Post[]>();
 	for (const post of posts) {
@@ -54,40 +54,40 @@ export function groupByYear(posts: Post[]): Array<{ year: number; posts: Post[] 
 type Status = Post['data']['status'];
 
 /**
- * 维护状态的展示元数据。badge 只给「已归档」: 它会改变读者要不要点开;
- * versioned 占大多数, 在列表里标出来没有区分作用, 只在文章页用一句 staleness 提醒。
+ * 維護狀態的展示元數據。badge 只給「已歸檔」: 它會改變讀者要不要點開;
+ * versioned 佔大多數, 在列表裡標出來沒有區分作用, 只在文章頁用一句 staleness 提醒。
  */
 export const STATUS_META: Record<Status, { badge?: string; staleness?: string; revision: string }> = {
 	evergreen: {
 		revision:
-			'这篇处于长期维护状态，源文件放在 GitHub 仓库里。发现事实错误、版本对不上或结论有出入，欢迎直接提 Issue。',
+			'這篇處於長期維護狀態，源文件放在 GitHub 倉庫裡。發現事實錯誤、版本對不上或結論有出入，歡迎直接提 Issue。',
 	},
 	versioned: {
-		staleness: '内容可能随版本或政策变化，请留意文中的日期。',
-		revision: '发现内容过时或有出入，欢迎在 GitHub 上提 Issue。',
+		staleness: '內容可能隨版本或政策變化，請留意文中的日期。',
+		revision: '發現內容過時或有出入，歡迎在 GitHub 上提 Issue。',
 	},
 	archived: {
-		badge: '已归档',
-		staleness: '这篇已停止维护，内容可能已过时，请谨慎参考。',
-		revision: '这篇已归档，源文件还留在 GitHub 仓库里，仅作历史参考。',
+		badge: '已歸檔',
+		staleness: '這篇已停止維護，內容可能已過時，請謹慎參考。',
+		revision: '這篇已歸檔，源文件還留在 GitHub 倉庫裡，僅作歷史參考。',
 	},
 };
 
 /**
- * 主题: 站点的一级分类, 少而固定, 每篇必须有且只有一个 (frontmatter `topic`)。
- * 标签 (`tags`) 是更细的二级关键词, 可以多, 一律英文 slug。
+ * 主題: 站點的一級分類, 少而固定, 每篇必須有且只有一個 (frontmatter `topic`)。
+ * 標籤 (`tags`) 是更細的二級關鍵詞, 可以多, 一律英文 slug。
  */
 export const TOPICS = {
-	engineering: { label: '工程', labelEn: 'Engineering', note: '后端、数据库、构建、网络与交付' },
-	ai: { label: 'AI', labelEn: 'AI', note: 'AI 编程工具、Agent 与开发者工作流' },
-	business: { label: '商业', labelEn: 'Business', note: '商业判断、战略与产品，材料来自公开演讲与报道' },
-	reading: { label: '阅读', labelEn: 'Reading', note: '一本书一篇的解读' },
-	life: { label: '生活', labelEn: 'Life', note: '年度总结、旅行和日常好物' },
+	engineering: { label: '工程', labelEn: 'Engineering', note: '後端、數據庫、構建、網絡與交付' },
+	ai: { label: 'AI', labelEn: 'AI', note: 'AI 編程工具、Agent 與開發者工作流' },
+	business: { label: '商業', labelEn: 'Business', note: '商業判斷、戰略與產品，材料來自公開演講與報道' },
+	reading: { label: '閱讀', labelEn: 'Reading', note: '一本書一篇的解讀' },
+	life: { label: '生活', labelEn: 'Life', note: '年度總結、旅行和日常好物' },
 } as const;
 
 export type Topic = keyof typeof TOPICS;
 
-/** 主题及篇数, 按 TOPICS 里的固定顺序, 没有文章的主题不返回。 */
+/** 主題及篇數, 按 TOPICS 裡的固定順序, 沒有文章的主題不返回。 */
 export function collectTopics(posts: Post[]): Array<{ topic: Topic; count: number }> {
 	return (Object.keys(TOPICS) as Topic[])
 		.map((topic) => ({ topic, count: posts.filter((p) => p.data.topic === topic).length }))
@@ -95,17 +95,17 @@ export function collectTopics(posts: Post[]): Array<{ topic: Topic; count: numbe
 }
 
 /**
- * 系列: frontmatter 里 `series: <key>` 的文章在首页「最新文章」里折叠成一条,
- * 指向系列索引页, 避免一次发一批时把首页刷满。/blog 和标签页仍逐篇列出。
+ * 系列: frontmatter 裡 `series: <key>` 的文章在首頁「最新文章」裡摺疊成一條,
+ * 指向系列索引頁, 避免一次發一批時把首頁刷滿。/blog 和標籤頁仍逐篇列出。
  */
 export const SERIES: Record<string, { index: string; label: string }> = {
-	'digital-payments': { index: 'business/app-store-regions-and-subscription-pricing', label: '日常订阅与跨境支付' },
-	'hn-books': { index: 'reading/hacker-news-book-list', label: '二十本技术人的书' },
+	'digital-payments': { index: 'business/app-store-regions-and-subscription-pricing', label: '日常訂閱與跨境支付' },
+	'hn-books': { index: 'reading/hacker-news-book-list', label: '二十本技術人的書' },
 };
 
 export type FeedItem = { post: Post; seriesCount?: number };
 
-/** 首页用的时间线: 同一系列只保留一条 (以系列索引页代表), 位置取该系列最新一篇。 */
+/** 首頁用的時間線: 同一系列只保留一條 (以系列索引頁代表), 位置取該系列最新一篇。 */
 export function collapseSeries(posts: Post[]): FeedItem[] {
 	const counts = new Map<string, number>();
 	for (const p of posts) {
@@ -122,7 +122,7 @@ export function collapseSeries(posts: Post[]): FeedItem[] {
 			continue;
 		}
 		const index = posts.find((x) => x.id === meta.index);
-		// 索引未发布时逐篇列出, 不能折叠到一篇普通成员文章。
+		// 索引未發佈時逐篇列出, 不能摺疊到一篇普通成員文章。
 		if (!index) {
 			items.push({ post: p });
 			continue;
@@ -134,7 +134,7 @@ export function collapseSeries(posts: Post[]): FeedItem[] {
 	return items;
 }
 
-/** 同主题里紧挨着的两篇, posts 需已按时间倒序。prev 是更早的一篇, next 是更新的一篇。 */
+/** 同主題裡緊挨著的兩篇, posts 需已按時間倒序。prev 是更早的一篇, next 是更新的一篇。 */
 export function topicNeighbors(posts: Post[], post: Post): { prev?: Post; next?: Post } {
 	const same = posts.filter((p) => p.data.topic === post.data.topic);
 	const i = same.findIndex((p) => p.id === post.id);

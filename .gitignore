@@ -1,27 +1,27 @@
 # macOS
 .DS_Store
 
-# 编辑器
+# 編輯器
 .idea/
 .vscode/
 *.swp
 *.tmp
 
-# 依赖与构建产物
+# 依賴與構建產物
 node_modules/
 dist/
 .astro/
 
-# Wrangler 本地状态与本地密钥
+# Wrangler 本地狀態與本地密鑰
 .wrangler/
 .dev.vars
 
-# 环境变量
+# 環境變量
 .env
 .env.*
 !.env.example
 
-# 日志
+# 日誌
 *.log
 
 # Claude Code 本地配置

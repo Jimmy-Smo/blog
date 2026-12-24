@@ -20,14 +20,14 @@ const iso = formatPostDate;
 ---
 
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-Hant">
 	<head>
-		<BaseHead title={`#${label} · ${SITE_TITLE}`} description={`标签「${label}」下的 ${posts.length} 篇文章。`} />
+		<BaseHead title={`#${label} · ${SITE_TITLE}`} description={`標籤「${label}」下的 ${posts.length} 篇文章。`} />
 	</head>
 	<body>
 		<Header />
 		<main id="main">
-			<p class="breadcrumb"><a href="/tags/">标签</a><span aria-hidden="true">/</span>{label}</p>
+			<p class="breadcrumb"><a href="/tags/">標籤</a><span aria-hidden="true">/</span>{label}</p>
 			<h1 class="tag-title">#{label}</h1>
 			<p class="count">{posts.length} 篇</p>
 

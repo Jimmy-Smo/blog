@@ -11,14 +11,14 @@ const posts = await getPublishedPosts();
 ---
 
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-Hant">
 	<head>
-		<BaseHead title={`全部文章 · ${SITE_TITLE}`} description="全部文章：学到的、看到的、想到的。" />
+		<BaseHead title={`全部文章 · ${SITE_TITLE}`} description="全部文章：學到的、看到的、想到的。" />
 	</head>
 	<body>
 		<Header />
 		<main id="main" data-pagefind-ignore>
-			<ListHead title="全部文章" note={`${posts.length} 篇 · 从新到旧`} posts={posts} />
+			<ListHead title="全部文章" note={`${posts.length} 篇 · 從新到舊`} posts={posts} />
 			<ArchiveList posts={posts} />
 		</main>
 		<Footer />

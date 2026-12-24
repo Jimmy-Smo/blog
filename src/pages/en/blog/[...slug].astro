@@ -3,7 +3,7 @@ import { render } from 'astro:content';
 import BlogPost from '../../../layouts/BlogPost.astro';
 import { getEnglishPosts, getPublishedPosts } from '../../../lib/posts';
 
-// 英文版和中文原文共用 id; 原文不存在 (或仍是草稿) 时不给切换链接。
+// 英文版和中文原文共用 id; 原文不存在 (或仍是草稿) 時不給切換鏈接。
 export async function getStaticPaths() {
 	const posts = await getEnglishPosts();
 	const zhIds = new Set((await getPublishedPosts()).map((p) => p.id));

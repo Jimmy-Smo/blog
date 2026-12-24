@@ -1,6 +1,6 @@
 ---
-title: macOS 代理工具栈：Surge + AdGuard 组合与网络排错
-description: 在 macOS 上搭建稳定的代理与广告过滤组合，理解代理链路冲突的成因，并掌握一套网络诊断命令
+title: macOS 代理工具棧：Surge + AdGuard 組合與網絡排錯
+description: 在 macOS 上搭建穩定的代理與廣告過濾組合，理解代理鏈路衝突的成因，並掌握一套網絡診斷命令
 date: 2026-07-15
 updated: 2026-08-29
 topic: engineering
@@ -10,82 +10,82 @@ status: versioned
 draft: false
 ---
 
-> 整理自 2025-06 至 2025-10 的笔记，验证环境为 macOS 15.5 到 26、Surge 5、AdGuard for macOS。
+> 整理自 2025-06 至 2025-10 的筆記，驗證環境為 macOS 15.5 到 26、Surge 5、AdGuard for macOS。
 
-macOS 上同时需要“流量分流”和“系统级广告过滤”，会遇到一串连带问题：代理工具怎么选、Surge 与 AdGuard 同开后出站行为不可预期怎么定位、终端/IDE/Git 的代理怎么与 GUI 工具对齐、网络不通时用什么命令组合排查。这篇把选型、冲突根因和一套排错流程放在一起。
+macOS 上同時需要「流量分流」和「系統級廣告過濾」，會遇到一串連帶問題：代理工具怎麼選、Surge 與 AdGuard 同開後出站行為不可預期怎麼定位、終端/IDE/Git 的代理怎麼與 GUI 工具對齊、網絡不通時用什麼命令組合排查。這篇把選型、衝突根因和一套排錯流程放在一起。
 
-## 选型：Surge、Stash 还是 Clash 系
+## 選型：Surge、Stash 還是 Clash 系
 
-需要复杂策略、脚本与调试时，我会选 **Surge**；只需要基础代理时，**Stash** 的配置更简单。2025 年在同一台 Mac 上观察到 Stash 稳态约 230 MB，Clash Verge 双进程常驻峰值超过 800 MB，这组数据只用于比较当时的版本，不能代表其他机器和后续版本。
+需要複雜策略、腳本與調試時，我會選 **Surge**；只需要基礎代理時，**Stash** 的配置更簡單。2025 年在同一臺 Mac 上觀察到 Stash 穩態約 230 MB，Clash Verge 雙進程常駐峰值超過 800 MB，這組數據只用於比較當時的版本，不能代表其他機器和後續版本。
 
-## TUN 与系统代理/PAC 为什么会打架
+## TUN 與系統代理/PAC 為什麼會打架
 
-先分清三个概念：
+先分清三個概念：
 
-- **系统代理**：应用自愿遵守的 HTTP/SOCKS 设置，CLI 工具默认不读；
-- **PAC**：按脚本决定每个请求走哪个代理，同样依赖应用配合；
-- **TUN（增强模式）**：创建虚拟网卡接管**所有** IP 流量，不依赖应用配合。
+- **系統代理**：應用自願遵守的 HTTP/SOCKS 設置，CLI 工具默認不讀；
+- **PAC**：按腳本決定每個請求走哪個代理，同樣依賴應用配合；
+- **TUN（增強模式）**：創建虛擬網卡接管**所有** IP 流量，不依賴應用配合。
 
-TUN 已经在 IP 层接管流量，再叠加系统代理、PAC 或另一套 DNS 重定向时，两套工具可能同时改路由和解析结果。TUN 与系统代理并非必然冲突，但出问题后很难判断流量经过了哪一层。我的处理原则是只留一个流量入口，再把另一个工具接到它的上游或下游。
+TUN 已經在 IP 層接管流量，再疊加系統代理、PAC 或另一套 DNS 重定向時，兩套工具可能同時改路由和解析結果。TUN 與系統代理並非必然衝突，但出問題後很難判斷流量經過了哪一層。我的處理原則是只留一個流量入口，再把另一個工具接到它的上游或下游。
 
-## HTTPS 过滤依赖 MITM 证书
+## HTTPS 過濾依賴 MITM 證書
 
-AdGuard 开启 HTTPS 过滤后，需要由官方应用安装过滤证书并让系统信任。证书只从应用内安装，出现警告时先检查证书状态与排除列表。启用证书固定（certificate pinning）的应用不能被这类方式过滤，需要加入排除列表。
+AdGuard 開啟 HTTPS 過濾後，需要由官方應用安裝過濾證書並讓系統信任。證書只從應用內安裝，出現警告時先檢查證書狀態與排除列表。啟用證書固定（certificate pinning）的應用不能被這類方式過濾，需要加入排除列表。
 
-## 代理链配置：两条链路不要交叉
+## 代理鏈配置：兩條鏈路不要交叉
 
-需要同时保留 AdGuard 系统过滤和 Surge 分流时，可以让 AdGuard 做流量入口，把 Surge 配成它的出站代理。终端与 IDE 不需要广告过滤，可以直接指向 Surge HTTP 代理 `127.0.0.1:6152`。配置步骤如下：
+需要同時保留 AdGuard 系統過濾和 Surge 分流時，可以讓 AdGuard 做流量入口，把 Surge 配成它的出站代理。終端與 IDE 不需要廣告過濾，可以直接指向 Surge HTTP 代理 `127.0.0.1:6152`。配置步驟如下：
 
-1. Surge：关闭增强模式，确认 HTTP 端口 6152、SOCKS5 端口 6153；
-2. AdGuard：保持保护开启，在 Network 的 Outbound proxy 中填 Surge SOCKS5 `127.0.0.1:6153`；
-3. 不再手动叠加系统代理或 PAC，让 AdGuard 负责系统流量入口；
-4. 终端/IDE：
+1. Surge：關閉增強模式，確認 HTTP 端口 6152、SOCKS5 端口 6153；
+2. AdGuard：保持保護開啟，在 Network 的 Outbound proxy 中填 Surge SOCKS5 `127.0.0.1:6153`；
+3. 不再手動疊加系統代理或 PAC，讓 AdGuard 負責系統流量入口；
+4. 終端/IDE：
 
    ```bash
    export http_proxy=http://127.0.0.1:6152
    export https_proxy=http://127.0.0.1:6152
    ```
 
-5. 验证：`curl http://whatismyip.akamai.com/` 看出口 IP；访问广告密集站点看过滤效果。
+5. 驗證：`curl http://whatismyip.akamai.com/` 看出口 IP；訪問廣告密集站點看過濾效果。
 
-> 若改用 **TUN 模式**，不要沿用上面的代理链配置。先只开启 Surge 增强模式，确认网络正常后，再逐项启用 AdGuard 的功能；一旦出现路由、DNS 或证书异常，就回到单一流量入口。不同 macOS 与应用版本的 Network Extension 行为可能变化，选项名称以当时界面为准。
+> 若改用 **TUN 模式**，不要沿用上面的代理鏈配置。先只開啟 Surge 增強模式，確認網絡正常後，再逐項啟用 AdGuard 的功能；一旦出現路由、DNS 或證書異常，就回到單一流量入口。不同 macOS 與應用版本的 Network Extension 行為可能變化，選項名稱以當時界面為準。
 
-## 精细分流与例外
+## 精細分流與例外
 
-按进程绕过代理（规则需放在通用规则之前，用实时日志验证）：
+按進程繞過代理（規則需放在通用規則之前，用實時日誌驗證）：
 
 ```text
 PROCESS-NAME,"Microsoft Edge Helper",DIRECT
 ```
 
-Git 侧单仓库禁用代理 / 临时跳过：
+Git 側單倉庫禁用代理 / 臨時跳過：
 
 ```bash
 git -C <repo> config --local --unset http.proxy
 env http_proxy= https_proxy= git clone <url>
 ```
 
-IDEA 中关闭 "Use IDE proxy settings for Git"，避免 IDE 与终端行为不一致。
+IDEA 中關閉 "Use IDE proxy settings for Git"，避免 IDE 與終端行為不一致。
 
-## 网络诊断速查
+## 網絡診斷速查
 
-排错按这个组合走：`ping`（连通性）→ `traceroute`（路径）→ `nc/telnet`（TCP 可达）→ `curl -v`（HTTP 细节）→ `dig +trace`（DNS 链路）。两个容易误读的现象：traceroute 的星号只表示中间节点不回 ICMP 或报文被过滤，**不必然是端到端丢包**；Surge 增强模式里出现 `198.18.x.x`，通常是它为域名分配的 fake IP，`198.18.0.0/15` 本身也是 IANA 预留的网络设备基准测试地址段。
+排錯按這個組合走：`ping`（連通性）→ `traceroute`（路徑）→ `nc/telnet`（TCP 可達）→ `curl -v`（HTTP 細節）→ `dig +trace`（DNS 鏈路）。兩個容易誤讀的現象：traceroute 的星號只表示中間節點不回 ICMP 或報文被過濾，**不必然是端到端丟包**；Surge 增強模式裡出現 `198.18.x.x`，通常是它為域名分配的 fake IP，`198.18.0.0/15` 本身也是 IANA 預留的網絡設備基準測試地址段。
 
 | 目的 | 命令 |
 |------|------|
-| 连通性/抖动 | `ping <host>` |
-| 路径追踪 | `traceroute <host>` |
-| TCP 端口可达 | `nc -vz <host> <port>`；`telnet` 逃逸键 `^]`（Ctrl+]） |
-| HTTP 细节 | `curl -v <url>` |
-| DNS 解析链路 | `dig <domain> +trace`，对比 `resolv.conf`/网络偏好设置 |
-| 本机监听端口 | macOS 用 `lsof -iTCP:<port> -sTCP:LISTEN -n -P`（`ss` 是 Linux 工具） |
+| 連通性/抖動 | `ping <host>` |
+| 路徑追蹤 | `traceroute <host>` |
+| TCP 端口可達 | `nc -vz <host> <port>`；`telnet` 逃逸鍵 `^]`（Ctrl+]） |
+| HTTP 細節 | `curl -v <url>` |
+| DNS 解析鏈路 | `dig <domain> +trace`，對比 `resolv.conf`/網絡偏好設置 |
+| 本機監聽端口 | macOS 用 `lsof -iTCP:<port> -sTCP:LISTEN -n -P`（`ss` 是 Linux 工具） |
 
-## 适用范围
+## 適用範圍
 
-端口 6152/6153 是 Surge 默认值，改过配置以实际为准。结论基于 Surge 5 与 2025 年版本的 AdGuard/Stash，GUI 选项名称可能随版本调整。MITM 过滤对启用证书固定（certificate pinning）的应用无效。“明确定义哪条链路用哪个出口”比追求全自动更可维护，VPN/多代理并存时尤其如此。
+端口 6152/6153 是 Surge 默認值，改過配置以實際為準。結論基於 Surge 5 與 2025 年版本的 AdGuard/Stash，GUI 選項名稱可能隨版本調整。MITM 過濾對啟用證書固定（certificate pinning）的應用無效。「明確定義哪條鏈路用哪個出口」比追求全自動更可維護，VPN/多代理並存時尤其如此。
 
-## 参考资料
+## 參考資料
 
-- [Surge 官方手册](https://manual.nssurge.com/)
-- [Surge DNS 与 fake IP](https://manual.nssurge.com/dns/advanced.html)
-- [AdGuard for Mac 文档](https://adguard.com/kb/adguard-for-mac/overview/)
+- [Surge 官方手冊](https://manual.nssurge.com/)
+- [Surge DNS 與 fake IP](https://manual.nssurge.com/dns/advanced.html)
+- [AdGuard for Mac 文檔](https://adguard.com/kb/adguard-for-mac/overview/)

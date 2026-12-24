@@ -1,6 +1,6 @@
 ---
-title: Shopify Admin GraphQL 商品接入：商品、库存、媒体与发布
-description: 按 Shopify Admin GraphQL API 2026-07 串起商品同步、变体价格、库存、媒体处理与渠道发布
+title: Shopify Admin GraphQL 商品接入：商品、庫存、媒體與發佈
+description: 按 Shopify Admin GraphQL API 2026-07 串起商品同步、變體價格、庫存、媒體處理與渠道發佈
 date: 2026-07-16
 updated: 2026-08-28
 topic: engineering
@@ -10,39 +10,39 @@ status: versioned
 draft: false
 ---
 
-> 整理自 2025-09 的商品接入记录，并在 2026-08-28 按 Admin GraphQL API 2026-07 重新核对。Shopify 每季度发布 API 版本，接入时应固定版本，不要依赖 `latest`。
+> 整理自 2025-09 的商品接入記錄，並在 2026-08-28 按 Admin GraphQL API 2026-07 重新核對。Shopify 每季度發佈 API 版本，接入時應固定版本，不要依賴 `latest`。
 
-把自有商品系统接到 Shopify，真正容易混乱的是几个对象各自负责什么：商品与变体描述卖什么，库存挂在库存项和地点上，文件先独立上传，商品媒体和变体媒体再引用文件，最后还要单独处理销售渠道发布。
+把自有商品系統接到 Shopify，真正容易混亂的是幾個對象各自負責什麼：商品與變體描述賣什麼，庫存掛在庫存項和地點上，文件先獨立上傳，商品媒體和變體媒體再引用文件，最後還要單獨處理銷售渠道發佈。
 
-## 商品、选项和变体
+## 商品、選項和變體
 
-Option 是变体维度，比如颜色和尺码；Variant 是具体组合，比如红色 M 码。SKU、价格和库存相关标识都跟着 Variant 走。
+Option 是變體維度，比如顏色和尺碼；Variant 是具體組合，比如紅色 M 碼。SKU、價格和庫存相關標識都跟著 Variant 走。
 
-外部商品系统要把完整状态同步进 Shopify 时，`productSet` 是主入口。它适合按外部标识创建或更新商品、选项和变体，也支持同步与异步模式。
+外部商品系統要把完整狀態同步進 Shopify 時，`productSet` 是主入口。它適合按外部標識創建或更新商品、選項和變體，也支持同步與異步模式。
 
-`productSet` 对列表字段采用完整状态语义。传入 `variants`、`collections` 等列表时，没有出现在输入里的旧项可能被删除，不能把它当成普通的局部补丁。只改少量商品字段时，`productUpdate` 更容易控制影响范围。
+`productSet` 對列表字段採用完整狀態語義。傳入 `variants`、`collections` 等列表時，沒有出現在輸入裡的舊項可能被刪除，不能把它當成普通的局部補丁。只改少量商品字段時，`productUpdate` 更容易控制影響範圍。
 
-## 每类操作走哪条入口
+## 每類操作走哪條入口
 
 | 操作 | Admin GraphQL 入口 |
 |------|--------------------|
-| 同步商品、选项和变体的完整状态 | `productSet` |
+| 同步商品、選項和變體的完整狀態 | `productSet` |
 | 更新少量商品字段 | `productUpdate` |
-| 批量更新变体价格等字段 | `productVariantsBulkUpdate` |
-| 按地点调整库存数量 | `inventoryAdjustQuantities` |
-| 从公开 URL 创建文件 | `fileCreate` |
-| 上传本地文件或大文件 | `stagedUploadsCreate`，上传后再调用 `fileCreate` |
-| 把文件关联到商品 | `productSet`、`productCreate` 或 `productUpdate` |
-| 把商品已有媒体关联到变体 | `productVariantAppendMedia` |
-| 渠道发布与下架 | `publishablePublish`、`publishableUnpublish` |
+| 批量更新變體價格等字段 | `productVariantsBulkUpdate` |
+| 按地點調整庫存數量 | `inventoryAdjustQuantities` |
+| 從公開 URL 創建文件 | `fileCreate` |
+| 上傳本地文件或大文件 | `stagedUploadsCreate`，上傳後再調用 `fileCreate` |
+| 把文件關聯到商品 | `productSet`、`productCreate` 或 `productUpdate` |
+| 把商品已有媒體關聯到變體 | `productVariantAppendMedia` |
+| 渠道發佈與下架 | `publishablePublish`、`publishableUnpublish` |
 
-价格和库存最好分开处理。价格属于 Variant，库存调整需要库存项与 Location；把两者塞进同一套重试逻辑，失败后很难判断应该重放哪一段。
+價格和庫存最好分開處理。價格屬於 Variant，庫存調整需要庫存項與 Location；把兩者塞進同一套重試邏輯，失敗後很難判斷應該重放哪一段。
 
-## 媒体要分成上传、处理和关联
+## 媒體要分成上傳、處理和關聯
 
-Shopify 的文件系统与商品是分开的。一个文件可以被多个商品引用，更新文件后，引用它的地方也会跟着变化。
+Shopify 的文件系統與商品是分開的。一個文件可以被多個商品引用，更新文件後，引用它的地方也會跟著變化。
 
-公开可访问的图片可以直接交给 `fileCreate`：
+公開可訪問的圖片可以直接交給 `fileCreate`：
 
 ```graphql
 mutation CreateFiles($files: [FileCreateInput!]!) {
@@ -61,9 +61,9 @@ mutation CreateFiles($files: [FileCreateInput!]!) {
 }
 ```
 
-本地文件、视频、3D 模型或需要更稳定上传过程的资源，先调用 `stagedUploadsCreate` 获取临时上传地址，把文件传到该地址，再用返回的 `resourceUrl` 调用 `fileCreate` 注册。
+本地文件、視頻、3D 模型或需要更穩定上傳過程的資源，先調用 `stagedUploadsCreate` 獲取臨時上傳地址，把文件傳到該地址，再用返回的 `resourceUrl` 調用 `fileCreate` 註冊。
 
-`fileCreate` 返回成功不代表媒体已经可用。文件会经历 `UPLOADED`、`PROCESSING`、`READY` 或 `FAILED`，关联商品前应轮询 `fileStatus`：
+`fileCreate` 返回成功不代表媒體已經可用。文件會經歷 `UPLOADED`、`PROCESSING`、`READY` 或 `FAILED`，關聯商品前應輪詢 `fileStatus`：
 
 ```graphql
 query CheckFileStatus($id: ID!) {
@@ -80,54 +80,54 @@ query CheckFileStatus($id: ID!) {
 }
 ```
 
-轮询使用指数退避，并设置最大间隔和总超时。批量任务可以用 `nodes(ids: [...])` 一次查询多个文件，`FAILED` 进入重试或人工处理队列，不要无限轮询。
+輪詢使用指數退避，並設置最大間隔和總超時。批量任務可以用 `nodes(ids: [...])` 一次查詢多個文件，`FAILED` 進入重試或人工處理隊列，不要無限輪詢。
 
-文件到 `READY` 后，再把文件 ID 关联到商品。需要给某个变体指定图片时，先确认媒体已经属于该商品，再调用 `productVariantAppendMedia`。这个 mutation 只负责建立商品已有媒体与变体之间的关系，不负责上传文件。
+文件到 `READY` 後，再把文件 ID 關聯到商品。需要給某個變體指定圖片時，先確認媒體已經屬於該商品，再調用 `productVariantAppendMedia`。這個 mutation 只負責建立商品已有媒體與變體之間的關係，不負責上傳文件。
 
-## 上传前先检查真实格式
+## 上傳前先檢查真實格式
 
-扩展名、Content-Type 和文件真实内容应保持一致。业务系统里常见的失败是文件名写着 `.jpg`，实际内容却是 PNG 或损坏文件。
+擴展名、Content-Type 和文件真實內容應保持一致。業務系統裡常見的失敗是文件名寫著 `.jpg`，實際內容卻是 PNG 或損壞文件。
 
-接入侧可以在上传前读取文件签名，确认格式与声明一致，同时限制单文件大小和像素。这个检查不能替代 Shopify 的处理结果，但能提前挡掉明显无效的文件，减少异步失败和无意义重试。
+接入側可以在上傳前讀取文件簽名，確認格式與聲明一致，同時限制單文件大小和像素。這個檢查不能替代 Shopify 的處理結果，但能提前擋掉明顯無效的文件，減少異步失敗和無意義重試。
 
-## 发布是商品与渠道的关系
+## 發佈是商品與渠道的關係
 
-商品状态和销售渠道发布不是同一个开关。`publishablePublish`、`publishableUnpublish` 操作的是商品与 Publication 之间的关系。
+商品狀態和銷售渠道發佈不是同一個開關。`publishablePublish`、`publishableUnpublish` 操作的是商品與 Publication 之間的關係。
 
-同步流程里应显式保存目标 Publication ID，并把发布动作放在商品、变体、库存和媒体完成之后。发布失败时只重试渠道关联，不要重新创建商品。
+同步流程裡應顯式保存目標 Publication ID，並把發佈動作放在商品、變體、庫存和媒體完成之後。發佈失敗時只重試渠道關聯，不要重新創建商品。
 
-## 错误处理与权限
+## 錯誤處理與權限
 
-商品和媒体接入至少需要按实际操作申请 `read_products`、`write_products` 和 `write_files`。权限不足、字段不兼容和业务校验失败都会出现在 `userErrors`，HTTP 200 不能当作业务成功。
+商品和媒體接入至少需要按實際操作申請 `read_products`、`write_products` 和 `write_files`。權限不足、字段不兼容和業務校驗失敗都會出現在 `userErrors`，HTTP 200 不能當作業務成功。
 
-每次 mutation 都要同时检查：
+每次 mutation 都要同時檢查：
 
-- 顶层 GraphQL `errors`
+- 頂層 GraphQL `errors`
 - mutation 返回的 `userErrors`
-- 返回对象的 ID 与状态
-- 实际响应头中的 `X-Shopify-API-Version`
+- 返回對象的 ID 與狀態
+- 實際響應頭中的 `X-Shopify-API-Version`
 
-如果响应版本与请求的 `2026-07` 不一致，说明目标版本已经不可访问，Shopify 使用了回退版本。此时应停止批量同步，先核对版本兼容性。
+如果響應版本與請求的 `2026-07` 不一致，說明目標版本已經不可訪問，Shopify 使用了回退版本。此時應停止批量同步，先核對版本兼容性。
 
-## 适用范围
+## 適用範圍
 
-本文只讨论 Admin GraphQL API 2026-07，不覆盖 Storefront API。2026-07 的官方支持期到 2027-07-16，但 Shopify 建议每季度检查新版本和弃用项。
+本文只討論 Admin GraphQL API 2026-07，不覆蓋 Storefront API。2026-07 的官方支持期到 2027-07-16，但 Shopify 建議每季度檢查新版本和棄用項。
 
-商店套餐、变体规模、API 成本和资源型限流都会影响批量策略。上线前要在开发店验证商品结构，再用接近真实规模的数据测试限流、重试和回放。
+商店套餐、變體規模、API 成本和資源型限流都會影響批量策略。上線前要在開發店驗證商品結構，再用接近真實規模的數據測試限流、重試和回放。
 
-## 参考资料
+## 參考資料
 
-- [Shopify API 版本机制](https://shopify.dev/docs/api/usage/versioning)
-- [商品与集合模型](https://shopify.dev/docs/apps/build/product-merchandising/products-and-collections)
-- [商品与集合媒体管理](https://shopify.dev/docs/apps/build/product-merchandising/products-and-collections/manage-media)
+- [Shopify API 版本機制](https://shopify.dev/docs/api/usage/versioning)
+- [商品與集合模型](https://shopify.dev/docs/apps/build/product-merchandising/products-and-collections)
+- [商品與集合媒體管理](https://shopify.dev/docs/apps/build/product-merchandising/products-and-collections/manage-media)
 - [productSet](https://shopify.dev/docs/api/admin-graphql/2026-07/mutations/productSet)
 - [productVariantsBulkUpdate](https://shopify.dev/docs/api/admin-graphql/2026-07/mutations/productVariantsBulkUpdate)
 - [inventoryAdjustQuantities](https://shopify.dev/docs/api/admin-graphql/2026-07/mutations/inventoryAdjustQuantities)
 - [productVariantAppendMedia](https://shopify.dev/docs/api/admin-graphql/2026-07/mutations/productVariantAppendMedia)
 - [publishablePublish](https://shopify.dev/docs/api/admin-graphql/2026-07/mutations/publishablePublish)
 
-## 随记
+## 隨記
 
-文末放一张一直留着的照片。2021 年学 WSL、折腾终端美化的时候，从少数派 SpencerWoo 的[《在 Windows 上用 WSL 开发的操作体验指北》](https://sspai.com/post/47719)里把它存了下来，后来做过一段时间屏保，原图的源头已经不可考。一只大鹅叼着微软 logo，理直气壮——像是一朵微光，让我对技术的学习一直保有热忱。
+文末放一張一直留著的照片。2021 年學 WSL、折騰終端美化的時候，從少數派 SpencerWoo 的[《在 Windows 上用 WSL 開發的操作體驗指北》](https://sspai.com/post/47719)裡把它存了下來，後來做過一段時間屏保，原圖的源頭已經不可考。一隻大鵝叼著微軟 logo，理直氣壯——像是一朵微光，讓我對技術的學習一直保有熱忱。
 
-![一只叼着微软 logo 的大鹅](https://img.jimmy42x.com/images/2026/08/engineering/shopify-admin-graphql-product/goose.7135df02.webp)
+![一隻叼著微軟 logo 的大鵝](https://img.jimmy42x.com/images/2026/08/engineering/shopify-admin-graphql-product/goose.7135df02.webp)

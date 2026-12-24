@@ -2,8 +2,8 @@
 // Import the global.css file here so that it is included on
 // all pages through the use of the <BaseHead /> component.
 import '../styles/global.css';
-// 霞鹜文楷 (SIL OFL 免费商用): 分块 webfont, 浏览器只下载页面实际用到的字符块。
-// Vite 会把引用的 woff2 全部指纹化发到 /_astro/, 不经 public/。
+// 霞鶩文楷 (SIL OFL 免費商用): 分塊 webfont, 瀏覽器只下載頁面實際用到的字符塊。
+// Vite 會把引用的 woff2 全部指紋化發到 /_astro/, 不經 public/。
 import 'lxgw-wenkai-webfont/lxgwwenkai-regular.css';
 import type { ImageMetadata } from 'astro';
 import FallbackImage from '../assets/blog-placeholder-1.jpg';
@@ -14,7 +14,7 @@ interface Props {
 	title: string;
 	description: string;
 	image?: ImageMetadata;
-	/** 有另一种语言版本时, 两个 URL 都给出来, 输出 hreflang。 */
+	/** 有另一種語言版本時, 兩個 URL 都給出來, 輸出 hreflang。 */
 	alternates?: { zh: string; en: string };
 }
 
@@ -47,7 +47,7 @@ const { title, description, image = FallbackImage, alternates } = Astro.props;
 {
 	alternates && (
 		<>
-			<link rel="alternate" hreflang="zh-CN" href={new URL(alternates.zh, Astro.site)} />
+			<link rel="alternate" hreflang="zh-Hant" href={new URL(alternates.zh, Astro.site)} />
 			<link rel="alternate" hreflang="en" href={new URL(alternates.en, Astro.site)} />
 		</>
 	)
@@ -67,14 +67,27 @@ const { title, description, image = FallbackImage, alternates } = Astro.props;
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image" />
 
-<!-- 首帧前应用主题, 避免闪烁。data-theme 始终写入解析后的值, 因为 mermaid 的
-     autoTheme 只认这个属性, 读不到就退回浅色。CSS 两条分支选择器完全对等,
-     禁用 JS 时属性不存在, 由 prefers-color-scheme 分支接管, 表现不变。
-     js 类供头部三态等渐进增强使用 -->
+<!-- 首幀前應用主題, 避免閃爍。data-theme 始終寫入解析後的值, 因為 mermaid 的
+     autoTheme 只認這個屬性, 讀不到就退回淺色。CSS 兩條分支選擇器完全對等,
+     禁用 JS 時屬性不存在, 由 prefers-color-scheme 分支接管, 表現不變。
+     js 類供頭部三態等漸進增強使用 -->
 <script is:inline>
 	(function () {
 		var root = document.documentElement;
 		root.classList.add('js');
+		// 記住簡體偏好時, 首幀前就切好 lang 與標記, 避免字體棧、語言按鈕和正文閃爍。
+		if (root.lang === 'zh-Hant') {
+			try {
+				if (localStorage.getItem('zh-variant') === 'sc') {
+					root.lang = 'zh-CN';
+					root.dataset.zhVariant = 'sc';
+					root.dataset.zhPending = '1';
+					setTimeout(function () {
+						delete root.dataset.zhPending;
+					}, 160);
+				}
+			} catch (e) {}
+		}
 		var mq = matchMedia('(prefers-color-scheme: dark)');
 		function system() {
 			return mq.matches ? 'dark' : 'light';
@@ -89,8 +102,8 @@ const { title, description, image = FallbackImage, alternates } = Astro.props;
 			var m = document.querySelector('meta[name="theme-color"]');
 			if (m) m.setAttribute('content', t === 'dark' ? '#15171d' : '#ffffff');
 		}
-		// 手动选择只是临时覆盖: 只在与系统相反时才存, 所以存值一旦等于系统主题,
-		// 说明系统在页面关闭期间变过, 这个选择已经过期。
+		// 手動選擇只是臨時覆蓋: 只在與系統相反時才存, 所以存值一旦等於系統主題,
+		// 說明系統在頁面關閉期間變過, 這個選擇已經過期。
 		var stored = null;
 		try {
 			stored = localStorage.getItem('theme');
@@ -98,7 +111,7 @@ const { title, description, image = FallbackImage, alternates } = Astro.props;
 		var manual = (stored === 'light' || stored === 'dark') && stored !== system();
 		if (stored && !manual) forget();
 		apply(manual ? stored : system());
-		// 系统主题变化时丢掉手动选择, 重新跟随系统。
+		// 系統主題變化時丟掉手動選擇, 重新跟隨系統。
 		mq.addEventListener('change', function () {
 			forget();
 			apply(system());

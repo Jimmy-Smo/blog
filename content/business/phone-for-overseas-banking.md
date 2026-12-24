@@ -1,6 +1,6 @@
 ---
-title: 为什么有人专门准备一台手机管理海外银行账户？
-description: 旅行 eSIM 能导航，银行验证码却没来。从德国电信和 T-Mobile 的渊源讲起，看看 Ultra Mobile PayGo、Red Pocket、Wi-Fi Calling 和银行的设备绑定各管哪件事。
+title: 為什麼有人專門準備一臺手機管理海外銀行賬戶？
+description: 旅行 eSIM 能導航，銀行驗證碼卻沒來。從德國電信和 T-Mobile 的淵源講起，看看 Ultra Mobile PayGo、Red Pocket、Wi-Fi Calling 和銀行的設備綁定各管哪件事。
 date: 2026-12-22T21:58:28+08:00
 updated: 2026-12-22T21:58:28+08:00
 topic: business
@@ -11,119 +11,119 @@ status: versioned
 draft: false
 ---
 
-在大阪街头，你用手机查到了去奈良的车次，给朋友发了张站牌照片。接着打开银行 App，想确认昨晚的房费。屏幕显示「已向尾号 1234 的手机发送验证码」。
+在大阪街頭，你用手機查到了去奈良的車次，給朋友發了張站牌照片。接著打開銀行 App，想確認昨晚的房費。屏幕顯示「已向尾號 1234 的手機發送驗證碼」。
 
-等了一分钟，没来。又点了一次，还是没来。
+等了一分鐘，沒來。又點了一次，還是沒來。
 
-这时最值得问的一句是，**尾号 1234 的那张卡，跟你一起来日本了吗？**
+這時最值得問的一句是，**尾號 1234 的那張卡，跟你一起來日本了嗎？**
 
-地图能用，说明旅行套餐能上网。银行发短信，找的是开户时留的号码。如果银行要求「请在原设备上确认」，它找的可能是家里书桌上那部旧手机。把号码转过来，也搬不走银行认得的那台设备。
+地圖能用，說明旅行套餐能上網。銀行發短信，找的是開戶時留的號碼。如果銀行要求「請在原設備上確認」，它找的可能是家裡書桌上那部舊手機。把號碼轉過來，也搬不走銀行認得的那臺設備。
 
-有人干脆留一部手机，平时很少拿它拍照、聊天，专门放几张长期使用的电话卡和银行 App。这样换主力机时能省不少事。出门忘带它，麻烦也就集中在这一台上了。
+有人乾脆留一部手機，平時很少拿它拍照、聊天，專門放幾張長期使用的電話卡和銀行 App。這樣換主力機時能省不少事。出門忘帶它，麻煩也就集中在這一臺上了。
 
-## 你买的到底是一张什么卡？
+## 你買的到底是一張什麼卡？
 
-假设你有一张美国电话卡，去日本前又买了 5 天旅行 eSIM。落地后，屏幕上同时出现两个运营商名字。朋友问你用的是哪家，你打开订单，卖卡的公司居然又是第三个名字。
+假設你有一張美國電話卡，去日本前又買了 5 天旅行 eSIM。落地後，屏幕上同時出現兩個運營商名字。朋友問你用的是哪家，你打開訂單，賣卡的公司居然又是第三個名字。
 
-先从美国那张说起。有人把它叫「T-Mobile 的 3 美元卡」，充值页面却写着 Ultra Mobile。再搜一下 T-Mobile，怎么还冒出一家德国公司？
+先從美國那張說起。有人把它叫「T-Mobile 的 3 美元卡」，充值頁面卻寫著 Ultra Mobile。再搜一下 T-Mobile，怎麼還冒出一家德國公司？
 
-### 美国街头那个洋红色的 T，怎么从德国邮局走了过来？
+### 美國街頭那個洋紅色的 T，怎麼從德國郵局走了過來？
 
-1989 年，德国联邦邮政把业务分成邮政、邮政银行、电信三块。寄信、存钱、打电话，今天看起来分属三门生意，当时都能在同一个机构的组织图里找到。
+1989 年，德國聯邦郵政把業務分成郵政、郵政銀行、電信三塊。寄信、存錢、打電話，今天看起來分屬三門生意，當時都能在同一個機構的組織圖裡找到。
 
-1995 年，电信这部分改组成了德国电信股份公司（Deutsche Telekom AG）。2001 年，德国电信收购美国的 VoiceStream 和 Powertel。第二年，VoiceStream 在美国换上了 T-Mobile 的招牌。那份发布公告还特意提醒美国人，认准洋红色的 T。
+1995 年，電信這部分改組成了德國電信股份公司（Deutsche Telekom AG）。2001 年，德國電信收購美國的 VoiceStream 和 Powertel。第二年，VoiceStream 在美國換上了 T-Mobile 的招牌。那份發佈公告還特意提醒美國人，認準洋紅色的 T。
 
-沿着这条线再往后走二十多年，故事又绕回了你的充值页面。2024 年 5 月，T-Mobile US 完成对 Ka’ena 的收购，旗下有 Mint Mobile 和 Ultra Mobile。Ultra 原本就用 T-Mobile 的网络，如今两家又归到了同一个集团。
+沿著這條線再往後走二十多年，故事又繞回了你的充值頁面。2024 年 5 月，T-Mobile US 完成對 Ka’ena 的收購，旗下有 Mint Mobile 和 Ultra Mobile。Ultra 原本就用 T-Mobile 的網絡，如今兩家又歸到了同一個集團。
 
-那买了 Ultra 的套餐，能不能直接照着 T-Mobile 官网的漫游说明用？还得翻回 Ultra 自己的条款。
+那買了 Ultra 的套餐，能不能直接照著 T-Mobile 官網的漫遊說明用？還得翻回 Ultra 自己的條款。
 
-### 同一座基站，为什么卖出好几种套餐？
+### 同一座基站，為什麼賣出好幾種套餐？
 
-在美国，T-Mobile、AT&T、Verizon 这样的公司自己经营移动通信网络，行业里叫 **MNO**。光是建基站、铺传输线路、运营无线网络，就需要大笔投入。
+在美國，T-Mobile、AT&T、Verizon 這樣的公司自己經營移動通信網絡，行業裡叫 **MNO**。光是建基站、鋪傳輸線路、運營無線網絡，就需要大筆投入。
 
-另一种做法是向现有运营商批量购买网络服务，自己设计套餐、卖卡、收钱、做客服。这类公司叫**移动虚拟网络运营商（MVNO）**。「虚拟」说的是经营方式，用户照样可以拿到一张实体 SIM 卡。
+另一種做法是向現有運營商批量購買網絡服務，自己設計套餐、賣卡、收錢、做客服。這類公司叫**移動虛擬網絡運營商（MVNO）**。「虛擬」說的是經營方式，用戶照樣可以拿到一張實體 SIM 卡。
 
-Red Pocket 很适合拿来理解这件事。同一家公司卖的套餐，竟然还要选网络。它的帮助页把选项列成了下面这样。
+Red Pocket 很適合拿來理解這件事。同一家公司賣的套餐，竟然還要選網絡。它的幫助頁把選項列成了下面這樣。
 
-| Red Pocket 页面上的名字 | 对应的美国网络 |
+| Red Pocket 頁面上的名字 | 對應的美國網絡 |
 | --- | --- |
 | GSMA | AT&T |
 | GSMT | T-Mobile |
 | CDMA | Verizon |
 
-这三个是它用来区分网络的标签。选了其中一个，别指望走到某个信号差的路口，手机就自动把另外两家挨个试一遍。选购时先查常去地方的覆盖，再对照具体线路看手机兼容性、漫游和补卡条件。
+這三個是它用來區分網絡的標籤。選了其中一個，別指望走到某個信號差的路口，手機就自動把另外兩家挨個試一遍。選購時先查常去地方的覆蓋，再對照具體線路看手機兼容性、漫遊和補卡條件。
 
-在香港也会碰到类似的名字问题。香港通讯事务管理局列出的四家移动网络运营商是中国移动香港、香港电讯、和记电话和数码通。街上看到的 CSL 和 1010 都在香港电讯旗下，3 香港则是和记电话的品牌。**数一数店铺招牌，很容易把网络数量算多。**
+在香港也會碰到類似的名字問題。香港通訊事務管理局列出的四家移動網絡運營商是中國移動香港、香港電訊、和記電話和數碼通。街上看到的 CSL 和 1010 都在香港電訊旗下，3 香港則是和記電話的品牌。**數一數店鋪招牌，很容易把網絡數量算多。**
 
-### 3 美元能把号码留多久？
+### 3 美元能把號碼留多久？
 
-Ultra Mobile PayGo 是预付费套餐。预付费（Prepaid）先存钱再用，后付费（Postpaid）按账期收钱。两者都可以有固定月费。T-Mobile 自家也有过名叫 Pay As You Go 的旧套餐，别把它的资费和 Ultra 的混在一起。PayGo 这个名字尤其容易让人以为，电话一分钟都没打，就一分钱也不用付。
+Ultra Mobile PayGo 是預付費套餐。預付費（Prepaid）先存錢再用，後付費（Postpaid）按賬期收錢。兩者都可以有固定月費。T-Mobile 自家也有過名叫 Pay As You Go 的舊套餐，別把它的資費和 Ultra 的混在一起。PayGo 這個名字尤其容易讓人以為，電話一分鐘都沒打，就一分錢也不用付。
 
-按 2026 年 12 月 22 日核对的 Ultra 条款第 27.2 节，PayGo 每 30 天从余额里扣 3 美元续期。周期结束时余额不足 3 美元，服务会暂停。国际漫游通话和短信还要另有足够余额。
+按 2026 年 12 月 22 日核對的 Ultra 條款第 27.2 節，PayGo 每 30 天從餘額裡扣 3 美元續期。週期結束時餘額不足 3 美元，服務會暫停。國際漫遊通話和短信還要另有足夠餘額。
 
-这里有道小算术。假设每期恰好扣 3 美元，存 36 美元，不计税费和其他用量，能续 12 期。**12 期只有 360 天。** 要是每年都等到同一个生日才想起来充值，可能已经晚了几天。
+這裡有道小算術。假設每期恰好扣 3 美元，存 36 美元，不計稅費和其他用量，能續 12 期。**12 期只有 360 天。** 要是每年都等到同一個生日才想起來充值，可能已經晚了幾天。
 
-用号码收银行短信，比起再省一美元，我更在意两个问题。手机丢了，人在境外能否补卡？如果补卡要先给丢掉的号码发验证码，客服还接受什么方式核实身份？
+用號碼收銀行短信，比起再省一美元，我更在意兩個問題。手機丟了，人在境外能否補卡？如果補卡要先給丟掉的號碼發驗證碼，客服還接受什麼方式核實身份？
 
-## eSIM 省下了卡槽，为什么没顺便送一个手机号？
+## eSIM 省下了卡槽，為什麼沒順便送一個手機號？
 
-想想手表。为了装一张指甲盖大小的卡，要在表壳上开口、留空间，还得让人能取出来换。2016 年，全球移动通信系统协会（GSMA）发布面向消费者设备的远程开通规范，举的例子里就有智能手表、运动手环和平板电脑。
+想想手錶。為了裝一張指甲蓋大小的卡，要在錶殼上開口、留空間，還得讓人能取出來換。2016 年，全球移動通信系統協會（GSMA）發佈面向消費者設備的遠程開通規範，舉的例子裡就有智能手錶、運動手環和平板電腦。
 
-这里的 GSMA 是行业协会，和刚才 Red Pocket 套餐页上的同名标签碰巧撞了名。
+這裡的 GSMA 是行業協會，和剛才 Red Pocket 套餐頁上的同名標籤碰巧撞了名。
 
-现在买旅行 eSIM，扫个码，运营商就能把入网所需的资料下载到设备里。**eSIM 解决的是怎么装卡。套餐决定这张卡能干什么。** 只卖流量的旅行套餐可以让你查车次，却没有一个能拿去登记银行短信的本地号码。长期使用的语音号码也可以做成 eSIM。
+現在買旅行 eSIM，掃個碼，運營商就能把入網所需的資料下載到設備裡。**eSIM 解決的是怎麼裝卡。套餐決定這張卡能幹什麼。** 只賣流量的旅行套餐可以讓你查車次，卻沒有一個能拿去登記銀行短信的本地號碼。長期使用的語音號碼也可以做成 eSIM。
 
-手机能保存几张 eSIM、同时启用几条线路、换机能否直接转移，要看机型、销售地区和运营商。能在设置里看见旧号码，和那条线路此刻能收短信，还是两回事。
+手機能保存幾張 eSIM、同時啟用幾條線路、換機能否直接轉移，要看機型、銷售地區和運營商。能在設置裡看見舊號碼，和那條線路此刻能收短信，還是兩回事。
 
-### 连上酒店 Wi-Fi，原来的号码就能收短信吗？
+### 連上酒店 Wi-Fi，原來的號碼就能收短信嗎？
 
-平时手机通过附近的移动网络联系运营商。开通 **Wi-Fi Calling** 后，在设备、套餐和所在地都支持的情况下，手机也能经由互联网连回原运营商，继续用原号码打电话。Ultra Mobile 和 Red Pocket 还支持通过这项功能收发普通短信。
+平時手機通過附近的移動網絡聯繫運營商。開通 **Wi-Fi Calling** 後，在設備、套餐和所在地都支持的情況下，手機也能經由互聯網連回原運營商，繼續用原號碼打電話。Ultra Mobile 和 Red Pocket 還支持通過這項功能收發普通短信。
 
-所以，人在酒店大堂，手机能上网、能用原号码打电话、能收到银行短信，是三次不同的测试。
+所以，人在酒店大堂，手機能上網、能用原號碼打電話、能收到銀行短信，是三次不同的測試。
 
-银行有时会用五六位的短号码（Short Code）发消息。短号码按国家和地区分配，同样的五位数字，到了另一个国家可能属于另一家服务商。T-Mobile 美国的帮助页就提醒用户，在海外收不到它所说的短码消息。别把一家运营商的说明套到所有线路上，也别拿朋友发来的「到了吗」当作银行验证码一定能到的证据。
+銀行有時會用五六位的短號碼（Short Code）發消息。短號碼按國家和地區分配，同樣的五位數字，到了另一個國家可能屬於另一家服務商。T-Mobile 美國的幫助頁就提醒用戶，在海外收不到它所說的短碼消息。別把一家運營商的說明套到所有線路上，也別拿朋友發來的「到了嗎」當作銀行驗證碼一定能到的證據。
 
-出发前，可以先确认原号码还在服务期内，查清目的地漫游和 Wi-Fi Calling 的可用范围、费用，再看看银行有没有 App 确认等备用方式。长期在国外使用，还要核对套餐对境外使用时长的限制。
+出發前，可以先確認原號碼還在服務期內，查清目的地漫遊和 Wi-Fi Calling 的可用範圍、費用，再看看銀行有沒有 App 確認等備用方式。長期在國外使用，還要核對套餐對境外使用時長的限制。
 
-## 号码已经转过来，银行怎么还要找旧手机？
+## 號碼已經轉過來，銀行怎麼還要找舊手機？
 
-假如有人冒充你向运营商补了一张卡，他也就可能收到了你的短信。如果有这张卡就能接管银行账户，补卡柜台实际上也替银行决定了谁能转走存款。
+假如有人冒充你向運營商補了一張卡，他也就可能收到了你的短信。如果有這張卡就能接管銀行賬戶，補卡櫃檯實際上也替銀行決定了誰能轉走存款。
 
-多核对一次设备，就能给这种冒名补卡的骗局多设一道关。以汇丰香港的「流动保安编码」为例，一次只能绑定一台设备。旧手机还在手上，换机时可以用它确认迁移。旧机已经遗失，就要走银行提供的其他身份核验流程。
+多核對一次設備，就能給這種冒名補卡的騙局多設一道關。以滙豐香港的「流動保安編碼」為例，一次只能綁定一臺設備。舊手機還在手上，換機時可以用它確認遷移。舊機已經遺失，就要走銀行提供的其他身份核驗流程。
 
-新设备、登录地点突然变化、短时间内出现异常交易，都可能触发额外检查。银行不会把判断标准完整公开。固定用一台手机可以少做几次迁移，没人能保证它从此免验证。
+新設備、登錄地點突然變化、短時間內出現異常交易，都可能觸發額外檢查。銀行不會把判斷標準完整公開。固定用一臺手機可以少做幾次遷移，沒人能保證它從此免驗證。
 
-### 银行为什么又问一遍我住在哪儿？
+### 銀行為什麼又問一遍我住在哪兒？
 
-设备验证关注眼前这次操作。开户或更新资料时，银行还得了解客户是谁、账户打算怎么用，有时还会问资金来源。这类工作常叫 **KYC（了解你的客户）**。
+設備驗證關注眼前這次操作。開戶或更新資料時，銀行還得了解客戶是誰、賬戶打算怎麼用，有時還會問資金來源。這類工作常叫 **KYC（瞭解你的客戶）**。
 
-刚搬家的人很容易在地址栏卡住。你住在新公寓，卡片想寄到办公室，银行账单还留着老地址。表格上三个相似的英文词，问的其实是三件事。
+剛搬家的人很容易在地址欄卡住。你住在新公寓，卡片想寄到辦公室，銀行賬單還留著老地址。表格上三個相似的英文詞，問的其實是三件事。
 
-| 表格里的字段 | 银行想知道什么 |
+| 表格裡的字段 | 銀行想知道什麼 |
 | --- | --- |
-| Residential Address | 你实际住在哪里 |
-| Mailing Address | 信件和卡片寄到哪里 |
-| Billing Address | 付款时用哪个地址和发卡行的记录核对 |
+| Residential Address | 你實際住在哪裡 |
+| Mailing Address | 信件和卡片寄到哪裡 |
+| Billing Address | 付款時用哪個地址和髮卡行的記錄核對 |
 
-能在办公室收到信，只能证明信寄得到。银行要核实居住地时，仍可能要求符合条件的住址证明。海外手机号也不能代替居留资格。搬家后应按银行要求更新资料，具体资格和材料看开户地及产品条款。
+能在辦公室收到信，只能證明信寄得到。銀行要核實居住地時，仍可能要求符合條件的住址證明。海外手機號也不能代替居留資格。搬家後應按銀行要求更新資料，具體資格和材料看開戶地及產品條款。
 
-## 到底要不要留一台专用机？
+## 到底要不要留一臺專用機？
 
-如果只为订个会员，通常用不上。若你常换主力手机，有几条长期保留的号码、好几个要重新绑定的银行 App，留一台仍有安全更新的旧手机，确实能少折腾几次。
+如果只為訂個會員，通常用不上。若你常換主力手機，有幾條長期保留的號碼、好幾個要重新綁定的銀行 App，留一臺仍有安全更新的舊手機，確實能少折騰幾次。
 
-代价在出门那天最明显。短信、银行 App、找回账号用的邮箱全在同一台手机里，一旦丢了，你可能连补卡邮件都打不开。提前给重要账号留一条自己掌握的恢复途径。比如 Apple 账号可以添加另一个受信任的电话号码。设备遗失后，及时联系运营商和银行处理挂失、解绑。
+代價在出門那天最明顯。短信、銀行 App、找回賬號用的郵箱全在同一臺手機裡，一旦丟了，你可能連補卡郵件都打不開。提前給重要賬號留一條自己掌握的恢復途徑。比如 Apple 賬號可以添加另一個受信任的電話號碼。設備遺失後，及時聯繫運營商和銀行處理掛失、解綁。
 
-下次换机，先别急着抹掉旧手机。把它放进抽屉，合上。
+下次換機，先別急著抹掉舊手機。把它放進抽屜，合上。
 
-用新手机收一次短信，登录银行 App，试试平时需要的验证，再看一眼补卡和账号恢复说明。**哪一步让你忍不住拉开抽屉，哪一步就是出门前还没解决的事。**
+用新手機收一次短信，登錄銀行 App，試試平時需要的驗證，再看一眼補卡和賬號恢復說明。**哪一步讓你忍不住拉開抽屜，哪一步就是出門前還沒解決的事。**
 
-## 参考资料
+## 參考資料
 
-- 德国电信的[邮政改革与公司沿革](https://www.telekom.com/en/newsroom/latest-updates/news/2025/5/30-years-of-deutsche-telekom)和[收购公告](https://www.telekom.com/en/newsroom/latest-updates/media-information/2001/6/deutsche-telekom-completes-acquisitions-of-voicestream-wireless)
-- T-Mobile 的[美国品牌发布公告](https://www.t-mobile.com/news/press/t-mobile-launches-get-moresm-wireless-service-across-america)和[收购 Mint 与 Ultra 的公告](https://www.t-mobile.com/news/business/t-mobile-closes-acquisition-mint-and-ultra-mobile)
-- 美国联邦通信委员会的[移动网络与虚拟运营商报告](https://docs.fcc.gov/public/attachments/FCC-24-136A1.pdf#page=46) · 香港通讯事务管理局的[电讯服务营办商名录](https://www.ofca.gov.hk/tc/consumer_focus/operators_information/telecommunications_services_providers/index.html)
-- Ultra Mobile 的[PayGo 条款第 27.2 节](https://www.ultramobile.com/mobile-plans-terms-conditions/)和[无线局域网通话说明](https://www.ultramobile.com/wifi-calling-text/)
-- Red Pocket 的[网络选项](https://help.redpocket.com/what-networks-does-red-pocket-mobile-offer)和[通话与短信支持范围](https://help.redpocket.com/what-is-wifi-calling-and-can-i-use-it-with-my-red-pocket-service) · T-Mobile 的[旧预付费套餐](https://www.t-mobile.com/support/plans-features/prepaid-plans)和[短码限制](https://www.t-mobile.com/support/plans-features/self-service-short-codes/)
-- GSMA 的[远程开通规范公告](https://www.gsma.com/newsroom/press-release/gsma-releases-remote-provisioning-specification/) · Apple 的[旅行 eSIM 说明](https://support.apple.com/en-us/118227) · Google Fi 的[境外使用要求](https://support.google.com/fi/answer/6157794?hl=en-UM)
-- Apple 支持 · [转移 eSIM](https://support.apple.com/zh-cn/118669) · [受信任的电话号码和设备](https://support.apple.com/zh-cn/122621) · 英国通信管理局 · [预付费号码停用规则](https://www.ofcom.org.uk/phones-and-broadband/saving-money/pay-as-you-go-mobile-use-it-or-lose-it) · AT&T · [Wi-Fi Calling](https://www.att.com/support/article/wireless/KM1063258/)
-- 汇丰香港的[流动保安编码和换机说明](https://www.hsbc.com.hk/zh-hk/ways-to-bank/internet/security-key/) · 香港金管局的[开户资料](https://www.hkma.gov.hk/gb_chi/smart-consumers/account-opening/information-required/)和[电子银行安全措施](https://brdr.hkma.gov.hk/gb_chi/doc-ldg/docId/getPdf/20231031-1-EN/20231031-1-EN.pdf#page=3)
+- 德國電信的[郵政改革與公司沿革](https://www.telekom.com/en/newsroom/latest-updates/news/2025/5/30-years-of-deutsche-telekom)和[收購公告](https://www.telekom.com/en/newsroom/latest-updates/media-information/2001/6/deutsche-telekom-completes-acquisitions-of-voicestream-wireless)
+- T-Mobile 的[美國品牌發佈公告](https://www.t-mobile.com/news/press/t-mobile-launches-get-moresm-wireless-service-across-america)和[收購 Mint 與 Ultra 的公告](https://www.t-mobile.com/news/business/t-mobile-closes-acquisition-mint-and-ultra-mobile)
+- 美國聯邦通信委員會的[移動網絡與虛擬運營商報告](https://docs.fcc.gov/public/attachments/FCC-24-136A1.pdf#page=46) · 香港通訊事務管理局的[電訊服務營辦商名錄](https://www.ofca.gov.hk/tc/consumer_focus/operators_information/telecommunications_services_providers/index.html)
+- Ultra Mobile 的[PayGo 條款第 27.2 節](https://www.ultramobile.com/mobile-plans-terms-conditions/)和[無線局域網通話說明](https://www.ultramobile.com/wifi-calling-text/)
+- Red Pocket 的[網絡選項](https://help.redpocket.com/what-networks-does-red-pocket-mobile-offer)和[通話與短信支持範圍](https://help.redpocket.com/what-is-wifi-calling-and-can-i-use-it-with-my-red-pocket-service) · T-Mobile 的[舊預付費套餐](https://www.t-mobile.com/support/plans-features/prepaid-plans)和[短碼限制](https://www.t-mobile.com/support/plans-features/self-service-short-codes/)
+- GSMA 的[遠程開通規範公告](https://www.gsma.com/newsroom/press-release/gsma-releases-remote-provisioning-specification/) · Apple 的[旅行 eSIM 說明](https://support.apple.com/en-us/118227) · Google Fi 的[境外使用要求](https://support.google.com/fi/answer/6157794?hl=en-UM)
+- Apple 支持 · [轉移 eSIM](https://support.apple.com/zh-cn/118669) · [受信任的電話號碼和設備](https://support.apple.com/zh-cn/122621) · 英國通信管理局 · [預付費號碼停用規則](https://www.ofcom.org.uk/phones-and-broadband/saving-money/pay-as-you-go-mobile-use-it-or-lose-it) · AT&T · [Wi-Fi Calling](https://www.att.com/support/article/wireless/KM1063258/)
+- 滙豐香港的[流動保安編碼和換機說明](https://www.hsbc.com.hk/zh-hk/ways-to-bank/internet/security-key/) · 香港金管局的[開戶資料](https://www.hkma.gov.hk/gb_chi/smart-consumers/account-opening/information-required/)和[電子銀行安全措施](https://brdr.hkma.gov.hk/gb_chi/doc-ldg/docId/getPdf/20231031-1-EN/20231031-1-EN.pdf#page=3)

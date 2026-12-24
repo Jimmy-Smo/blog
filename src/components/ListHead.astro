@@ -4,14 +4,14 @@ import { collectTopics, TOPICS, type Post, type Topic } from '../lib/posts';
 interface Props {
 	title: string;
 	note: string;
-	/** 全部已发布文章: 只为有文章的主题生成导航项。 */
+	/** 全部已發佈文章: 只為有文章的主題生成導航項。 */
 	posts: Post[];
-	/** 当前主题; 不传表示「全部文章」。 */
+	/** 當前主題; 不傳表示「全部文章」。 */
 	current?: Topic;
 }
 
-// 全部文章页和主题页共用的页头。标题、说明、导航三行位置固定,
-// 在主题之间切换时只有列表在变。每一项都是普通链接, 不依赖 JS。
+// 全部文章頁和主題頁共用的頁頭。標題、說明、導航三行位置固定,
+// 在主題之間切換時只有列表在變。每一項都是普通鏈接, 不依賴 JS。
 const { title, note, posts, current } = Astro.props;
 const items = [
 	{ href: '/blog/', label: '全部', active: !current },
@@ -25,7 +25,7 @@ const items = [
 
 <h1 class="list-title">{title}</h1>
 <p class="list-note">{note}</p>
-<nav class="topic-nav" aria-label="按主题浏览">
+<nav class="topic-nav" aria-label="按主題瀏覽">
 	{
 		items.map(({ href, label, active }) => (
 			<a href={href} aria-current={active ? 'page' : undefined}>
@@ -52,7 +52,7 @@ const items = [
 		display: flex;
 		gap: 1.6rem;
 		margin: 2rem 0 1rem;
-		overflow-x: auto; /* 窄屏横向滑动, 不折行 */
+		overflow-x: auto; /* 窄屏橫向滑動, 不折行 */
 		scrollbar-width: none;
 		white-space: nowrap;
 	}
@@ -71,14 +71,14 @@ const items = [
 		font-weight: 600;
 	}
 	.topic-nav a:focus-visible {
-		outline-offset: -2px; /* 滚动容器会裁掉外扩的焦点框 */
+		outline-offset: -2px; /* 滾動容器會裁掉外擴的焦點框 */
 	}
 	@media (max-width: 620px) {
 		.list-title {
 			font-size: 1.8rem;
 		}
 		.topic-nav {
-			gap: 0.85rem; /* 390px 宽下六项刚好全部露出 */
+			gap: 0.85rem; /* 390px 寬下六項剛好全部露出 */
 			margin-top: 1.5rem;
 			margin-inline: calc(-1 * var(--gutter));
 			padding-inline: var(--gutter);

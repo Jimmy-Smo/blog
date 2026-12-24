@@ -9,7 +9,7 @@ import { comparePostDates, formatPostDate, postTimestamp } from '../src/lib/post
 
 const sort = (posts) => posts.sort((a, b) => comparePostDates(new Date(a.date), new Date(b.date), a.id, b.id));
 
-test('同日按时分秒降序，带不同时区时按实际时刻比较', () => {
+test('同日按時分秒降序，帶不同時區時按實際時刻比較', () => {
 	const rows = [
 		{ id: 'morning', date: '2026-11-06T09:00:00+08:00' },
 		{ id: 'evening', date: '2026-11-06T23:25:49+08:00' },
@@ -19,7 +19,7 @@ test('同日按时分秒降序，带不同时区时按实际时刻比较', () =>
 	assert.deepEqual(sort(rows).map((p) => p.id), ['evening', 'earlier-second', 'utc', 'morning']);
 });
 
-test('完全相同的发布时间不依赖加载顺序，旧日期仍兼容', () => {
+test('完全相同的發佈時間不依賴加載順序，舊日期仍兼容', () => {
 	const date = '2026-11-06T21:02:19+08:00';
 	for (const ids of [['b', 'a'], ['a', 'b']]) {
 		assert.deepEqual(sort(ids.map((id) => ({ id, date }))).map((p) => p.id), ['a', 'b']);
@@ -29,20 +29,20 @@ test('完全相同的发布时间不依赖加载顺序，旧日期仍兼容', ()
 	]).map((p) => p.id), ['new', 'old']);
 });
 
-test('凌晨及跨年日期按站点时区显示，不落到前一天或上一年', () => {
+test('凌晨及跨年日期按站點時區顯示，不落到前一天或上一年', () => {
 	assert.equal(formatPostDate(new Date('2027-01-01T00:30:00+08:00')), '2027-01-01');
 	assert.equal(formatPostDate(new Date('2026-11-06T00:00:01+08:00')), '2026-11-06');
 	assert.equal(formatPostDate(new Date('2021-05-24')), '2021-05-24');
 });
 
-test('新时间带秒和 +08:00，并保留同一时刻', () => {
+test('新時間帶秒和 +08:00，並保留同一時刻', () => {
 	const instant = new Date('2026-11-06T15:25:49Z');
 	assert.equal(postTimestamp(instant), '2026-11-06T23:25:49+08:00');
 	assert.equal(new Date(postTimestamp(instant)).valueOf(), instant.valueOf());
 	assert.equal(postTimestamp(new Date('2026-11-05T16:00:00Z')), '2026-11-06T00:00:00+08:00');
 });
 
-test('post:new 自动填时间，post:publish 保留 date/updated，CLI 按实际时刻排列', () => {
+test('post:new 自動填時間，post:publish 保留 date/updated，CLI 按實際時刻排列', () => {
 	const root = mkdtempSync(join(tmpdir(), 'blog-post-dates-'));
 	try {
 		for (const dir of ['scripts', 'content', 'src/lib']) mkdirSync(join(root, dir), { recursive: true });

@@ -1,8 +1,8 @@
 /* ---------------------------------------------------------------------------
    文章正文排版。
-   必须是全局样式, 不能写回 BlogPost.astro 的 <style>: 正文由 Markdown 经 <slot />
-   传入, 元素上没有 Astro 的 data-astro-cid 属性, 带作用域的 `.prose ul` 一条都匹配不到,
-   而 Tailwind preflight 又清掉了列表圆点和编号, 结果就是列表看起来像散掉的段落。
+   必須是全局樣式, 不能寫回 BlogPost.astro 的 <style>: 正文由 Markdown 經 <slot />
+   傳入, 元素上沒有 Astro 的 data-astro-cid 屬性, 帶作用域的 `.prose ul` 一條都匹配不到,
+   而 Tailwind preflight 又清掉了列表圓點和編號, 結果就是列表看起來像散掉的段落。
   ------------------------------------------------------------------------- */
 .prose {
 	line-height: 1.85;
@@ -10,13 +10,13 @@
 .prose > :first-child {
 	margin-top: 0;
 }
-/* 正文不用 text-wrap: pretty: Safari 会为它重排整段, 中文窄屏下每行都提前折, 右侧空一大块。
-   标题行数少, 保留。 */
+/* 正文不用 text-wrap: pretty: Safari 會為它重排整段, 中文窄屏下每行都提前折, 右側空一大塊。
+   標題行數少, 保留。 */
 .prose p {
 	margin: 0 0 1.25em;
 }
 
-/* 分节只靠留白和字号, 不画横线 */
+/* 分節只靠留白和字號, 不畫橫線 */
 .prose h2,
 .prose h3,
 .prose h4 {
@@ -41,7 +41,7 @@
 	margin-top: 1.5rem;
 }
 
-/* 链接用正文色加细下划线: 不靠颜色承担语义, 链接多的段落也不会花 */
+/* 鏈接用正文色加細下劃線: 不靠顏色承擔語義, 鏈接多的段落也不會花 */
 .prose a {
 	color: inherit;
 	text-decoration: underline;
@@ -83,7 +83,7 @@
 	margin-bottom: 0.5em;
 }
 
-/* 物品清单: 左名称、右说明。由 rehype-item-list 从「加粗名称 + 硬换行」的列表生成 */
+/* 物品清單: 左名稱、右說明。由 rehype-item-list 從「加粗名稱 + 硬換行」的列表生成 */
 .prose .item-list {
 	margin: 1.75em 0;
 	border-top: 1px solid var(--border);
@@ -112,7 +112,7 @@
 	border-left: 2px solid var(--border-2);
 	color: var(--fg-2);
 }
-/* 文章开头的引用是「整理自 / 核验于」这类说明, 不是引文: 收成一块小字, 和正文里的引用分开 */
+/* 文章開頭的引用是「整理自 / 核驗於」這類說明, 不是引文: 收成一塊小字, 和正文裡的引用分開 */
 .prose > blockquote:first-child {
 	margin: 0 0 2.25em;
 	padding: 0.85em 1.1em;
@@ -134,7 +134,7 @@
 	margin: 3em 0;
 }
 
-/* 图片与图注 */
+/* 圖片與圖注 */
 .prose img {
 	border-radius: 8px;
 	max-width: 100%;
@@ -147,7 +147,7 @@
 	display: block;
 	margin-inline: auto;
 }
-/* 竖图按栏宽铺开会比一屏还高, 收窄居中, 图和图注能一眼看全 */
+/* 豎圖按欄寬鋪開會比一屏還高, 收窄居中, 圖和圖注能一眼看全 */
 .prose figure.is-portrait img {
 	width: min(100%, 26rem);
 }
@@ -159,7 +159,7 @@
 	text-align: center;
 }
 
-/* 参考资料: 小字号、悬挂编号 */
+/* 參考資料: 小字號、懸掛編號 */
 .prose .references {
 	margin-top: 4rem;
 	padding-top: 1.75rem;
@@ -188,7 +188,7 @@
 	margin: 0;
 }
 
-/* 行内代码: 与正文同色, 只用淡底区分。侧边距避免紧贴汉字 */
+/* 行內代碼: 與正文同色, 只用淡底區分。側邊距避免緊貼漢字 */
 .prose code {
 	font-family: var(--font-code-stack);
 	font-size: 0.84em;
@@ -199,16 +199,16 @@
 	margin: 0 0.12em;
 	word-break: break-word;
 }
-/* 中文标点挤压 (渐进增强, 不支持的浏览器无副作用) */
+/* 中文標點擠壓 (漸進增強, 不支持的瀏覽器無副作用) */
 @supports (text-spacing-trim: trim-start) {
 	.prose {
 		text-spacing-trim: trim-start;
 	}
 }
 
-/* ---- 代码块 ----
-   Shiki 双主题变量原样使用; 但背景改绑 --bg-subtle,
-   避免浅色下代码块底色与页面同为白、只靠一条边框存在。 */
+/* ---- 代碼塊 ----
+   Shiki 雙主題變量原樣使用; 但背景改綁 --bg-subtle,
+   避免淺色下代碼塊底色與頁面同為白、只靠一條邊框存在。 */
 .prose .code-block {
 	position: relative;
 	margin: 1.5em 0;
@@ -217,7 +217,7 @@
 	background: var(--bg-subtle);
 	overflow: hidden;
 }
-/* 顶栏: 语言 (长块加行数), 右侧是图标按钮。比代码再低一档, 不和正文抢注意力 */
+/* 頂欄: 語言 (長塊加行數), 右側是圖標按鈕。比代碼再低一檔, 不和正文搶注意力 */
 .prose .code-block__bar {
 	display: flex;
 	align-items: center;
@@ -270,7 +270,7 @@
 	color: var(--accent-text);
 	background: color-mix(in oklab, var(--accent) 12%, transparent);
 }
-/* 换行按钮不显示时, 复制按钮自己靠右 */
+/* 換行按鈕不顯示時, 複製按鈕自己靠右 */
 .prose .code-block__copy {
 	margin-left: auto;
 }
@@ -290,7 +290,7 @@
 .prose .code-block__copy.is-copied .code-block__icon--done {
 	display: block;
 }
-/* 短块和纯文本: 没有顶栏, 复制按钮浮在右上角, 鼠标移上去才出现, 触屏常显 */
+/* 短塊和純文本: 沒有頂欄, 複製按鈕浮在右上角, 鼠標移上去才出現, 觸屏常顯 */
 .prose .code-block--bare {
 	position: relative;
 }
@@ -303,7 +303,7 @@
 	padding: 0;
 	border: 0;
 	border-radius: 5px;
-	background: var(--bg-subtle); /* 示意图横向滚动时, 代码从按钮下面经过 */
+	background: var(--bg-subtle); /* 示意圖橫向滾動時, 代碼從按鈕下面經過 */
 }
 .prose .code-block--bare pre > code {
 	padding: 0.8em 3em 0.85em 1.15em;
@@ -323,7 +323,7 @@
 		opacity: 1;
 	}
 }
-/* 没有 JS 时按钮都用不了, 直接不显示; 长代码也保持全部展开 */
+/* 沒有 JS 時按鈕都用不了, 直接不顯示; 長代碼也保持全部展開 */
 html:not(.js) .prose .code-block__btn,
 html:not(.js) .prose .code-block__expand {
 	display: none;
@@ -335,10 +335,10 @@ html:not(.js) .prose .code-block__expand {
 	border: 0;
 	border-radius: 0;
 	font-family: var(--font-code-stack);
-	font-size: 0.8125rem; /* 固定 13px, 比 17px 正文小一档, 一行能放下更多代码 */
+	font-size: 0.8125rem; /* 固定 13px, 比 17px 正文小一檔, 一行能放下更多代碼 */
 	line-height: 1.7;
-	font-variant-ligatures: none; /* 不把 != -> 合成连字, 读者看到的就是要敲的字符 */
-	overflow: visible !important; /* 覆盖 Shiki 内联的 overflow-x:auto, 滚动交给内层 code */
+	font-variant-ligatures: none; /* 不把 != -> 合成連字, 讀者看到的就是要敲的字符 */
+	overflow: visible !important; /* 覆蓋 Shiki 內聯的 overflow-x:auto, 滾動交給內層 code */
 }
 .prose pre > code {
 	all: unset;
@@ -346,8 +346,8 @@ html:not(.js) .prose .code-block__expand {
 	overflow-x: auto;
 	padding: 0.95em 1.15em 1.05em;
 	tab-size: 2;
-	overscroll-behavior-x: contain; /* 横向滑到底不外泄成页面级滑动/返回手势 */
-	/* 左右两侧的滚动提示: 内容溢出时才出现, 纯 background-attachment 实现 */
+	overscroll-behavior-x: contain; /* 橫向滑到底不外洩成頁面級滑動/返回手勢 */
+	/* 左右兩側的滾動提示: 內容溢出時才出現, 純 background-attachment 實現 */
 	background-image:
 		linear-gradient(to right, var(--bg-subtle), transparent),
 		linear-gradient(to left, var(--bg-subtle), transparent),
@@ -366,14 +366,14 @@ html:not(.js) .prose .code-block__expand {
 		100% 0;
 	background-attachment: local, local, scroll, scroll;
 }
-/* 报错、日志这类纯文本默认换行; 其他代码由读者用换行按钮切换 */
+/* 報錯、日誌這類純文本默認換行; 其他代碼由讀者用換行按鈕切換 */
 .prose .code-block--wrap pre > code,
 .prose .code-block.is-wrapped pre > code {
 	white-space: pre-wrap;
 	overflow-wrap: anywhere;
 }
 
-/* 长代码: 有 JS 时先露出约 14 行, 底部渐隐, 点按钮展开全部 */
+/* 長代碼: 有 JS 時先露出約 14 行, 底部漸隱, 點按鈕展開全部 */
 html.js .prose .code-block--long:not(.is-expanded) pre {
 	max-height: calc(1.7em * 14 + 0.95em);
 	overflow: hidden !important;
@@ -406,7 +406,7 @@ html.js .prose .code-block--long:not(.is-expanded) pre::after {
 	background: color-mix(in oklab, var(--fg) 5%, transparent);
 }
 
-/* 不在 .code-block 里的 pre (例如 mermaid 之外的原始 HTML) 保持一个朴素外观 */
+/* 不在 .code-block 裡的 pre (例如 mermaid 之外的原始 HTML) 保持一個樸素外觀 */
 .prose pre:not(.code-block pre) {
 	margin: 1.5em 0;
 	border: 1px solid var(--border);
@@ -433,9 +433,9 @@ html[data-theme='dark'] .astro-code span {
 	}
 }
 
-/* ---- Mermaid 图 ----
-   默认配色是淡紫, 和全站的中性灰不搭。颜色走 CSS 变量, 深浅主题一起换;
-   mermaid 把样式写在 svg 内部的 #id 规则里, 只能用 !important 覆盖。 */
+/* ---- Mermaid 圖 ----
+   默認配色是淡紫, 和全站的中性灰不搭。顏色走 CSS 變量, 深淺主題一起換;
+   mermaid 把樣式寫在 svg 內部的 #id 規則裡, 只能用 !important 覆蓋。 */
 .prose pre.mermaid {
 	background: var(--bg-subtle);
 }
@@ -470,7 +470,7 @@ html[data-theme='dark'] .astro-code span {
 }
 
 /* ---- 表格 ---- */
-/* 外层由 rehype-table-scroll 生成。滚动提示和代码块同一套写法: 溢出时才出现 */
+/* 外層由 rehype-table-scroll 生成。滾動提示和代碼塊同一套寫法: 溢出時才出現 */
 .prose .table-scroll {
 	margin: 1.75em 0;
 	overflow-x: auto;
@@ -502,12 +502,12 @@ html[data-theme='dark'] .astro-code span {
 }
 .prose th,
 .prose td {
-	min-width: 6.5em; /* 汉字可以逐字折行, 不设下限会被挤成竖条 */
+	min-width: 6.5em; /* 漢字可以逐字折行, 不設下限會被擠成豎條 */
 	padding: 0.7em 1.25em 0.7em 0;
 	text-align: left;
 	vertical-align: top;
 }
-/* 参数名不从中间断开, 放不下就让表格滚动 */
+/* 參數名不從中間斷開, 放不下就讓表格滾動 */
 .prose :is(th, td) code {
 	word-break: normal;
 }
@@ -524,7 +524,7 @@ html[data-theme='dark'] .astro-code span {
 	font-variant-numeric: tabular-nums;
 }
 
-/* ---- 手机阅读: 代码块出血到屏幕边缘 ---- */
+/* ---- 手機閱讀: 代碼塊出血到屏幕邊緣 ---- */
 @media (max-width: 620px) {
 	.prose .item-list > div {
 		grid-template-columns: minmax(0, 1fr);

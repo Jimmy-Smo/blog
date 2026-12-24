@@ -1,6 +1,6 @@
 ---
-title: "Spring MVC + Ajax 上传文件失败：jQuery 1.4 还不认 contentType: false"
-description: "jQuery 1.4 的 $.ajax 不支持 contentType: false，导致 multipart 请求头非法；记录一次用 Fiddler 和 Postman 比对报文的排查过程。"
+title: "Spring MVC + Ajax 上傳文件失敗：jQuery 1.4 還不認 contentType: false"
+description: "jQuery 1.4 的 $.ajax 不支持 contentType: false，導致 multipart 請求頭非法；記錄一次用 Fiddler 和 Postman 比對報文的排查過程。"
 date: 2021-07-29
 updated: 2026-09-05
 topic: engineering
@@ -10,19 +10,19 @@ status: archived
 draft: false
 ---
 
-第一次写文件上传，工程里也没有现成代码可以抄。按网上教程写完，跑起来不是 500 就是 400。500 时后台抛的是：
+第一次寫文件上傳，工程裡也沒有現成代碼可以抄。按網上教程寫完，跑起來不是 500 就是 400。500 時後臺拋的是：
 
 `org.springframework.web.multipart.MultipartException: The current request is not a multipart request`
 
-## 先说结论
+## 先說結論
 
-网上那套 `contentType: false` 的 Ajax 写法，要 jQuery 1.6 才认。工程用的是 1.4，浏览器发出去的 `Content-Type` 变成了 `false,multipart/form-data;boundary=...`，这是非法 token。Spring 用 `startsWith("multipart/")` 判断，当然过不去。
+網上那套 `contentType: false` 的 Ajax 寫法，要 jQuery 1.6 才認。工程用的是 1.4，瀏覽器發出去的 `Content-Type` 變成了 `false,multipart/form-data;boundary=...`，這是非法 token。Spring 用 `startsWith("multipart/")` 判斷，當然過不去。
 
-Postman 用 form-data 能打到 Controller，说明后台没问题。Fiddler 一对比，差的就是请求头。
+Postman 用 form-data 能打到 Controller，說明後臺沒問題。Fiddler 一對比，差的就是請求頭。
 
-## 网上的标准写法
+## 網上的標準寫法
 
-前端把 form 放进 `FormData`，Ajax 这样写：
+前端把 form 放進 `FormData`，Ajax 這樣寫：
 
 ```html
 <script type="text/javascript">
@@ -41,7 +41,7 @@ Postman 用 form-data 能打到 Controller，说明后台没问题。Fiddler 一
                 },
                 error: function (response) {
                     console.log(response);
-                    alert("上传失败");
+                    alert("上傳失敗");
                 }
             });
         });
@@ -49,15 +49,15 @@ Postman 用 form-data 能打到 Controller，说明后台没问题。Fiddler 一
 </script>
 <body>
     <form id="upForm" method="post" enctype="multipart/form-data">
-        用户名：<input type="text" name="userName" id="userName" /><br/>
-        密码：<input type="password" name="pwd" id="pwd" /><br/>
+        用戶名：<input type="text" name="userName" id="userName" /><br/>
+        密碼：<input type="password" name="pwd" id="pwd" /><br/>
         <input type="file" name="image"><br/>
         <input type="button" value="提交" />
     </form>
 </body>
 ```
 
-Spring MVC 这边配 Commons 的上传解析器：
+Spring MVC 這邊配 Commons 的上傳解析器：
 
 ```xml
 <bean id="multipartResolver" class="org.springframework.web.multipart.commons.CommonsMultipartResolver">
@@ -89,19 +89,19 @@ public class UpFileController {
 }
 ```
 
-换了好几篇博文，写法都差不多。我这边跑完还是 500，或者参数对不上变成 400。把 Controller 收成只收文件，就一直停在 500。
+換了好幾篇博文，寫法都差不多。我這邊跑完還是 500，或者參數對不上變成 400。把 Controller 收成只收文件，就一直停在 500。
 
-## 用 Postman 和 Fiddler 找差异
+## 用 Postman 和 Fiddler 找差異
 
-请教同事之后，先用 Postman 打了一枪：Body 选 form-data，填 key、选文件，请求进了 Controller。后台逻辑没问题。
+請教同事之後，先用 Postman 打了一槍：Body 選 form-data，填 key、選文件，請求進了 Controller。後臺邏輯沒問題。
 
-再用 Fiddler 对比成功和失败两次请求。方法、路径、协议版本一样。Headers 里差在 `Content-Type`：Ajax 发出去的是 `false,multipart/form-data;boundary=...`，Postman 成功的是正常的 `multipart/form-data;boundary=...`。Body 里文件那一段的 `Content-Type`，成功的是 `text/x-java-source`，失败的是 `application/octet-stream`。
+再用 Fiddler 對比成功和失敗兩次請求。方法、路徑、協議版本一樣。Headers 裡差在 `Content-Type`：Ajax 發出去的是 `false,multipart/form-data;boundary=...`，Postman 成功的是正常的 `multipart/form-data;boundary=...`。Body 裡文件那一段的 `Content-Type`，成功的是 `text/x-java-source`，失敗的是 `application/octet-stream`。
 
-![Fiddler 里成功请求的报文](https://img.jimmy42x.com/images/2026/09/java/springmvc-ajax-file-upload-failure/fiddler-successful-request.f5d495a2.webp)
+![Fiddler 裡成功請求的報文](https://img.jimmy42x.com/images/2026/09/java/springmvc-ajax-file-upload-failure/fiddler-successful-request.f5d495a2.webp)
 
-差异找到了，接下来就想让 Ajax 发出去的报文跟成功的一致。`FormData` 没有设置 Content-Type 的地方。把 `contentType: false` 改成 `multipart/form-data`，报文还是对不上。又回头改后台参数，希望它能把这份非法报文解析掉，当然还是失败。当时没好好看异常那一行：Spring 判断 Content-Type 用的是 `startsWith`。
+差異找到了，接下來就想讓 Ajax 發出去的報文跟成功的一致。`FormData` 沒有設置 Content-Type 的地方。把 `contentType: false` 改成 `multipart/form-data`，報文還是對不上。又回頭改後臺參數，希望它能把這份非法報文解析掉，當然還是失敗。當時沒好好看異常那一行：Spring 判斷 Content-Type 用的是 `startsWith`。
 
-后来把 Postman 里文件那段的 Content-Type 也改成 `application/octet-stream`，Postman 照样成功。再比一次，还是 Headers 里那句 `false,multipart/form-data;...`。这才去看 Spring 抛异常的地方：
+後來把 Postman 裡文件那段的 Content-Type 也改成 `application/octet-stream`，Postman 照樣成功。再比一次，還是 Headers 裡那句 `false,multipart/form-data;...`。這才去看 Spring 拋異常的地方：
 
 ```java
     private void assertIsMultipartRequest(HttpServletRequest request) {
@@ -112,11 +112,11 @@ public class UpFileController {
     }
 ```
 
-报文必须是 `multipart` 开头。Ajax 把字面量 `false` 拼进了头里，自然过不去。
+報文必須是 `multipart` 開頭。Ajax 把字面量 `false` 拼進了頭裡，自然過不去。
 
-## jQuery 文档里写着版本
+## jQuery 文檔裡寫著版本
 
-jQuery 的 [`$.ajax`](https://api.jquery.com/jquery.ajax/) 文档写得很清楚：
+jQuery 的 [`$.ajax`](https://api.jquery.com/jquery.ajax/) 文檔寫得很清楚：
 
 ```plaintext
 contentType (default: 'application/x-www-form-urlencoded; charset=UTF-8')
@@ -126,9 +126,9 @@ If you explicitly pass in a content-type to $.ajax(), then it is always sent to 
 As of jQuery 1.6 you can pass false to tell jQuery to not set any content type header.
 ```
 
-要 1.6 及以上。工程用的是 1.4。换一份高版本 jQuery 过来，请求头就变成正常的 `multipart/form-data;boundary=...` 了。
+要 1.6 及以上。工程用的是 1.4。換一份高版本 jQuery 過來，請求頭就變成正常的 `multipart/form-data;boundary=...` 了。
 
-`false` 这个字符本身也不合法。Spring 在 `MediaType.checkToken` 里会按 RFC 2616 第 2.2 节扫 token，碰到非法字符直接抛：
+`false` 這個字符本身也不合法。Spring 在 `MediaType.checkToken` 裡會按 RFC 2616 第 2.2 節掃 token，碰到非法字符直接拋：
 
 ```java
     private void checkToken(String s) {
@@ -141,21 +141,21 @@ As of jQuery 1.6 you can pass false to tell jQuery to not set any content type h
     }
 ```
 
-![MDN 上的 Content-Type 说明](https://img.jimmy42x.com/images/2026/09/java/springmvc-ajax-file-upload-failure/mdn-content-type-header.bdbc1af0.webp)
+![MDN 上的 Content-Type 說明](https://img.jimmy42x.com/images/2026/09/java/springmvc-ajax-file-upload-failure/mdn-content-type-header.bdbc1af0.webp)
 
-## 这次排障留下的几条
+## 這次排障留下的幾條
 
-先换一种调用方式。一开始就用 Postman，能先确认后台是对的。
+先換一種調用方式。一開始就用 Postman，能先確認後臺是對的。
 
-抄代码时核对版本。浏览器、jQuery、Spring 和教程不是同一代，写法看起来一样，行为不一样。
+抄代碼時核對版本。瀏覽器、jQuery、Spring 和教程不是同一代，寫法看起來一樣，行為不一樣。
 
-看框架抛错的那一行。网上都说是 `multipart/form-data` 的问题，我一开始以为头里只要包含这串字就行。
+看框架拋錯的那一行。網上都說是 `multipart/form-data` 的問題，我一開始以為頭裡只要包含這串字就行。
 
-看官方 API，不要只搜「Ajax 上传文件」。`contentType: false` 这个参数是后来才加的，教程很少写版本。
+看官方 API，不要只搜「Ajax 上傳文件」。`contentType: false` 這個參數是後來才加的，教程很少寫版本。
 
-`Content-Type` 的 token 字符集是有规定的，`false` 这种拼进去就是非法头。MDN：[Content-Type](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Type)。
+`Content-Type` 的 token 字符集是有規定的，`false` 這種拼進去就是非法頭。MDN：[Content-Type](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Type)。
 
-## 参考资料
+## 參考資料
 
 - jQuery `$.ajax`：<https://api.jquery.com/jquery.ajax/>
 - MDN Content-Type：<https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Type>

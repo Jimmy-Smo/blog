@@ -1,12 +1,12 @@
 /*
-  Tailwind 放在最前面: preflight 选择器优先级很低,
-  下面手写的排版规则可以覆盖重置, 工具类在新组件里仍可用。
+  Tailwind 放在最前面: preflight 選擇器優先級很低,
+  下面手寫的排版規則可以覆蓋重置, 工具類在新組件裡仍可用。
  */
 @import 'tailwindcss';
 
 /* ---------------------------------------------------------------------------
-   设计令牌: 冷调中性灰 (GitHub 系蓝灰), 取代原 Notion 暖灰。
-   --shell 是页面外壳, --measure 是正文阅读宽度。
+   設計令牌: 冷調中性灰 (GitHub 系藍灰), 取代原 Notion 暖灰。
+   --shell 是頁面外殼, --measure 是正文閱讀寬度。
   ------------------------------------------------------------------------- */
 :root {
 	--shell: 960px;
@@ -17,36 +17,48 @@
 	--bg: #ffffff;
 	--bg-subtle: #f6f8fa;
 	--fg: #2d3138;
-	/* 派生的次级前景色, 收紧到 b3/80 (~5.2:1 / 3.3:1), 小号元信息才可读 */
+	/* 派生的次級前景色, 收緊到 b3/80 (~5.2:1 / 3.3:1), 小號元信息才可讀 */
 	--fg-2: #2d3138b3;
 	--fg-3: #2d313880;
 	--border: #2d313817;
 	--border-2: #2d31382b;
 	--accent: #2383e2;
 	--code-bg: #46505e17;
-	/* 行内代码与正文同色: 技术文里行内代码很密, 上色会把段落切碎 */
+	/* 行內代碼與正文同色: 技術文裡行內代碼很密, 上色會把段落切碎 */
 	--code-fg: var(--fg);
 
-	--ok: #2f7d51; /* 复制成功 */
+	--ok: #2f7d51; /* 複製成功 */
 	--edge: #2d31381f;
 
-	/* 正文链接专用: --accent 原值在 17px 正文上只有 3.7:1。
-	   不换强调色, 而是派生一档压向 --fg 的文本变体, 升到 4.5:1 以上。
-	   填充、进度条、focus ring 仍用原始 --accent。 */
+	/* 正文鏈接專用: --accent 原值在 17px 正文上只有 3.7:1。
+	   不換強調色, 而是派生一檔壓向 --fg 的文本變體, 升到 4.5:1 以上。
+	   填充、進度條、focus ring 仍用原始 --accent。 */
 	--accent-text: color-mix(in oklab, var(--accent) 82%, var(--fg));
 
-	/* 拉丁和中文都用系统字体 (SF Pro + 苹方 / Segoe UI + 雅黑), 字重和基线天然一致 */
+	/* 拉丁和中文都用系統字體 (SF Pro + 蘋方 / Segoe UI + 正黑), 字重和基線天然一致。
+	   默認繁體優先, 切換到簡體 (html[lang='zh-CN']) 時改為簡體優先。 */
 	--font-sans:
 		-apple-system, BlinkMacSystemFont, 'Segoe UI',
+		'PingFang TC', 'Hiragino Sans CNS', 'Microsoft JhengHei', 'Noto Sans TC',
 		'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
 	--font-mono:
 		ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
-	/* 代码块与行内代码专用: 自托管的 JetBrains Mono, 中文回落到苹方/雅黑, 与正文同族 */
+	/* 代碼塊與行內代碼專用: 自託管的 JetBrains Mono, 中文回落到蘋方/正黑, 與正文同族 */
 	--font-code-stack:
-		var(--font-code), 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, 'PingFang SC',
-		'Microsoft YaHei', monospace;
-	/* 楷体栈用于文章标题和首页导语: 霞鹜文楷 (SIL OFL) 由 BaseHead 引入, 分块加载;
-	   缺字/未加载时回落系统楷体。 */
+		var(--font-code), 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas,
+		'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', 'PingFang SC', 'Microsoft YaHei', monospace;
+	/* 楷體棧用於文章標題和首頁導語: 霞鶩文楷 (SIL OFL) 由 BaseHead 引入, 分塊加載;
+	   缺字/未加載時回落系統楷體。 */
+	--font-kai: 'LXGW WenKai', 'Kaiti TC', 'BiauKai', 'Kaiti SC', 'KaiTi', 'STKaiti', serif;
+}
+
+html[lang='zh-CN'] {
+	--font-sans:
+		-apple-system, BlinkMacSystemFont, 'Segoe UI',
+		'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+	--font-code-stack:
+		var(--font-code), 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas,
+		'PingFang SC', 'Microsoft YaHei', monospace;
 	--font-kai: 'LXGW WenKai', 'Kaiti SC', 'KaiTi', 'STKaiti', serif;
 }
 
@@ -80,7 +92,7 @@ html[data-theme='dark'] {
 }
 
 /* ---------------------------------------------------------------------------
-   基础排版
+   基礎排版
   ------------------------------------------------------------------------- */
 html {
 	color-scheme: light;
@@ -118,6 +130,10 @@ body {
 	overflow-wrap: break-word;
 	-webkit-font-smoothing: antialiased;
 }
+/* 簡體偏好跨頁跳轉時, 等 t2cn 完成轉換再顯示 (BaseHead 有 160ms 安全超時兜底) */
+html[data-zh-pending] body {
+	opacity: 0;
+}
 @media (max-width: 720px) {
 	body {
 		font-size: 16px;
@@ -127,7 +143,7 @@ body {
 ::selection {
 	background: #2383e238;
 }
-/* 深色下换用深色主题的强调色, 浅色蓝在暗底上太闷 */
+/* 深色下換用深色主題的強調色, 淺色藍在暗底上太悶 */
 html[data-theme='dark'] ::selection {
 	background: #529cca3d;
 }
@@ -137,7 +153,7 @@ html[data-theme='dark'] ::selection {
 	}
 }
 
-/* 中西混排: CJK 标题一律 1.35 行高、零字距——负字距会挤压方块字 */
+/* 中西混排: CJK 標題一律 1.35 行高、零字距——負字距會擠壓方塊字 */
 h1,
 h2,
 h3,
@@ -232,7 +248,7 @@ img {
 	border-radius: 4px;
 }
 
-/* 中西混排: 行内代码给出侧边距, 否则会紧贴汉字 */
+/* 中西混排: 行內代碼給出側邊距, 否則會緊貼漢字 */
 code {
 	font-family: var(--font-mono);
 	font-size: 0.85em;
@@ -271,7 +287,7 @@ hr {
 	margin: 2em 0;
 }
 
-/* 外壳: 导航 / 页脚 / 各页 main 共用一条对齐基线 */
+/* 外殼: 導航 / 頁腳 / 各頁 main 共用一條對齊基線 */
 .shell {
 	width: var(--shell);
 	max-width: calc(100% - 2 * var(--gutter));
@@ -312,14 +328,14 @@ main {
 }
 
 /* ---------------------------------------------------------------------------
-   通用小组件
+   通用小組件
   ------------------------------------------------------------------------- */
 .mono {
 	font-family: var(--font-mono);
 	font-variant-numeric: tabular-nums;
 }
 
-/* 区块小标题: 中文没有大小写, 等宽加宽字距只会显得松散, 用正文字体即可 */
+/* 區塊小標題: 中文沒有大小寫, 等寬加寬字距只會顯得鬆散, 用正文字體即可 */
 .eyebrow {
 	font-size: 0.85rem;
 	color: var(--fg-2);
@@ -339,7 +355,7 @@ main {
 	white-space: nowrap;
 }
 
-/* 按钮: hover 只动背景, 前景色永不变淡 */
+/* 按鈕: hover 只動背景, 前景色永不變淡 */
 .btn {
 	display: inline-flex;
 	align-items: center;
@@ -364,7 +380,7 @@ main {
 .btn:active {
 	transform: translateY(1px);
 }
-/* 唯一的实心 CTA: 用 --fg 而非 --accent, 把强调色留给正文链接 */
+/* 唯一的實心 CTA: 用 --fg 而非 --accent, 把強調色留給正文鏈接 */
 .btn--primary {
 	background: var(--fg);
 	color: var(--bg);
@@ -386,7 +402,7 @@ main {
 	text-underline-offset: 3px;
 }
 
-/* 状态点: 目前只用于「已归档」 */
+/* 狀態點: 目前只用於「已歸檔」 */
 .dot {
 	display: inline-block;
 	width: 6px;
@@ -397,7 +413,7 @@ main {
 }
 
 /* ---------------------------------------------------------------------------
-   文章条目列表: 首页与标签页共用。日期是一列独立的时间轴。
+   文章條目列表: 首頁與標籤頁共用。日期是一列獨立的時間軸。
   ------------------------------------------------------------------------- */
 .entries {
 	list-style: none;
@@ -459,7 +475,7 @@ main {
 	font-size: 0.8rem;
 	color: var(--fg-2);
 }
-/* 主题排在标签前面, 颜色深一档 */
+/* 主題排在標籤前面, 顏色深一檔 */
 .entry-tags .entry-topic {
 	color: var(--fg);
 }
@@ -486,8 +502,8 @@ main {
 }
 
 /* ---------------------------------------------------------------------------
-   站点头: 默认是完整磨砂栏 (无 JS 的兜底形态)。
-   有 JS 时页首透明, 滚动后才弹开成栏, 下滑退开、上滑召回。
+   站點頭: 默認是完整磨砂欄 (無 JS 的兜底形態)。
+   有 JS 時頁首透明, 滾動後才彈開成欄, 下滑退開、上滑召回。
   ------------------------------------------------------------------------- */
 .site-header {
 	position: sticky;
@@ -517,7 +533,7 @@ html.js .site-header.is-stuck {
 .site-header.is-hidden {
 	transform: translateY(-100%);
 }
-/* 键盘焦点进入时强制显示 */
+/* 鍵盤焦點進入時強制顯示 */
 .site-header.is-hidden:focus-within {
 	transform: none;
 }
@@ -568,7 +584,7 @@ html.js .site-header.is-stuck {
 	align-items: center;
 	gap: 0.1em;
 }
-.icon-links a,
+.icon-links > a,
 .theme-toggle {
 	display: flex;
 	padding: 0.35em;
@@ -581,7 +597,7 @@ html.js .site-header.is-stuck {
 		color 0.16s ease,
 		background-color 0.16s ease;
 }
-.icon-links a:hover,
+.icon-links > a:hover,
 .theme-toggle:hover {
 	color: var(--fg);
 	background: var(--bg-subtle);
@@ -590,22 +606,123 @@ html.js .site-header.is-stuck {
 .theme-toggle svg {
 	display: none;
 }
-/* 中英切换: 和图标按钮同一行, 用一个小字号文字块代替图标 */
-.icon-links a.lang-switch {
+/* 語言切換下拉: 與圖標按鈕同一行, 保留緊湊文字塊, 點擊展開繁/簡/英選項。
+   無 JS 時回退為原本的中英直鏈。 */
+.lang-menu {
+	position: relative;
+	display: flex;
+	align-items: center;
+	margin-right: 0.2em;
+}
+.lang-switch {
+	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	min-width: 1.9em;
+	gap: 0.22em;
+	min-width: 2.2em;
 	height: 1.9em;
-	padding: 0 0.4em;
-	margin-right: 0.2em;
+	padding: 0 0.42em;
+	border-radius: 5px;
 	border: 1px solid var(--border-2);
+	background: none;
 	color: var(--fg-2);
+	font-family: inherit;
 	font-size: 0.74rem;
 	font-weight: 600;
 	letter-spacing: 0.02em;
 	line-height: 1;
+	cursor: pointer;
+	transition:
+		color 0.16s ease,
+		background-color 0.16s ease,
+		border-color 0.16s ease;
 }
-/* 亮色显示月亮 (点击进入深色), 深色显示太阳 */
+.lang-switch:hover,
+.lang-switch[aria-expanded='true'] {
+	color: var(--fg);
+	background: var(--bg-subtle);
+	text-decoration: none;
+}
+.lang-switch--trigger {
+	display: none;
+}
+html.js .lang-switch--fallback {
+	display: none;
+}
+html.js .lang-switch--trigger {
+	display: inline-flex;
+}
+.lang-switch__label--sc {
+	display: none;
+}
+html[data-zh-variant='sc'] .lang-switch__label--tc {
+	display: none;
+}
+html[data-zh-variant='sc'] .lang-switch__label--sc {
+	display: inline;
+}
+.lang-switch__chevron {
+	color: var(--fg-3);
+	transition: transform 0.16s ease;
+}
+.lang-switch[aria-expanded='true'] .lang-switch__chevron {
+	transform: rotate(180deg);
+}
+.lang-popover {
+	position: absolute;
+	top: calc(100% + 0.45rem);
+	right: 0;
+	z-index: 30;
+	min-width: 8.5rem;
+	padding: 0.32rem;
+	border-radius: 10px;
+	border: 1px solid var(--border-2);
+	background: var(--bg);
+	box-shadow: 0 8px 24px var(--edge);
+}
+.lang-popover[hidden] {
+	display: none;
+}
+.lang-option {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+	width: 100%;
+	padding: 0.46rem 0.65rem;
+	border: 0;
+	border-radius: 6px;
+	background: none;
+	color: var(--fg-2);
+	font-family: inherit;
+	font-size: 0.85rem;
+	line-height: 1.4;
+	text-align: left;
+	white-space: nowrap;
+	cursor: pointer;
+	transition:
+		background-color 0.14s ease,
+		color 0.14s ease;
+}
+.lang-option:hover,
+.lang-option:focus-visible {
+	color: var(--fg);
+	background: var(--bg-subtle);
+	text-decoration: none;
+}
+.lang-option.is-active {
+	color: var(--fg);
+	font-weight: 600;
+}
+.lang-option__check {
+	opacity: 0;
+	color: var(--fg);
+	flex-shrink: 0;
+}
+.lang-option.is-active .lang-option__check {
+	opacity: 1;
+}
+/* 亮色顯示月亮 (點擊進入深色), 深色顯示太陽 */
 .theme-toggle .icon-moon {
 	display: block;
 }
@@ -624,7 +741,7 @@ html[data-theme='dark'] .theme-toggle .icon-sun {
 	}
 }
 
-/* 触屏: 可点目标垫到 44px (桌面指针下保持紧凑) */
+/* 觸屏: 可點目標墊到 44px (桌面指針下保持緊湊) */
 @media (pointer: coarse) {
 	.btn {
 		min-height: 44px;
@@ -634,21 +751,29 @@ html[data-theme='dark'] .theme-toggle .icon-sun {
 		align-items: center;
 		min-height: 44px;
 	}
-	.icon-links a,
+	.icon-links > a,
 	.theme-toggle {
 		min-width: 44px;
 		min-height: 44px;
 		align-items: center;
 		justify-content: center;
 	}
+	.lang-switch {
+		min-width: 44px;
+		min-height: 44px;
+		padding: 0 0.55em;
+	}
+	.lang-option {
+		min-height: 42px;
+	}
 }
-/* 窄屏头部仍允许折行, 兜底极窄的屏幕。 */
+/* 窄屏頭部仍允許折行, 兜底極窄的屏幕。 */
 @media (max-width: 620px) {
 	.site-header nav {
 		gap: 0.4rem 0.8rem;
 		padding: 0.7em 0;
 	}
-	/* 社交图标在页脚都有, 窄屏让位给导航, 整个头部收成一行 */
+	/* 社交圖標在頁腳都有, 窄屏讓位給導航, 整個頭部收成一行 */
 	.icon-links .icon-social {
 		display: none;
 	}
@@ -658,7 +783,7 @@ html[data-theme='dark'] .theme-toggle .icon-sun {
 }
 
 /* ---------------------------------------------------------------------------
-   页脚
+   頁腳
   ------------------------------------------------------------------------- */
 .site-footer {
 	border-top: 1px solid var(--border);

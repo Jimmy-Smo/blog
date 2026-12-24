@@ -6,7 +6,7 @@ type Props = HTMLAttributes<'a'>;
 const { href, class: className, ...props } = Astro.props;
 const pathname = Astro.url.pathname.replace(import.meta.env.BASE_URL, '');
 const subpath = pathname.match(/[^\/]+/g);
-// 主题页是「文章」下的筛选视图, 顶栏仍高亮「文章」。
+// 主題頁是「文章」下的篩選視圖, 頂欄仍高亮「文章」。
 const section = subpath?.[0] === 'topics' ? 'blog' : subpath?.[0] || '';
 const isActive = href === pathname || href === '/' + section;
 ---

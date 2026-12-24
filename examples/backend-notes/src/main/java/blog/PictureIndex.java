@@ -9,7 +9,7 @@ import java.security.MessageDigest;
 import java.util.*;
 
 public final class PictureIndex {
-    // 行列号保持 POI 的零基索引；展示给用户时再加 1。
+    // 行列號保持 POI 的零基索引；展示給用戶時再加 1。
     public record Ref(String sheet, int rowIndex, int columnIndex,
                       String itemCode, String sha256) {}
 

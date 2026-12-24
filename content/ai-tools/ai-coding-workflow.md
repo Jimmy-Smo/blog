@@ -1,6 +1,6 @@
 ---
-title: AI 编程工作流：一份指令文件，几个终端 Agent
-description: 从 IDE 插件各占一格，到几个终端 Agent 共用一份 AGENTS.md：指令文件怎么写一次到处用，无头模式怎么进脚本和 CI，权限边界划在哪。
+title: AI 編程工作流：一份指令文件，幾個終端 Agent
+description: 從 IDE 插件各佔一格，到幾個終端 Agent 共用一份 AGENTS.md：指令文件怎麼寫一次到處用，無頭模式怎麼進腳本和 CI，權限邊界劃在哪。
 date: 2026-07-15
 updated: 2026-11-06
 topic: ai
@@ -10,23 +10,23 @@ status: versioned
 draft: false
 ---
 
-> 2026-11-06 重写。命令、参数和文件约定核验于 2026-11-06 的官方文档：Claude Code 2.1.x、Codex CLI、Cursor、GitHub Copilot。这类工具几个月就变一轮，照抄前先对一遍文档。
+> 2026-11-06 重寫。命令、參數和文件約定核驗於 2026-11-06 的官方文檔：Claude Code 2.1.x、Codex CLI、Cursor、GitHub Copilot。這類工具幾個月就變一輪，照抄前先對一遍文檔。
 
-这篇的上一版写于 2025 年下半年，思路是给每个工具找一个不重叠的生态位：Cursor 管本地上下文和多轮改写，Claude Code 管长上下文和终端，Copilot 管行内补全，ChatGPT 管讨论和一次性脚本。一年后回头看，「各占一格」这个思路还成立，格子却变了。
+這篇的上一版寫於 2025 年下半年，思路是給每個工具找一個不重疊的生態位：Cursor 管本地上下文和多輪改寫，Claude Code 管長上下文和終端，Copilot 管行內補全，ChatGPT 管討論和一次性腳本。一年後回頭看，「各佔一格」這個思路還成立，格子卻變了。
 
-主力从 IDE 插件挪到了终端。我现在机器上装着 Claude Code、Codex、Grok Build 和 Pi，没再装 Cursor。工具多了以后，真正要维护的不再是每个工具各自的设置，而是一份它们都认的指令文件。
+主力從 IDE 插件挪到了終端。我現在機器上裝著 Claude Code、Codex、Grok Build 和 Pi，沒再裝 Cursor。工具多了以後，真正要維護的不再是每個工具各自的設置，而是一份它們都認的指令文件。
 
-## 选型还是看那五个维度
+## 選型還是看那五個維度
 
-评估一个新工具，我仍然看五件事：怎么接进现有环境（IDE 还是终端），能不能分派子任务和做代码审查，日志和数据留在哪，速度和推理质量，成本。
+評估一個新工具，我仍然看五件事：怎麼接進現有環境（IDE 還是終端），能不能分派子任務和做代碼審查，日誌和數據留在哪，速度和推理質量，成本。
 
-这一年多出来一个维度：它认不认仓库里已有的指令文件。认的话，换工具几乎没有迁移成本；不认，就得为它单独再写一套规矩，而且迟早和别的那几套对不上。
+這一年多出來一個維度：它認不認倉庫裡已有的指令文件。認的話，換工具幾乎沒有遷移成本；不認，就得為它單獨再寫一套規矩，而且遲早和別的那幾套對不上。
 
-## 指令只写一份：AGENTS.md
+## 指令只寫一份：AGENTS.md
 
-`AGENTS.md` 现在是几家共同的约定。Codex 构建项目指令时直接读它。Cursor 支持项目根目录和子目录里的 `AGENTS.md`。GitHub Copilot 也认，目录树里离当前文件最近的那份优先。Claude Code 的主文件是 `CLAUDE.md`，但可以用 `@路径` 把别的文件导入进来，文档里也写明了可以直接用现成的 `AGENTS.md`。
+`AGENTS.md` 現在是幾家共同的約定。Codex 構建項目指令時直接讀它。Cursor 支持項目根目錄和子目錄裡的 `AGENTS.md`。GitHub Copilot 也認，目錄樹裡離當前文件最近的那份優先。Claude Code 的主文件是 `CLAUDE.md`，但可以用 `@路徑` 把別的文件導入進來，文檔裡也寫明瞭可以直接用現成的 `AGENTS.md`。
 
-所以这个博客仓库的 `CLAUDE.md` 基本是空的，正文只有一行导入：
+所以這個博客倉庫的 `CLAUDE.md` 基本是空的，正文只有一行導入：
 
 ```markdown
 Project instructions are shared with other agents and live in AGENTS.md:
@@ -34,52 +34,52 @@ Project instructions are shared with other agents and live in AGENTS.md:
 @AGENTS.md
 ```
 
-规则全写在 `AGENTS.md` 里：常用命令、目录结构、哪些不变量不能动、提交信息格式。Claude Code 通过导入读到，Codex 和其他工具直接读到，改一处全部生效。
+規則全寫在 `AGENTS.md` 裡：常用命令、目錄結構、哪些不變量不能動、提交信息格式。Claude Code 通過導入讀到，Codex 和其他工具直接讀到，改一處全部生效。
 
-全局层也是同一个办法。`~/.claude/CLAUDE.md` 只有一行 `@~/.codex/AGENTS.md`，个人偏好（比如搜索用 `rg`、JSON 用 `jq`）只维护在 Codex 那份文件里。Skills 放在 `~/.agents/skills/`，再用软链接挂到 `~/.claude/skills/` 下面，两边看到的是同一批文件。
+全局層也是同一個辦法。`~/.claude/CLAUDE.md` 只有一行 `@~/.codex/AGENTS.md`，個人偏好（比如搜索用 `rg`、JSON 用 `jq`）只維護在 Codex 那份文件裡。Skills 放在 `~/.agents/skills/`，再用軟鏈接掛到 `~/.claude/skills/` 下面，兩邊看到的是同一批文件。
 
-指令文件里写什么，标准很简单：写读代码读不出来的东西。项目命令、踩过的坑、「这个配置不要随手改」。目录树、依赖列表这类模型自己能查到的，不用抄进去。Claude Code 的文档建议单个 `CLAUDE.md` 控制在 200 行以内，太长会占上下文，遵循度反而下降。导入只是方便拆文件，被导入的内容一样会全部加载。
+指令文件裡寫什麼，標準很簡單：寫讀代碼讀不出來的東西。項目命令、踩過的坑、「這個配置不要隨手改」。目錄樹、依賴列表這類模型自己能查到的，不用抄進去。Claude Code 的文檔建議單個 `CLAUDE.md` 控制在 200 行以內，太長會佔上下文，遵循度反而下降。導入只是方便拆文件，被導入的內容一樣會全部加載。
 
-工具专属的格式还在，适合放只对它有意义的配置：Cursor 的 `.cursor/rules/*.mdc` 可以按文件类型限定规则的生效范围，Copilot 有 `.github/copilot-instructions.md`。通用规则放 `AGENTS.md`，专属规则放各自的位置，不要两边各抄一份。
+工具專屬的格式還在，適合放只對它有意義的配置：Cursor 的 `.cursor/rules/*.mdc` 可以按文件類型限定規則的生效範圍，Copilot 有 `.github/copilot-instructions.md`。通用規則放 `AGENTS.md`，專屬規則放各自的位置，不要兩邊各抄一份。
 
-## 子代理和无头模式
+## 子代理和無頭模式
 
-子代理的用法没变：把一个目标明确、结果能验收的子任务（审一段 diff、在一堆文件里定位某个调用）派给独立的上下文去做，主对话只拿回结论。它省的是主对话的上下文，不是时间。
+子代理的用法沒變：把一個目標明確、結果能驗收的子任務（審一段 diff、在一堆文件裡定位某個調用）派給獨立的上下文去做，主對話只拿回結論。它省的是主對話的上下文，不是時間。
 
-无头模式是 AI 工具真正进入工程流程的入口。Claude Code 用 `-p` 跑非交互模式，退出码表示成败，可以直接放进脚本：
+無頭模式是 AI 工具真正進入工程流程的入口。Claude Code 用 `-p` 跑非交互模式，退出碼錶示成敗，可以直接放進腳本：
 
 ```bash
-# 把 diff 喂进去做一次拼写检查, 不需要给它 Bash 权限
-git diff main | claude -p "找出这段 diff 里的拼写错误，每条输出 文件名:行号 和问题"
+# 把 diff 喂進去做一次拼寫檢查, 不需要給它 Bash 權限
+git diff main | claude -p "找出這段 diff 裡的拼寫錯誤，每條輸出 文件名:行號 和問題"
 
-# 要给程序消费时用 JSON, 结果在 .result 字段
-claude -p "总结这个项目的模块划分" --output-format json | jq -r '.result'
+# 要給程序消費時用 JSON, 結果在 .result 字段
+claude -p "總結這個項目的模塊劃分" --output-format json | jq -r '.result'
 ```
 
-`--output-format` 有 `text`、`json`、`stream-json` 三种。需要固定结构的输出，可以加 `--json-schema`，结果会放在 `structured_output` 字段里。
+`--output-format` 有 `text`、`json`、`stream-json` 三種。需要固定結構的輸出，可以加 `--json-schema`，結果會放在 `structured_output` 字段裡。
 
-放进 CI 时我会加两样东西。一是 `--bare`：它跳过本机和仓库里的 hooks、skills、MCP 配置和 `CLAUDE.md` 的自动加载，每台机器跑出来的行为一致。文档说它以后会成为 `-p` 的默认行为。代价是它不读订阅登录，要配 `ANTHROPIC_API_KEY`。二是显式的权限：用 `--allowedTools` 只放行需要的工具，Bash 命令按前缀放行。
+放進 CI 時我會加兩樣東西。一是 `--bare`：它跳過本機和倉庫裡的 hooks、skills、MCP 配置和 `CLAUDE.md` 的自動加載，每臺機器跑出來的行為一致。文檔說它以後會成為 `-p` 的默認行為。代價是它不讀訂閱登錄，要配 `ANTHROPIC_API_KEY`。二是顯式的權限：用 `--allowedTools` 只放行需要的工具，Bash 命令按前綴放行。
 
 ```bash
-claude -p "看一下暂存区的改动，写一条合适的提交信息并提交" \
+claude -p "看一下暫存區的改動，寫一條合適的提交信息並提交" \
   --allowedTools "Bash(git diff *),Bash(git log *),Bash(git status *),Bash(git commit *)"
 ```
 
-`Bash(git diff *)` 里星号前面的空格不能省，没有它，`git diff-index` 这类命令也会被匹配上。
+`Bash(git diff *)` 裡星號前面的空格不能省，沒有它，`git diff-index` 這類命令也會被匹配上。
 
-## 安装与 MCP
+## 安裝與 MCP
 
-Claude Code 现在推荐用原生安装器，装完会在后台自动更新：
+Claude Code 現在推薦用原生安裝器，裝完會在後臺自動更新：
 
 ```bash
 curl -fsSL https://claude.ai/install.sh | bash
 claude --version
-claude doctor   # 只读诊断：安装状态、设置文件校验、自动更新结果
+claude doctor   # 只讀診斷：安裝狀態、設置文件校驗、自動更新結果
 ```
 
-也可以用 `brew install --cask claude-code`。npm 包还能用（需要 Node.js 22 以上），装下来的是同一个原生二进制。上一版写的「用 nvm 管 Node、npm 全局安装」现在不必了。不管用哪种方式，都不要 `sudo` 安装，否则它没法自己更新。
+也可以用 `brew install --cask claude-code`。npm 包還能用（需要 Node.js 22 以上），裝下來的是同一個原生二進制。上一版寫的「用 nvm 管 Node、npm 全局安裝」現在不必了。不管用哪種方式，都不要 `sudo` 安裝，否則它沒法自己更新。
 
-Codex 的 MCP 配置写在 `~/.codex/config.toml`，每个服务一个 `[mcp_servers.<名字>]` 表。远程 HTTP 服务只写 `url`，本地 stdio 服务写 `command` 和 `args`：
+Codex 的 MCP 配置寫在 `~/.codex/config.toml`，每個服務一個 `[mcp_servers.<名字>]` 表。遠程 HTTP 服務只寫 `url`，本地 stdio 服務寫 `command` 和 `args`：
 
 ```toml
 [mcp_servers.context7]
@@ -90,27 +90,27 @@ command = "/usr/local/bin/some-mcp-server"
 args = ["--stdio"]
 ```
 
-stdio 服务的启动命令要确保在 PATH 里，拿不准就写绝对路径。Claude Code 这边，项目级的 MCP 服务放在仓库根目录的 `.mcp.json`，可以提交，团队共用。
+stdio 服務的啟動命令要確保在 PATH 裡，拿不準就寫絕對路徑。Claude Code 這邊，項目級的 MCP 服務放在倉庫根目錄的 `.mcp.json`，可以提交，團隊共用。
 
-## 安全边界
+## 安全邊界
 
-风险还是那四处：供应链注入、工具权限过宽、提示注入、数据外泄。这一年变的是，工具开始给出具体的开关，不用只靠自觉。
+風險還是那四處：供應鏈注入、工具權限過寬、提示注入、數據外洩。這一年變的是，工具開始給出具體的開關，不用只靠自覺。
 
-有一点容易被忽略：Claude Code 在 `-p` 模式下没有工作区信任确认，会照常执行仓库 `.claude/settings.json` 里的 hooks，连上 `.mcp.json` 里的服务器，哪怕这个目录你从来没信任过。在 CI 里跑别人提交的代码，就是在跑别人写的 hooks。`--bare` 能挡住这一层。
+有一點容易被忽略：Claude Code 在 `-p` 模式下沒有工作區信任確認，會照常執行倉庫 `.claude/settings.json` 裡的 hooks，連上 `.mcp.json` 裡的服務器，哪怕這個目錄你從來沒信任過。在 CI 裡跑別人提交的代碼，就是在跑別人寫的 hooks。`--bare` 能擋住這一層。
 
-剩下的照旧：给 Agent 的工具列白名单；推送、删除、往外发内容这类操作保留人工确认；CI 里用 `--permission-mode dontAsk`，没有明确放行的操作一律拒绝，不要等一个永远不会来的确认。指令文件里也别写密钥、账号和内部地址，它要提交进仓库，公开仓库更是谁都能看。
+剩下的照舊：給 Agent 的工具列白名單；推送、刪除、往外發內容這類操作保留人工確認；CI 裡用 `--permission-mode dontAsk`，沒有明確放行的操作一律拒絕，不要等一個永遠不會來的確認。指令文件裡也別寫密鑰、賬號和內部地址，它要提交進倉庫，公開倉庫更是誰都能看。
 
-## 适用范围
+## 適用範圍
 
-组合方式针对 Java/Kotlin 后端加 macOS 开发环境，IDE 是 IntelliJ IDEA，AI 主要跑在终端里。这篇只讲单个 Agent 怎么配；同时跑好几个 Agent、用 worktree 隔离并行任务，见 [从一个 Agent 到一组 Agent](/blog/ai-tools/multi-agent-development/)。前端或数据场景，IDE 内的工具权重会更高。各家 CLI 的参数以当前版本文档为准，本文只核验了上面列出的那些。
+組合方式針對 Java/Kotlin 後端加 macOS 開發環境，IDE 是 IntelliJ IDEA，AI 主要跑在終端裡。這篇只講單個 Agent 怎麼配；同時跑好幾個 Agent、用 worktree 隔離並行任務，見 [從一個 Agent 到一組 Agent](/blog/ai-tools/multi-agent-development/)。前端或數據場景，IDE 內的工具權重會更高。各家 CLI 的參數以當前版本文檔為準，本文只核驗了上面列出的那些。
 
-## 参考资料
+## 參考資料
 
-- [Claude Code：高级安装与更新](https://code.claude.com/docs/en/setup)
-- [Claude Code：以编程方式运行（`-p`、`--bare`、权限）](https://code.claude.com/docs/en/headless)
-- [Claude Code：CLAUDE.md、导入与 AGENTS.md](https://code.claude.com/docs/en/memory)
-- [Codex 配置参考](https://learn.chatgpt.com/docs/config-file/config-reference)
-- [Cursor：Rules 与 AGENTS.md](https://cursor.com/docs/context/rules)
-- [GitHub Copilot：仓库自定义指令](https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions)
+- [Claude Code：高級安裝與更新](https://code.claude.com/docs/en/setup)
+- [Claude Code：以編程方式運行（`-p`、`--bare`、權限）](https://code.claude.com/docs/en/headless)
+- [Claude Code：CLAUDE.md、導入與 AGENTS.md](https://code.claude.com/docs/en/memory)
+- [Codex 配置參考](https://learn.chatgpt.com/docs/config-file/config-reference)
+- [Cursor：Rules 與 AGENTS.md](https://cursor.com/docs/context/rules)
+- [GitHub Copilot：倉庫自定義指令](https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions)
 - [Context Engineering for AI Agents（Manus）](https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus)
-- [Coding Agents 安全（宝玉译）](https://baoyu.io/translations/llms-coding-agents-security-nightmare)
+- [Coding Agents 安全（寶玉譯）](https://baoyu.io/translations/llms-coding-agents-security-nightmare)
