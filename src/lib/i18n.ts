@@ -13,6 +13,7 @@ export const UI = {
 	zh: {
 		toc: '本文目录',
 		tocPin: '固定目录',
+		tocClose: '关闭目录',
 		posts: '文章',
 		postsHref: '/blog/',
 		revised: '修订',
@@ -31,6 +32,7 @@ export const UI = {
 	en: {
 		toc: 'Contents',
 		tocPin: 'Keep contents open',
+		tocClose: 'Close contents',
 		posts: 'English',
 		postsHref: '/en/',
 		revised: 'revised',

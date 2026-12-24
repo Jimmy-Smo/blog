@@ -60,7 +60,30 @@ const seriesIndex = seriesMeta && seriesMeta.index !== id && hasSeriesIndex ? se
 				{
 					toc.length >= 2 && (
 						<>
+						<button
+							type="button"
+							id="toc-fab"
+							class="toc-fab"
+							aria-controls="toc"
+							aria-expanded="false"
+							aria-label={t.toc}
+							title={t.toc}
+							data-pagefind-ignore
+						>
+							<svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+								<path d="M4 7h12M4 12h16M4 17h10"></path>
+							</svg>
+						</button>
+						<div id="toc-backdrop" class="toc-backdrop" aria-hidden="true" data-pagefind-ignore></div>
 						<nav id="toc" class="toc" aria-label={t.toc} data-pagefind-ignore>
+							<div class="toc-head">
+								<span class="toc-head-title">{t.toc}</span>
+								<button type="button" class="toc-close" aria-label={t.tocClose} title={t.tocClose}>
+									<svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+										<path d="M18 6 6 18M6 6l12 12"></path>
+									</svg>
+								</button>
+							</div>
 							<button type="button" class="toc-pin" aria-pressed="false" aria-label={t.tocPin} title={t.tocPin}>
 								<svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"></path><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"></path></svg>
 							</button>
@@ -239,10 +262,14 @@ const seriesIndex = seriesMeta && seriesMeta.index !== id && hasSeriesIndex ? se
 		</script>
 
 		<script is:inline>
-			// 目录: 滚动经过哪个小节就高亮对应项。窗口不够宽时目录由 CSS 整个隐藏。
+			// 目录: 桌面端右侧悬浮刻度 + 滚动高亮; 移动端/窄屏右下角悬浮按钮 + 底部抽屉。
 			(function () {
 				var toc = document.getElementById('toc');
 				if (!toc) return;
+				var fab = document.getElementById('toc-fab');
+				var backdrop = document.getElementById('toc-backdrop');
+				var closeBtn = toc.querySelector('.toc-close');
+				var desktopMq = matchMedia('(min-width: 1280px) and (hover: hover)');
 				var links = toc.querySelectorAll('.toc-list a[href^="#"]');
 				var byHeading = new Map();
 				links.forEach(function (a) {
@@ -278,7 +305,26 @@ const seriesIndex = seriesMeta && seriesMeta.index !== id && hasSeriesIndex ? se
 						});
 					reveal();
 				}
+				var lastY = window.scrollY;
+				var fabHidden = false;
+				function updateFab() {
+					if (!fab || desktopMq.matches) return;
+					var y = window.scrollY;
+					var dy = y - lastY;
+					lastY = y;
+					if (toc.classList.contains('is-open')) return;
+					var nextHidden = fabHidden;
+					if (y > 160 && dy > 2) nextHidden = true;
+					else if (dy < -2 || y <= 160) nextHidden = false;
+					if (nextHidden !== fabHidden) {
+						fabHidden = nextHidden;
+						fab.classList.toggle('is-hidden', fabHidden);
+					}
+				}
 				function onScroll() {
+					updateFab();
+					// 移动端抽屉未打开时跳过计算, 打开瞬间再同步当前小节
+					if (!desktopMq.matches && !toc.classList.contains('is-open')) return;
 					var pos = window.scrollY + 120; // 粘性头部 + 一点余量
 					var active = null;
 					for (var i = 0; i < heads.length; i++) {
@@ -291,6 +337,54 @@ const seriesIndex = seriesMeta && seriesMeta.index !== id && hasSeriesIndex ? se
 					}
 					setActive(active);
 				}
+				function openSheet() {
+					toc.classList.add('is-open');
+					if (backdrop) backdrop.classList.add('is-open');
+					if (fab) {
+						fabHidden = false;
+						fab.classList.remove('is-hidden');
+						fab.setAttribute('aria-expanded', 'true');
+					}
+					onScroll();
+					reveal();
+				}
+				function closeSheet(restoreFocus) {
+					if (!toc.classList.contains('is-open')) return;
+					toc.classList.remove('is-open');
+					if (backdrop) backdrop.classList.remove('is-open');
+					if (fab) {
+						fab.setAttribute('aria-expanded', 'false');
+						if (restoreFocus) fab.focus();
+					}
+				}
+				if (fab) {
+					fab.addEventListener('click', function () {
+						if (toc.classList.contains('is-open')) closeSheet(false);
+						else openSheet();
+					});
+				}
+				if (backdrop) {
+					backdrop.addEventListener('click', function () {
+						closeSheet(false);
+					});
+				}
+				if (closeBtn) {
+					closeBtn.addEventListener('click', function () {
+						closeSheet(true);
+					});
+				}
+				toc.addEventListener('click', function (e) {
+					if (e.target.closest('.toc-list a')) closeSheet(false);
+				});
+				document.addEventListener('keydown', function (e) {
+					if (e.key === 'Escape' && toc.classList.contains('is-open')) closeSheet(true);
+				});
+				desktopMq.addEventListener('change', function (e) {
+					if (e.matches) {
+						closeSheet(false);
+						onScroll();
+					}
+				});
 				toc.addEventListener('mouseenter', reveal); // 刻度展开成文字后, 当前项可能在可视范围外
 				// 图钉: 固定后目录一直展开, 换文章也记得
 				var pin = toc.querySelector('.toc-pin');
@@ -356,52 +450,14 @@ const seriesIndex = seriesMeta && seriesMeta.index !== id && hasSeriesIndex ? se
 		padding: 2.75rem 0 1rem;
 	}
 
-	/* ---- 目录: 做法参考少数派。窗口够宽才出现, 不够宽就完全不显示, 只留正文。
-	   平时是一列刻度, 垂直居中悬在正文右侧; 移上去、键盘聚焦或用图钉固定时展开成文字 ---- */
-	.toc {
-		display: none;
-	}
-	@media (min-width: 1280px) and (hover: hover) {
-		.toc {
-			display: block;
-			position: fixed;
-			inset: calc(var(--header-h) + 1rem) auto 2rem calc(50% + var(--measure) / 2 + 2.5rem);
-			width: min(17rem, calc(50% - var(--measure) / 2 - 3.5rem));
-			height: fit-content;
-			max-height: calc(100dvh - var(--header-h) - 3rem);
-			margin-block: auto;
-			padding-bottom: 2rem; /* 和图钉那一行等高, 展开前后列表中心不动 */
-			overflow-y: auto;
-			overscroll-behavior: contain;
-			scrollbar-width: thin;
-		}
-	}
+	/* ---- 目录: 做法参考少数派。
+	   桌面宽屏 (>=1280px 且有鼠标): 右侧悬浮刻度, 移上去/聚焦/图钉固定时展开成文字。
+	   移动端 / 窄屏: 右下角悬浮按钮, 点击从底部弹起目录抽屉。 ---- */
+	.toc-fab,
+	.toc-backdrop,
+	.toc-head,
 	.toc-pin {
-		position: sticky;
-		top: 0;
-		z-index: 1;
-		display: flex;
-		align-items: center;
-		justify-content: flex-end;
-		width: 100%;
-		height: 2rem;
-		padding: 0 0.5rem 0 0;
-		border: 0;
-		background: var(--bg);
-		color: var(--fg-3);
-		cursor: pointer;
-	}
-	.toc-pin svg {
-		transform: rotate(45deg);
-		transition: transform 0.18s ease;
-	}
-	.toc-pin:hover,
-	.toc.is-pinned .toc-pin {
-		color: var(--fg);
-	}
-	.toc.is-pinned .toc-pin svg {
-		transform: none;
-		fill: currentColor;
+		display: none;
 	}
 	.toc-list {
 		list-style: none;
@@ -414,13 +470,9 @@ const seriesIndex = seriesMeta && seriesMeta.index !== id && hasSeriesIndex ? se
 	.toc-list a {
 		position: relative;
 		display: block;
-		padding: 0.36rem 0.5rem 0.36rem 1.1rem;
-		overflow: hidden;
 		color: var(--fg-2);
 		font-size: 0.86rem;
 		line-height: 1.55;
-		white-space: nowrap;
-		text-overflow: ellipsis;
 		transition: color 0.16s ease;
 	}
 	.toc-list a:hover {
@@ -430,7 +482,6 @@ const seriesIndex = seriesMeta && seriesMeta.index !== id && hasSeriesIndex ? se
 	.toc-list a::before {
 		content: '';
 		position: absolute;
-		inset: 0.4rem auto 0.4rem 0;
 		width: 2px;
 		border-radius: 1px;
 		background: var(--border-2);
@@ -449,27 +500,218 @@ const seriesIndex = seriesMeta && seriesMeta.index !== id && hasSeriesIndex ? se
 	.toc :focus-visible {
 		outline-offset: -2px; /* 滚动容器会裁掉外扩的焦点框 */
 	}
-	/* 收起状态 */
-	.toc:not(:hover, :has(:focus-visible), .is-pinned) {
-		width: 2.5rem;
-		padding: 0.5rem 0;
-		overflow: hidden;
+
+	@media (min-width: 1280px) and (hover: hover) {
+		.toc {
+			display: block;
+			position: fixed;
+			inset: calc(var(--header-h) + 1rem) auto 2rem calc(50% + var(--measure) / 2 + 2.5rem);
+			width: min(17rem, calc(50% - var(--measure) / 2 - 3.5rem));
+			height: fit-content;
+			max-height: calc(100dvh - var(--header-h) - 3rem);
+			margin-block: auto;
+			padding-bottom: 2rem; /* 和图钉那一行等高, 展开前后列表中心不动 */
+			overflow-y: auto;
+			overscroll-behavior: contain;
+			scrollbar-width: thin;
+		}
+		.toc-pin {
+			position: sticky;
+			top: 0;
+			z-index: 1;
+			display: flex;
+			align-items: center;
+			justify-content: flex-end;
+			width: 100%;
+			height: 2rem;
+			padding: 0 0.5rem 0 0;
+			border: 0;
+			background: var(--bg);
+			color: var(--fg-3);
+			cursor: pointer;
+		}
+		.toc-pin svg {
+			transform: rotate(45deg);
+			transition: transform 0.18s ease;
+		}
+		.toc-pin:hover,
+		.toc.is-pinned .toc-pin {
+			color: var(--fg);
+		}
+		.toc.is-pinned .toc-pin svg {
+			transform: none;
+			fill: currentColor;
+		}
+		.toc-list a {
+			padding: 0.36rem 0.5rem 0.36rem 1.1rem;
+			overflow: hidden;
+			white-space: nowrap;
+			text-overflow: ellipsis;
+		}
+		.toc-list a::before {
+			inset: 0.4rem auto 0.4rem 0;
+		}
+		/* 收起状态 */
+		.toc:not(:hover, :has(:focus-visible), .is-pinned) {
+			width: 2.5rem;
+			padding: 0.5rem 0;
+			overflow: hidden;
+		}
+		.toc:not(:hover, :has(:focus-visible), .is-pinned) .toc-pin {
+			display: none;
+		}
+		.toc:not(:hover, :has(:focus-visible), .is-pinned) .toc-list a {
+			height: 12px;
+			padding: 0;
+		}
+		.toc:not(:hover, :has(:focus-visible), .is-pinned) .toc-list a::before {
+			inset: 3px auto 3px 0;
+		}
+		.toc:not(:hover, :has(:focus-visible), .is-pinned) .toc-list a.is-active::before {
+			background: var(--fg-2);
+		}
+		.toc:not(:hover, :has(:focus-visible), .is-pinned) .toc-list a span {
+			opacity: 0; /* 不用 visibility: 读屏仍要能读到链接名 */
+		}
 	}
-	.toc:not(:hover, :has(:focus-visible), .is-pinned) .toc-pin {
-		display: none;
-	}
-	.toc:not(:hover, :has(:focus-visible), .is-pinned) .toc-list a {
-		height: 12px;
-		padding: 0;
-	}
-	.toc:not(:hover, :has(:focus-visible), .is-pinned) .toc-list a::before {
-		inset: 3px auto 3px 0;
-	}
-	.toc:not(:hover, :has(:focus-visible), .is-pinned) .toc-list a.is-active::before {
-		background: var(--fg-2);
-	}
-	.toc:not(:hover, :has(:focus-visible), .is-pinned) .toc-list a span {
-		opacity: 0; /* 不用 visibility: 读屏仍要能读到链接名 */
+
+	@media (max-width: 1279.98px), (hover: none) {
+		:global(html.js) .toc-fab {
+			position: fixed;
+			right: 1.15rem;
+			bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+			z-index: 30;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			width: 44px;
+			height: 44px;
+			padding: 0;
+			border-radius: 999px;
+			border: 1px solid var(--border-2);
+			background: color-mix(in srgb, var(--bg) 88%, transparent);
+			-webkit-backdrop-filter: blur(12px);
+			backdrop-filter: blur(12px);
+			color: var(--fg);
+			box-shadow: 0 4px 16px var(--edge);
+			cursor: pointer;
+			transition:
+				transform 0.24s ease,
+				opacity 0.24s ease,
+				background-color 0.16s ease;
+		}
+		:global(html.js) .toc-fab.is-hidden {
+			opacity: 0;
+			transform: translateY(calc(100% + 2.5rem));
+			pointer-events: none;
+		}
+		:global(html.js) .toc-fab.is-hidden:focus-visible {
+			opacity: 1;
+			transform: none;
+			pointer-events: auto;
+		}
+		:global(html.js) .toc-fab:active {
+			transform: scale(0.94);
+		}
+		.toc-backdrop {
+			display: block;
+			position: fixed;
+			inset: 0;
+			z-index: 35;
+			background: rgba(0, 0, 0, 0.32);
+			opacity: 0;
+			visibility: hidden;
+			pointer-events: none;
+			transition:
+				opacity 0.22s ease,
+				visibility 0s linear 0.22s;
+		}
+		.toc-backdrop.is-open {
+			opacity: 1;
+			visibility: visible;
+			pointer-events: auto;
+			transition:
+				opacity 0.22s ease,
+				visibility 0s;
+		}
+		.toc {
+			position: fixed;
+			inset: auto 0 0 0;
+			z-index: 40;
+			max-height: min(65dvh, 28rem);
+			padding-bottom: calc(0.9rem + env(safe-area-inset-bottom, 0px));
+			overflow-y: auto;
+			overscroll-behavior: contain;
+			background: var(--bg);
+			border-top: 1px solid var(--border-2);
+			border-radius: 16px 16px 0 0;
+			box-shadow: 0 -8px 28px var(--edge);
+			transform: translateY(100%);
+			visibility: hidden;
+			pointer-events: none;
+			transition:
+				transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+				visibility 0s linear 0.24s;
+		}
+		.toc.is-open {
+			transform: translateY(0);
+			visibility: visible;
+			pointer-events: auto;
+			transition:
+				transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+				visibility 0s;
+		}
+		.toc-head {
+			position: sticky;
+			top: 0;
+			z-index: 1;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			padding: 0.75rem 0.5rem 0.65rem 1.25rem;
+			background: var(--bg);
+			border-bottom: 1px solid var(--border);
+		}
+		.toc-head-title {
+			font-size: 0.9rem;
+			font-weight: 600;
+			color: var(--fg);
+		}
+		.toc-close {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			width: 44px;
+			height: 44px;
+			margin: -0.4rem 0;
+			padding: 0;
+			border: 0;
+			border-radius: 8px;
+			background: none;
+			color: var(--fg-2);
+			cursor: pointer;
+		}
+		.toc-close:hover {
+			color: var(--fg);
+			background: var(--bg-subtle);
+		}
+		.toc-list {
+			padding: 0.25rem 1.25rem;
+		}
+		.toc-list li + li {
+			border-top: 1px solid var(--border);
+		}
+		.toc-list a {
+			display: flex;
+			align-items: center;
+			min-height: 48px;
+			padding: 0.65rem 0.25rem 0.65rem 0.95rem;
+			font-size: 0.94rem;
+			line-height: 1.5;
+		}
+		.toc-list a::before {
+			inset: 0.85rem auto 0.85rem 0;
+		}
 	}
 
 	/* ---- 标题区 ---- */
