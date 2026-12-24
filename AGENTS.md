@@ -30,7 +30,7 @@ Wrangler commands are prefixed with `env -u all_proxy` because wrangler's undici
 - `/blog/` and `/topics/<topic>/` share `ListHead.astro` (title, note, topic nav) so switching topics only changes the list. `/blog/` is a one-line-per-post index without descriptions; the home page shows the newest item as a large lead and the rest as a compact list.
 - `STATUS_META` in the same file drives the notices shown on posts. Only `archived` has a visible badge; `versioned` shows just a one-line reminder on the post page, never a label in lists.
 - `TOPICS` holds the Chinese `label` and the `labelEn` used on English pages; the slug in URLs and frontmatter stays English.
-- The post TOC (`nav#toc`, H2 only) exists visually only at ≥1280px with a mouse: a column of ticks floating beside the text that expands to titles on hover, keyboard focus, or when pinned (`localStorage['toc-pinned']`). Below that it is hidden on purpose, with no button or fallback.
+- The post TOC (`nav#toc`, H2 only) renders as a right-side floating column of ticks at ≥1280px with a mouse (expands on hover, keyboard focus, or when pinned via `localStorage['toc-pinned']`), and below that (or on touch devices) as a bottom-right floating button (`#toc-fab`) opening a bottom sheet.
 - `BlogPost.astro` links each post to its GitHub source at `content/<id>.md` on `main`, and computes "x 天前" at build time.
 
 **Markdown pipeline** (`astro.config.mjs`), custom rehype plugins in `src/plugins/`:
