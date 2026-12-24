@@ -85,6 +85,6 @@ draft: false
 - Gary P. Brinson, L. Randolph Hood, Gilbert L. Beebower (1986), [Determinants of Portfolio Performance](https://doi.org/10.2469/faj.v42.n4.39), *Financial Analysts Journal*, 42(4), 39-44
 - Harry Browne (1999), *Fail-Safe Investing: Lifelong Financial Security in 30 Minutes*
 - 伍治坚，[《小乌龟投资智慧》](https://book.douban.com/subject/26948036/)（豆瓣读书）
-- 张潇雨，[《个人投资课》](https://www.igetget.com/course/%E5%BC%A0%E6%BD%87%E9%9B%A8%C2%B7%E4%B8%AA%E4%BA%BA%E6%8A%95%E8%B5%84%E8%AF%BE?param=XDGhXPc6fL6&token=pg2x7w4mGy0Xm1pHMvXkbP631aWeBz)（得到 App）
-- 何刚，[《投资参考》](https://www.igetget.com/course/%E4%BD%95%E5%88%9A%C2%B7%E6%8A%95%E8%B5%84%E5%8F%82%E8%80%83%EF%BC%882024-2025%EF%BC%89?param=kZ5hknT2fn9&token=ElLD8OrepAxVvGMs0xJ2oybGdmBnvM)（得到 App）
+- 张潇雨，[《个人投资课》](https://www.dedao.cn/course/detail?id=pg2x7w4mGy0Xm1pHMvXkbP631aWeBz)（得到 App）
+- 何刚，[《投资参考（2024-2025）》](https://www.dedao.cn/course/detail?id=ElLD8OrepAxVvGMs0xJ2oybGdmBnvM)与[《投资参考（年度日更）》](https://www.dedao.cn/course/detail?id=lrW8nAoE2ZNJl1aHanXQRy0OazeGPw)（得到 App）
 - 播客《知本论》[vol.133 对话聂辉华：经济下行期，体制内是避险最优解吗？](https://www.xiaoyuzhoufm.com/episode/69314a964ef12f9fe9e01094)（小宇宙）
