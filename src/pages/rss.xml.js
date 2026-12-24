@@ -15,6 +15,6 @@ export async function GET(context) {
 			link: `/blog/${post.id}/`,
 			categories: [post.data.topic, ...post.data.tags],
 		})),
-		customData: '<language>zh-CN</language>',
+		customData: '<language>zh-Hant</language>',
 	});
 }

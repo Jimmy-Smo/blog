@@ -1,16 +1,47 @@
 ---
+import { Converter } from 'opencc-js/t2cn';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
-import { SITE_TITLE } from '../consts';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { getPublishedPosts, TOPICS } from '../lib/posts';
 
-// astro-pagefind v2 只提供集成 (构建期生成索引 + dev 期代理 /pagefind/),
-// 不再导出 <Search /> 组件, 所以这里直接用 Pagefind 自带的 UI bundle。
-// /pagefind/* 是 build 产物, 用 is:inline 防止 Vite 在构建期去解析这些路径。
+// astro-pagefind v2 只提供集成 (構建期生成索引 + dev 期代理 /pagefind/),
+// 不再導出 <Search /> 組件, 所以這裡直接用 Pagefind 自帶的 UI bundle。
+// /pagefind/* 是 build 產物, 用 is:inline 防止 Vite 在構建期去解析這些路徑。
+//
+// 索引來自繁體靜態頁: 構建期從所有已發佈文章提取一份極輕量的簡→繁單字對照表
+// (按本站字頻解歧義, 僅幾 KB), 讓搜索框輸入簡體詞也能直接命中繁體文章。
+const tw2cn = Converter({ from: 'tw', to: 'cn' });
+const posts = await getPublishedPosts();
+const freq = new Map<string, number>();
+const feed = [
+	SITE_TITLE,
+	SITE_DESCRIPTION,
+	...Object.values(TOPICS).flatMap((t) => [t.label, t.note]),
+	...posts.flatMap((p) => [p.data.title, p.data.description, p.body ?? '']),
+];
+for (const text of feed) {
+	for (const ch of text) {
+		if (/[\u3400-\u9FFF]/.test(ch)) {
+			freq.set(ch, (freq.get(ch) ?? 0) + 1);
+		}
+	}
+}
+const best = new Map<string, { trad: string; count: number }>();
+for (const [trad, count] of freq) {
+	const simp = tw2cn(trad);
+	if (simp === trad || simp.length !== 1) continue;
+	// 若簡體字形本身在本站更常見 (例如「回」遠多於「迴」、「面」遠多於「麵」), 保留原字以免誤轉。
+	if (count <= (freq.get(simp) ?? 0)) continue;
+	const prev = best.get(simp);
+	if (!prev || count > prev.count) best.set(simp, { trad, count });
+}
+const s2tPairs = Array.from(best, ([simp, { trad }]) => simp + trad).join('');
 ---
 
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-Hant">
 	<head>
 		<BaseHead title={`搜索 · ${SITE_TITLE}`} description="搜索全部文章" />
 		<link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
@@ -32,27 +63,37 @@ import { SITE_TITLE } from '../consts';
 		<main id="main" data-pagefind-ignore>
 			<h1>搜索</h1>
 			<div id="search"></div>
-			<noscript>搜索功能需要启用 JavaScript。</noscript>
+			<noscript>搜索功能需要啟用 JavaScript。</noscript>
 		</main>
 		<Footer />
 
 		<script is:inline src="/pagefind/pagefind-ui.js"></script>
-		<script is:inline>
+		<script is:inline define:vars={{ s2tPairs }}>
 			window.addEventListener('DOMContentLoaded', () => {
-				// 索引是 build 产物: `astro dev` 下先跑一次 npm run build 才搜得到东西。
+				// 索引是 build 產物: `astro dev` 下先跑一次 npm run build 才搜得到東西。
 				if (typeof PagefindUI === 'undefined') return;
+				const s2t = new Map();
+				for (let i = 0; i < s2tPairs.length; i += 2) {
+					s2t.set(s2tPairs[i], s2tPairs[i + 1]);
+				}
+				const toTrad = (term) => {
+					let out = '';
+					for (const ch of term) out += s2t.get(ch) ?? ch;
+					return out;
+				};
 				new PagefindUI({
 					element: '#search',
 					showImages: false,
 					showSubResults: true,
+					processTerm: toTrad,
 					translations: {
 						placeholder: '搜索文章',
 						clear_search: '清除',
-						load_more: '加载更多结果',
+						load_more: '加載更多結果',
 						search_label: '搜索本站',
-						zero_results: '没有找到与 [SEARCH_TERM] 相关的结果',
-						many_results: '找到 [COUNT] 条与 [SEARCH_TERM] 相关的结果',
-						one_result: '找到 [COUNT] 条与 [SEARCH_TERM] 相关的结果',
+						zero_results: '沒有找到與 [SEARCH_TERM] 相關的結果',
+						many_results: '找到 [COUNT] 條與 [SEARCH_TERM] 相關的結果',
+						one_result: '找到 [COUNT] 條與 [SEARCH_TERM] 相關的結果',
 						searching: '正在搜索 [SEARCH_TERM] ...',
 					},
 				});

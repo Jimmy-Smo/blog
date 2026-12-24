@@ -8,48 +8,48 @@ import avatar from '../assets/avatar.webp';
 ---
 
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-Hant">
 	<head>
-		<BaseHead title={`关于 · ${SITE_TITLE}`} description="关于 Jimmy42X 和拾雾，一个边做边学、慢慢写下来的个人博客。" />
+		<BaseHead title={`關於 · ${SITE_TITLE}`} description="關於 Jimmy42X 和拾霧，一個邊做邊學、慢慢寫下來的個人博客。" />
 	</head>
 	<body>
 		<Header />
 		<main id="main" class="about">
 			<div class="profile">
-				<Image src={avatar} alt="Jimmy42X 的头像" width={192} height={192} class="avatar" />
+				<Image src={avatar} alt="Jimmy42X 的頭像" width={192} height={192} class="avatar" />
 				<h1>Jimmy42X</h1>
-				<p class="bio">以后端为主，慢慢往全栈走。</p>
+				<p class="bio">以後端為主，慢慢往全棧走。</p>
 			</div>
 
-			<h2>关于我</h2>
+			<h2>關於我</h2>
 			<p>
-				我是 Jimmy，过去长期用 Java 做后端，后来逐渐用上 Kotlin。现在还是以后端为主，
-				也开始接触前端，慢慢往全栈方向走，同时继续学习 JVM、AI Agent 和开发工具。
-				比起给自己贴上什么标签，我更在意一件事有没有亲手做过，遇到的问题有没有真的弄明白。
+				我是 Jimmy，過去長期用 Java 做後端，後來逐漸用上 Kotlin。現在還是以後端為主，
+				也開始接觸前端，慢慢往全棧方向走，同時繼續學習 JVM、AI Agent 和開發工具。
+				比起給自己貼上什麼標籤，我更在意一件事有沒有親手做過，遇到的問題有沒有真的弄明白。
 			</p>
 			<p>
-				技术以外，我也花时间关心运动、家庭和日常生活里那些要长期做的事。
-				很多改变当时看起来不大，记下来再回头看，常常比想象中更有意思。
-			</p>
-
-			<h2>关于拾雾</h2>
-			<p>
-				很多事情刚接触时都像隔着一层雾。我习惯先动手，再把过程中真正有用的部分写下来。
-				这个博客就是这些记录慢慢积起来的地方。
+				技術以外，我也花時間關心運動、家庭和日常生活裡那些要長期做的事。
+				很多改變當時看起來不大，記下來再回頭看，常常比想像中更有意思。
 			</p>
 
-			<h2>会写些什么</h2>
+			<h2>關於拾霧</h2>
 			<p>
-				这里大多是技术文章，有围绕一个主题慢慢补全的长文，也有解决具体问题后的记录。
-				偶尔也会写和技术没什么关系的所见所感，觉得值得留，就写下来。
+				很多事情剛接觸時都像隔著一層霧。我習慣先動手，再把過程中真正有用的部分寫下來。
+				這個博客就是這些記錄慢慢積起來的地方。
+			</p>
+
+			<h2>會寫些什麼</h2>
+			<p>
+				這裡大多是技術文章，有圍繞一個主題慢慢補全的長文，也有解決具體問題後的記錄。
+				偶爾也會寫和技術沒什麼關係的所見所感，覺得值得留，就寫下來。
 			</p>
 			<p>
-				技术内容会尽量交代版本、环境、验证过程和适用边界。没有弄明白的先留在草稿里，
-				涉及他人或工作的内容也不会拿来换故事性。
+				技術內容會盡量交代版本、環境、驗證過程和適用邊界。沒有弄明白的先留在草稿裡，
+				涉及他人或工作的內容也不會拿來換故事性。
 			</p>
 
 			<div class="contact">
-				<span>发现错误或有建议？欢迎联系。</span>
+				<span>發現錯誤或有建議？歡迎聯繫。</span>
 				<a class="btn btn--primary" href={`${GITHUB_REPO}/issues`} target="_blank" rel="noopener noreferrer">提 Issue</a>
 			</div>
 		</main>
@@ -58,8 +58,8 @@ import avatar from '../assets/avatar.webp';
 </html>
 
 <style>
-	/* class 选择器会盖掉 global.css 里 main 的 max-width（含 gutter）。
-	   只收阅读宽度，窄屏仍受视口约束，避免整页被撑到固定宽度。 */
+	/* class 選擇器會蓋掉 global.css 裡 main 的 max-width（含 gutter）。
+	   只收閱讀寬度，窄屏仍受視口約束，避免整頁被撐到固定寬度。 */
 	.about {
 		max-width: min(var(--measure), calc(100% - 2 * var(--gutter)));
 	}

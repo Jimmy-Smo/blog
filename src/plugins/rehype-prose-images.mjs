@@ -1,13 +1,13 @@
-// 正文里的远程图片 (R2 图床) 不走 Astro 优化管线, 输出的是裸 <img>:
-// 没有 lazy 属性, 文末配图也会首屏加载; 没有 width/height, 图片加载完成前
-// 不占高度, 正文会跳版 (CLS)。
+// 正文裡的遠程圖片 (R2 圖床) 不走 Astro 優化管線, 輸出的是裸 <img>:
+// 沒有 lazy 屬性, 文末配圖也會首屏加載; 沒有 width/height, 圖片加載完成前
+// 不佔高度, 正文會跳版 (CLS)。
 //
-// 这里在构建期统一补齐:
-//   - loading/decoding: 所有正文图都补, 配图没必要抢首屏带宽。
-//   - width/height: 查 src/data/image-sizes.json (npm run img 上传时记录),
-//     命中则补上, 浏览器按属性预留空间; 没记录的图只补 lazy, 不阻塞构建。
-//   - figure: 单独成段的图片包成 <figure>; 紧跟着的整段斜体 (*图注*) 收成 <figcaption>。
-//     已知尺寸的竖图加 is-portrait, 样式里收窄, 不让一张图占满一屏多。
+// 這裡在構建期統一補齊:
+//   - loading/decoding: 所有正文圖都補, 配圖沒必要搶首屏帶寬。
+//   - width/height: 查 src/data/image-sizes.json (npm run img 上傳時記錄),
+//     命中則補上, 瀏覽器按屬性預留空間; 沒記錄的圖只補 lazy, 不阻塞構建。
+//   - figure: 單獨成段的圖片包成 <figure>; 緊跟著的整段斜體 (*圖注*) 收成 <figcaption>。
+//     已知尺寸的豎圖加 is-portrait, 樣式裡收窄, 不讓一張圖佔滿一屏多。
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
@@ -17,7 +17,7 @@ const sizes = existsSync(MANIFEST) ? JSON.parse(readFileSync(MANIFEST, 'utf8')) 
 
 const isBlank = (node) => node.type === 'text' && node.value.trim() === '';
 
-/** 段落里除空白外只有一个指定标签时返回它, 否则返回 undefined。 */
+/** 段落裡除空白外只有一個指定標籤時返回它, 否則返回 undefined。 */
 function soleChild(node, tagName) {
 	if (node?.type !== 'element' || node.tagName !== 'p') return undefined;
 	const nodes = node.children.filter((n) => !isBlank(n));

@@ -11,7 +11,7 @@ const { date, lang = 'zh' } = Astro.props;
 
 <time datetime={date.toISOString()}>
 	{
-		date.toLocaleDateString(lang === 'en' ? 'en-US' : 'zh-CN', {
+		date.toLocaleDateString(lang === 'en' ? 'en-US' : 'zh-Hant', {
 			timeZone: SITE_TIME_ZONE,
 			year: 'numeric',
 			month: 'long',

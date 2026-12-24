@@ -9,16 +9,16 @@ import { GITHUB_REPO, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 import { collapseSeries, collectTopics, getPublishedPosts, STATUS_META, TOPICS } from '../lib/posts';
 
 const posts = await getPublishedPosts();
-// 一个系列只占一条, 一次发一批也不会刷满首页。
-// 最新一条单独做头条, 其余收紧成列表。
+// 一個系列只佔一條, 一次發一批也不會刷滿首頁。
+// 最新一條單獨做頭條, 其餘收緊成列表。
 const [lead, ...rest] = collapseSeries(posts).slice(0, 8);
 const topics = collectTopics(posts);
 
 const iso = formatPostDate;
 
 /**
- * 头条条目附一段真实正文摘录, 让读者判断文风。
- * 取第一个普通段落 (跳过标题/列表/代码块/引用/图片), 剥掉行内标记后截断。
+ * 頭條條目附一段真實正文摘錄, 讓讀者判斷文風。
+ * 取第一個普通段落 (跳過標題/列表/代碼塊/引用/圖片), 剝掉行內標記後截斷。
  */
 function excerptOf(body: string | undefined, max = 110): string {
 	if (!body) return '';
@@ -41,19 +41,19 @@ const leadExcerpt = lead && !lead.seriesCount ? excerptOf(lead.post.body) : '';
 ---
 
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-Hant">
 	<head>
 		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
 	</head>
 	<body>
 		<Header />
 		<main id="main" class="home shell">
-			{/* 身份区: 头像全站只在这里和关于页出现 */}
+			{/* 身份區: 頭像全站只在這裡和關於頁出現 */}
 			<section class="identity">
 				<Image
 					class="identity-avatar"
 					src={avatar}
-					alt="Jimmy42X 的头像"
+					alt="Jimmy42X 的頭像"
 					width={128}
 					height={128}
 					loading="eager"
@@ -62,7 +62,7 @@ const leadExcerpt = lead && !lead.seriesCount ? excerptOf(lead.post.body) : '';
 				<div class="identity-body">
 					<h1 class="identity-name">{SITE_TITLE}</h1>
 					<p class="identity-lede">
-						我是 Jimmy，写代码，也读书。<br />这里记下做过的事、踩过的坑，和慢慢想明白的道理。
+						我是 Jimmy，寫代碼，也讀書。<br />這裡記下做過的事、踩過的坑，和慢慢想明白的道理。
 					</p>
 				</div>
 			</section>
@@ -99,7 +99,7 @@ const leadExcerpt = lead && !lead.seriesCount ? excerptOf(lead.post.body) : '';
 						rest.map(({ post, seriesCount }, i) => {
 							const meta = STATUS_META[post.data.status];
 							const day = iso(post.data.date);
-							// 日期只在变化时显示, 状态只标「已归档」: 重复的信息不占版面。
+							// 日期只在變化時顯示, 狀態只標「已歸檔」: 重複的信息不佔版面。
 							const showDay = i === 0 || day !== iso(rest[i - 1].post.data.date);
 							return (
 								<li>
@@ -125,15 +125,15 @@ const leadExcerpt = lead && !lead.seriesCount ? excerptOf(lead.post.body) : '';
 					}
 				</ul>
 
-				{/* 诚实的列表尾部: 篇数少是事实, 不用假条目填满版面 */}
+				{/* 誠實的列表尾部: 篇數少是事實, 不用假條目填滿版面 */}
 				<div class="tail">
 					<p>
-						目前公开 {posts.length} 篇。没写完的还在
-						<a href={GITHUB_REPO} target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
-						里慢慢攒，写到能自洽了再迁过来。
+						目前公開 {posts.length} 篇。沒寫完的還在
+						<a href={GITHUB_REPO} target="_blank" rel="noopener noreferrer">GitHub 倉庫</a>
+						裡慢慢攢，寫到能自洽了再遷過來。
 					</p>
 					<p>
-						订阅 <a href="/rss.xml">RSS</a> 会在新文章发布和旧文章重大修订时收到更新。
+						訂閱 <a href="/rss.xml">RSS</a> 會在新文章發佈和舊文章重大修訂時收到更新。
 					</p>
 				</div>
 			</section>
@@ -142,9 +142,9 @@ const leadExcerpt = lead && !lead.seriesCount ? excerptOf(lead.post.body) : '';
 				topics.length > 0 && (
 					<section class="section">
 						<div class="section-head">
-							<h2 class="eyebrow">按主题浏览</h2>
+							<h2 class="eyebrow">按主題瀏覽</h2>
 							<a class="link-quiet" href="/tags/">
-								全部标签 →
+								全部標籤 →
 							</a>
 						</div>
 						<div class="tag-index">
@@ -171,7 +171,7 @@ const leadExcerpt = lead && !lead.seriesCount ? excerptOf(lead.post.body) : '';
 		padding: 3.5rem 0 1rem;
 	}
 
-	/* ---- 身份区: 头像 + 一句定位。层级靠字号与字重拉开, 不靠把次要文字调淡 ---- */
+	/* ---- 身份區: 頭像 + 一句定位。層級靠字號與字重拉開, 不靠把次要文字調淡 ---- */
 	.identity {
 		display: flex;
 		gap: 1.25rem;
@@ -204,7 +204,7 @@ const leadExcerpt = lead && !lead.seriesCount ? excerptOf(lead.post.body) : '';
 		text-wrap: pretty;
 	}
 
-	/* ---- 头条: 整栏宽, 字号拉开一档, 和下面的列表分出主次 ---- */
+	/* ---- 頭條: 整欄寬, 字號拉開一檔, 和下面的列表分出主次 ---- */
 	.lead {
 		display: block;
 		padding: 0.5rem 0 2.75rem;
@@ -251,7 +251,7 @@ const leadExcerpt = lead && !lead.seriesCount ? excerptOf(lead.post.body) : '';
 		font-size: 0.94rem;
 	}
 
-	/* ---- 其余文章: 收紧行距和字号 ---- */
+	/* ---- 其餘文章: 收緊行距和字號 ---- */
 	.entries--compact .entry {
 		padding-block: 1.05rem 1.1rem;
 	}
@@ -271,7 +271,7 @@ const leadExcerpt = lead && !lead.seriesCount ? excerptOf(lead.post.body) : '';
 		letter-spacing: 0.04em;
 	}
 
-	/* ---- 区块标题 ---- */
+	/* ---- 區塊標題 ---- */
 	.section {
 		padding-top: 4rem;
 	}
@@ -286,7 +286,7 @@ const leadExcerpt = lead && !lead.seriesCount ? excerptOf(lead.post.body) : '';
 		margin: 0;
 	}
 
-	/* ---- 列表尾部的诚实空状态 ---- */
+	/* ---- 列表尾部的誠實空狀態 ---- */
 	.tail {
 		margin-top: 0;
 		padding-top: 1.5rem;
@@ -313,7 +313,7 @@ const leadExcerpt = lead && !lead.seriesCount ? excerptOf(lead.post.body) : '';
 		font-size: 0.95em;
 	}
 
-	/* 主题只有几个, 全部列出; 细分标签去 /tags/ */
+	/* 主題只有幾個, 全部列出; 細分標籤去 /tags/ */
 	.tag-index {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -11,17 +11,17 @@ const topics = collectTopics(posts);
 ---
 
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-Hant">
 	<head>
-		<BaseHead title={`主题与标签 · ${SITE_TITLE}`} description="按主题和标签浏览全部文章。" />
+		<BaseHead title={`主題與標籤 · ${SITE_TITLE}`} description="按主題和標籤瀏覽全部文章。" />
 	</head>
 	<body>
 		<Header />
 		<main id="main">
-			<h1 class="page-title">主题与标签</h1>
-			<p class="count">{topics.length} 个主题 · {tags.length} 个标签</p>
+			<h1 class="page-title">主題與標籤</h1>
+			<p class="count">{topics.length} 個主題 · {tags.length} 個標籤</p>
 
-			<h2 class="eyebrow group-title">主题</h2>
+			<h2 class="eyebrow group-title">主題</h2>
 			<ul class="tag-cloud topic-list">
 				{
 					topics.map(({ topic, count }) => (
@@ -34,7 +34,7 @@ const topics = collectTopics(posts);
 				}
 			</ul>
 
-			<h2 class="eyebrow group-title">标签</h2>
+			<h2 class="eyebrow group-title">標籤</h2>
 			<ul class="tag-cloud">
 				{
 					tags.map(({ tag, count }) => (

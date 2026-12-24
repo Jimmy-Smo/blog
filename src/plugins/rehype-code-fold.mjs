@@ -30,24 +30,24 @@ const LANGUAGE_LABELS = {
 	zsh: 'Shell',
 };
 
-// 代码就是正文的一部分, 默认完整显示。只有超过这个行数的长块才在有 JS 时收成预览,
-// 底部渐隐加「展开全部」; 无 JS 时照样全部展开, 不会把内容藏起来。
+// 代碼就是正文的一部分, 默認完整顯示。只有超過這個行數的長塊才在有 JS 時收成預覽,
+// 底部漸隱加「展開全部」; 無 JS 時照樣全部展開, 不會把內容藏起來。
 const LONG_BLOCK_MIN_LINES = 26;
 
-// 不超过这个行数的短块不要顶栏: 一行命令配一条顶栏, 高度会翻倍。
+// 不超過這個行數的短塊不要頂欄: 一行命令配一條頂欄, 高度會翻倍。
 const BARE_MAX_LINES = 5;
 
-// 纯文本 (报错信息、日志、命令输出) 自动换行, 不让一行报错被横向截断。
+// 純文本 (報錯信息、日誌、命令輸出) 自動換行, 不讓一行報錯被橫向截斷。
 const WRAP_LANGUAGES = new Set(['text', 'plaintext', 'txt']);
 
-// 界面文案按文章语言切换: content/en/ 下的英文版用英文。
+// 界面文案按文章語言切換: content/en/ 下的英文版用英文。
 const LABELS = {
 	zh: {
 		lines: (n) => `${n} 行`,
-		copy: '复制',
-		copied: '已复制',
-		wrap: '自动换行',
-		expand: (n) => `展开全部 ${n} 行`,
+		copy: '複製',
+		copied: '已複製',
+		wrap: '自動換行',
+		expand: (n) => `展開全部 ${n} 行`,
 		collapse: '收起',
 	},
 	en: {
@@ -60,7 +60,7 @@ const LABELS = {
 	},
 };
 
-// 图标取自 Lucide (ISC), 线宽与站点头部图标一致。
+// 圖標取自 Lucide (ISC), 線寬與站點頭部圖標一致。
 const ICONS = {
 	copy: [
 		['rect', { width: '14', height: '14', x: '8', y: '8', rx: '2', ry: '2' }],
@@ -109,12 +109,12 @@ function collectText(node) {
 function codeLines(pre) {
 	const code = pre.children.find((child) => isElement(child, 'code'));
 	if (!code) return [''];
-	// Shiki 把每行包进 <span class="line">, 换行落在 span 之间的文本节点里。
-	// 必须递归收集, 只数顶层文本会把 "a\nb" 数成 1 行。
+	// Shiki 把每行包進 <span class="line">, 換行落在 span 之間的文本節點裡。
+	// 必須遞歸收集, 只數頂層文本會把 "a\nb" 數成 1 行。
 	return collectText(code).replace(/\n$/, '').split('\n');
 }
 
-// 靠空格或制表符对齐的示意图、对照表: 一换行就散架, 只能横向滚动。
+// 靠空格或製表符對齊的示意圖、對照表: 一換行就散架, 只能橫向滾動。
 const isAligned = (lines) => lines.length > 1 && lines.some((line) => /\S {3,}\S|[\u2500-\u257f]|^\s*[|v]\s*$/.test(line));
 
 const el = (tagName, properties, children = []) => ({ type: 'element', tagName, properties, children });
@@ -128,7 +128,7 @@ function wrap(pre, t) {
 	const long = lines >= LONG_BLOCK_MIN_LINES;
 
 	const plain = WRAP_LANGUAGES.has(rawLanguage);
-	// 短块和纯文本 (语言名没有信息量) 只留代码, 复制按钮浮在右上角
+	// 短塊和純文本 (語言名沒有信息量) 只留代碼, 複製按鈕浮在右上角
 	const bare = lines <= BARE_MAX_LINES || (plain && !long);
 
 	const className = ['code-block'];
@@ -140,9 +140,9 @@ function wrap(pre, t) {
 	const children = [
 		el('div', { className: ['code-block__bar'] }, [
 			!bare && el('span', { className: ['code-block__lang'] }, [text(language)]),
-			// 行数只对收起的长块有意义
+			// 行數只對收起的長塊有意義
 			long && el('span', { className: ['code-block__lines'] }, [text(t.lines(lines))]),
-			// 换行开关只在代码真的横向溢出时由脚本显示出来; 短块本来就自动换行
+			// 換行開關只在代碼真的橫向溢出時由腳本顯示出來; 短塊本來就自動換行
 			!bare && el(
 				'button',
 				{ type: 'button', className: ['code-block__btn', 'code-block__wrap'], ariaPressed: 'false', ariaLabel: t.wrap, title: t.wrap },

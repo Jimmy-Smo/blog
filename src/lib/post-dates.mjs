@@ -1,4 +1,4 @@
-/** 文章日历日期统一使用台北时区，排序使用完整时间戳。 */
+/** 文章日曆日期統一使用臺北時區，排序使用完整時間戳。 */
 export const SITE_TIME_ZONE = 'Asia/Taipei';
 
 const formatter = new Intl.DateTimeFormat('en-CA', {
@@ -18,7 +18,7 @@ export function formatPostDate(date) {
 	return `${p.year}-${p.month}-${p.day}`;
 }
 
-/** 新文章记录到秒，并显式保留 +08:00，避免依赖运行构建的机器时区。
+/** 新文章記錄到秒，並顯式保留 +08:00，避免依賴運行構建的機器時區。
  * @param {Date} [date]
  */
 export function postTimestamp(date = new Date()) {
@@ -26,7 +26,7 @@ export function postTimestamp(date = new Date()) {
 	return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}:${p.second}+08:00`;
 }
 
-/** 同一时刻的文章按 ID 稳定排序，不伪造同批发布时间的先后。
+/** 同一時刻的文章按 ID 穩定排序，不偽造同批發布時間的先後。
  * @param {Date} a
  * @param {Date} b
  * @param {string} aId

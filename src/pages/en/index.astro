@@ -6,7 +6,7 @@ import Header from '../../components/Header.astro';
 import { getEnglishPosts, TOPICS } from '../../lib/posts';
 import { STATUS_META_EN } from '../../lib/i18n';
 
-// 英文首页: 只列有英文版的文章。站点主体是中文, 这里不做完整的英文站。
+// 英文首頁: 只列有英文版的文章。站點主體是中文, 這裡不做完整的英文站。
 const posts = await getEnglishPosts();
 ---
 
@@ -14,7 +14,7 @@ const posts = await getEnglishPosts();
 <html lang="en">
 	<head>
 		<BaseHead
-			title="拾雾 Shiwu · English"
+			title="拾霧 Shiwu · English"
 			description="Selected posts from Shiwu, a Chinese-language blog by a backend engineer, translated into English."
 		/>
 	</head>
@@ -23,7 +23,7 @@ const posts = await getEnglishPosts();
 		<main id="main" class="en-home">
 			<h1 class="page-title">Shiwu, in English</h1>
 			<p class="lede">
-				拾雾 (Shiwu, "picking through the fog") is a Chinese-language blog by Jimmy, a Java/Kotlin backend
+				拾霧 (Shiwu, "picking through the fog") is a Chinese-language blog by Jimmy, a Java/Kotlin backend
 				engineer. Most posts are written for Chinese readers. The ones below are translated because they may be
 				useful beyond that audience.
 			</p>
