@@ -1,65 +1,65 @@
-# 内容目录
+# 內容目錄
 
-博客文章和可以公开查看的草稿都在这里，长期维护。
+博客文章和可以公開查看的草稿都在這裡，長期維護。
 
-## 本地目录
+## 本地目錄
 
-`content/` 下的子目录只给写作时归类文件，站点不按目录做导航。读者从时间线和标签进文章。
+`content/` 下的子目錄只給寫作時歸類文件，站點不按目錄做導航。讀者從時間線和標籤進文章。
 
-现有分法（有文章再开新目录，不要用空目录占位）：
+現有分法（有文章再開新目錄，不要用空目錄佔位）：
 
-- `java/`：Java 语言、并发、业务开发与工程实践
-- `jvm/`：JVM 原理、GC、诊断和性能分析
-- `ai-tools/`：AI 编程工具、Agent 与开发者工作流
-- `engineering/`：数据库、消息队列、网络、构建和交付实践
-- `business/`：商业判断、战略、产品和长期生存，材料来自公开演讲与报道
-- `reading/`：书的解读，一本一篇，索引页是 `hacker-news-book-list`
-- `life/`：年度总结、旅行和日常好物
-- `weekly/`：不定期发布的精选周刊（尚未纳入站点集合）
+- `java/`：Java 語言、併發、業務開發與工程實踐
+- `jvm/`：JVM 原理、GC、診斷和性能分析
+- `ai-tools/`：AI 編程工具、Agent 與開發者工作流
+- `engineering/`：數據庫、消息隊列、網絡、構建和交付實踐
+- `business/`：商業判斷、戰略、產品和長期生存，材料來自公開演講與報道
+- `reading/`：書的解讀，一本一篇，索引頁是 `hacker-news-book-list`
+- `life/`：年度總結、旅行和日常好物
+- `weekly/`：不定期發佈的精選週刊（尚未納入站點集合）
 
-公开分类分两层，都写在 frontmatter 里。站点只认这两层，不认目录。
+公開分類分兩層，都寫在 frontmatter 裡。站點只認這兩層，不認目錄。
 
-**主题 `topic`**：一级分类，每篇必须有且只有一个，五选一：`engineering`（后端、数据库、构建、网络与交付，Java/JVM 也在这里）、`ai`、`business`、`reading`、`life`（年度总结、旅行和日常好物）。主题少而固定，要加新主题，先改 `src/content.config.ts` 的枚举和 `src/lib/posts.ts` 的 `TOPICS`。主题页在 `/topics/<topic>/`。
+**主題 `topic`**：一級分類，每篇必須有且只有一個，五選一：`engineering`（後端、數據庫、構建、網絡與交付，Java/JVM 也在這裡）、`ai`、`business`、`reading`、`life`（年度總結、旅行和日常好物）。主題少而固定，要加新主題，先改 `src/content.config.ts` 的枚舉和 `src/lib/posts.ts` 的 `TOPICS`。主題頁在 `/topics/<topic>/`。
 
-**标签 `tags`**：二级关键词，英文小写 slug，页面上原样显示。可以比主题多，一般 1 到 2 个，没有合适的就留空（`tags: []`）。只打明年还可能再写的词，不要把章节名、人名、一次性细节做成标签。
+**標籤 `tags`**：二級關鍵詞，英文小寫 slug，頁面上原樣顯示。可以比主題多，一般 1 到 2 個，沒有合適的就留空（`tags: []`）。只打明年還可能再寫的詞，不要把章節名、人名、一次性細節做成標籤。
 
-现有标签：`java` `jvm` `kotlin` `spring-boot` `webservice` `git` `mysql` `gradle` `shopify` `elasticsearch` `mq` `proxy` `kubernetes` `delivery` `claude-code` `agent` `product` `startup` `investing` `macroeconomics` `strategy` `programming` `science-fiction` `annual-review`。新词只在你明确会再写一篇时才加。
+現有標籤：`java` `jvm` `kotlin` `spring-boot` `webservice` `git` `mysql` `gradle` `shopify` `elasticsearch` `mq` `proxy` `kubernetes` `delivery` `claude-code` `agent` `product` `startup` `investing` `macroeconomics` `strategy` `programming` `science-fiction` `annual-review`。新詞只在你明確會再寫一篇時才加。
 
-一次成批发布的系列文章，frontmatter 加 `series: <key>`，并在 `src/lib/posts.ts` 的 `SERIES` 里登记索引页。首页「最新文章」会把整个系列折叠成一条，指向索引页；`/blog/`、主题页和标签页仍逐篇列出。现有系列：`hn-books`（索引页 `reading/hacker-news-book-list`）。
+一次成批發布的系列文章，frontmatter 加 `series: <key>`，並在 `src/lib/posts.ts` 的 `SERIES` 裡登記索引頁。首頁「最新文章」會把整個系列摺疊成一條，指向索引頁；`/blog/`、主題頁和標籤頁仍逐篇列出。現有系列：`hn-books`（索引頁 `reading/hacker-news-book-list`）。
 
 ## 英文版
 
-只给挑选过的文章做英文版，不做整站翻译。英文版放在 `content/en/` 下，路径和中文原文一致（例如 `content/en/ai-tools/agents-need-to-talk.md` 对应 `content/ai-tools/agents-need-to-talk.md`），URL 是 `/en/blog/<id>/`。frontmatter 字段和中文一样，`topic`、`tags`、`status`、日期跟原文保持一致。
+只給挑選過的文章做英文版，不做整站翻譯。英文版放在 `content/en/` 下，路徑和中文原文一致（例如 `content/en/ai-tools/agents-need-to-talk.md` 對應 `content/ai-tools/agents-need-to-talk.md`），URL 是 `/en/blog/<id>/`。frontmatter 字段和中文一樣，`topic`、`tags`、`status`、日期跟原文保持一致。
 
-两边会自动互相链接：中文页的元信息行出现 English 链接，右上角的中英切换按钮指向对应版本；英文页顶部自动注明「AI 辅助翻译，以中文原文为准」。站内链接指向有英文版的文章时用 `/en/blog/...`，没有英文版就链中文原文并注明 in Chinese。中文来源的参考资料在链接文字后加 (in Chinese)。
+兩邊會自動互相鏈接：中文頁的元信息行出現 English 鏈接，右上角的中英切換按鈕指向對應版本；英文頁頂部自動註明「AI 輔助翻譯，以中文原文為準」。站內鏈接指向有英文版的文章時用 `/en/blog/...`，沒有英文版就鏈中文原文並註明 in Chinese。中文來源的參考資料在鏈接文字後加 (in Chinese)。
 
-原文有实质修订时，英文版要同步，或者在英文版里注明落后于原文。
+原文有實質修訂時，英文版要同步，或者在英文版裡註明落後於原文。
 
-## 文章时间
+## 文章時間
 
-新文章的 `date` 使用带时区、精确到秒的 ISO 时间，例如 `2026-11-06T23:25:49+08:00`。`npm run post:new` 自动填写；`post:publish` 保留原时间。列表与 RSS 按完整时间降序，同一时刻按文章 ID 稳定排序。不要为了排序重置旧文章时间；历史文章仅有日期时仍保留原值。页面显示日期统一使用 `Asia/Taipei`。
+新文章的 `date` 使用帶時區、精確到秒的 ISO 時間，例如 `2026-11-06T23:25:49+08:00`。`npm run post:new` 自動填寫；`post:publish` 保留原時間。列表與 RSS 按完整時間降序，同一時刻按文章 ID 穩定排序。不要為了排序重置舊文章時間；歷史文章僅有日期時仍保留原值。頁面顯示日期統一使用 `Asia/Taipei`。
 
-## 发布标准
+## 發佈標準
 
-一篇文章公开到博客前，应满足：
+一篇文章公開到博客前，應滿足：
 
-1. 主题单一，标题能直接表达写了什么。
-2. 结论和事实可以追溯到实验、源码或可靠来源。
-3. 版本敏感内容标明适用版本和核验日期。
-4. 删除内部项目、个人身份、账号和未脱敏数据。
-5. 图片用 `npm run img -- <topic/slug> <图片...>` 传到 R2 图床，正文引用返回的
-   `https://img.jimmy42x.com/...` 绝对 URL，不提交大图进仓库、不引用桌面绝对路径。
-6. `draft` 设置为 `false`。
+1. 主題單一，標題能直接表達寫了什麼。
+2. 結論和事實可以追溯到實驗、源碼或可靠來源。
+3. 版本敏感內容標明適用版本和核驗日期。
+4. 刪除內部項目、個人身份、賬號和未脫敏數據。
+5. 圖片用 `npm run img -- <topic/slug> <圖片...>` 傳到 R2 圖床，正文引用返回的
+   `https://img.jimmy42x.com/...` 絕對 URL，不提交大圖進倉庫、不引用桌面絕對路徑。
+6. `draft` 設置為 `false`。
 
-图片下一段单独写一行斜体（`*图注*`），页面会显示成图注。
+圖片下一段單獨寫一行斜體（`*圖注*`），頁面會顯示成圖注。
 
-逐项介绍物品时，每一项都写成「加粗名称 + 行尾反斜杠 + 下一行说明」，页面会排成左名称、右说明的清单；只要有一项不这么写，整个列表按普通列表显示：
+逐項介紹物品時，每一項都寫成「加粗名稱 + 行尾反斜槓 + 下一行說明」，頁面會排成左名稱、右說明的清單；只要有一項不這麼寫，整個列表按普通列表顯示：
 
 ```markdown
-- **闪极小灵充 67W**\
-  体积够小，出门带这一颗头就够。
+- **閃極小靈充 67W**\
+  體積夠小，出門帶這一顆頭就夠。
 ```
 
-参考章节统一用 `## 参考资料`，英文版用 `## References`。页面会自动显示为紧凑的编号列表。
+參考章節統一用 `## 參考資料`，英文版用 `## References`。頁面會自動顯示為緊湊的編號列表。
 
-新文章从 [`_template.md`](_template.md) 开始。
+新文章從 [`_template.md`](_template.md) 開始。

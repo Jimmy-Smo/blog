@@ -11,7 +11,7 @@ import java.time.Duration;
 import java.util.UUID;
 import java.util.concurrent.Executors;
 
-// 本地文章示例：只监听回环地址，不是生产服务器模板。
+// 本地文章示例：只監聽迴環地址，不是生產服務器模板。
 public final class QuoteServer implements AutoCloseable {
     private final HttpServer server;
     private final java.util.concurrent.ExecutorService executor = Executors.newVirtualThreadPerTaskExecutor();

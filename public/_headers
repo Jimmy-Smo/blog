@@ -1,4 +1,4 @@
-# Workers Static Assets 响应头, 构建时原样复制到 dist/。
+# Workers Static Assets 響應頭, 構建時原樣複製到 dist/。
 /*
   Strict-Transport-Security: max-age=31536000
   X-Content-Type-Options: nosniff
@@ -6,6 +6,6 @@
   X-Frame-Options: DENY
   Content-Security-Policy: frame-ancestors 'none'
 
-# 文件名带内容哈希, 内容变了文件名就变, 可以长期缓存。
+# 文件名帶內容哈希, 內容變了文件名就變, 可以長期緩存。
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable

@@ -1,6 +1,6 @@
 ---
-title: 在美国，刷信用卡和还信用卡，为什么用的是两套号码？
-description: 从一张支票底部的数字读懂美国银行账户。看工资怎么到账、信用卡怎么自动还款，再看看商家能从卡号前几位知道多少。
+title: 在美國，刷信用卡和還信用卡，為什麼用的是兩套號碼？
+description: 從一張支票底部的數字讀懂美國銀行賬戶。看工資怎麼到賬、信用卡怎麼自動還款，再看看商家能從卡號前幾位知道多少。
 date: 2026-12-22T21:59:30+08:00
 updated: 2026-12-22T21:59:30+08:00
 topic: business
@@ -11,101 +11,101 @@ status: versioned
 draft: false
 ---
 
-假设你在美国有个银行账户，里面放着 500 美元。今天刷信用卡续了一份 20 美元的会员。过了两天，信用卡显示交易已入账，打开银行账户，余额却一分没少。
+假設你在美國有個銀行賬戶，裡面放著 500 美元。今天刷信用卡續了一份 20 美元的會員。過了兩天，信用卡顯示交易已入賬，打開銀行賬戶，餘額卻一分沒少。
 
-等到还款日，你终于看见钱少了。可当初设置自动还款时，网页连信用卡号都没让你填，反倒问了两串陌生的数字。
+等到還款日，你終於看見錢少了。可當初設置自動還款時，網頁連信用卡號都沒讓你填，反倒問了兩串陌生的數字。
 
-一串是 Routing Number，另一串是 Account Number。银行说，找张支票，印在下面。
+一串是 Routing Number，另一串是 Account Number。銀行說，找張支票，印在下面。
 
-你可能一辈子没开过支票。为什么到了用手机还信用卡的年代，还会用到它上面的数字？
+你可能一輩子沒開過支票。為什麼到了用手機還信用卡的年代，還會用到它上面的數字？
 
-## 一张支票怎么找到回家的路？
+## 一張支票怎麼找到回家的路？
 
-想象一下，你在纽约卖了一台钢琴，买家给你一张芝加哥某家银行的支票。你把支票交给纽约的银行。现在轮到银行犯难了，得把这张纸送到哪儿，才能收到钱？
+想像一下，你在紐約賣了一臺鋼琴，買家給你一張芝加哥某家銀行的支票。你把支票交給紐約的銀行。現在輪到銀行犯難了，得把這張紙送到哪兒，才能收到錢？
 
-1911 年，美国银行家协会推出了银行路由号码。有了统一编号，各家银行就能认出该把支票交给谁处理。1956 年，协会又批准用磁性墨水识别字符，让机器帮忙读支票。今天在美国支票底部还能看到一排字体古怪的数字，当初就是印给机器读的。
+1911 年，美國銀行家協會推出了銀行路由號碼。有了統一編號，各家銀行就能認出該把支票交給誰處理。1956 年，協會又批准用磁性墨水識別字符，讓機器幫忙讀支票。今天在美國支票底部還能看到一排字體古怪的數字，當初就是印給機器讀的。
 
-| 支票上的数字 | 用来回答什么问题 |
+| 支票上的數字 | 用來回答什麼問題 |
 | --- | --- |
-| Routing Number，9 位银行路由号 | 这笔款项应该交给哪家金融机构处理？ |
-| Account Number，账户号码 | 到了这家机构，该记在哪个账户上？ |
-| Check Number，支票编号 | 是这本支票簿里的哪一张？ |
+| Routing Number，9 位銀行路由號 | 這筆款項應該交給哪家金融機構處理？ |
+| Account Number，賬戶號碼 | 到了這家機構，該記在哪個賬戶上？ |
+| Check Number，支票編號 | 是這本支票簿裡的哪一張？ |
 
-开通自动还款时，前两个问题还在。第三个用不着了，因为已经没有那张纸了。
+開通自動還款時，前兩個問題還在。第三個用不著了，因為已經沒有那張紙了。
 
-没领过支票簿也没关系。银行 App 里找账户详情或 Direct Deposit 表格。**同一家银行可能有好几个路由号**，甚至同一个账户收电汇和办电子扣款用的号码也可能不同。设置自动还款时，认准银行给 ACH 或电子支付列出的号码。
+沒領過支票簿也沒關係。銀行 App 裡找賬戶詳情或 Direct Deposit 表格。**同一家銀行可能有好幾個路由號**，甚至同一個賬戶收電匯和辦電子扣款用的號碼也可能不同。設置自動還款時，認準銀行給 ACH 或電子支付列出的號碼。
 
-## 支票太多了，银行决定让纸少跑几趟
+## 支票太多了，銀行決定讓紙少跑幾趟
 
-1968 年，加州一群银行家开始担心，按支票数量增长的速度，处理支票的设备迟早跟不上。他们干脆成立了一个研究「无纸化记账」的委员会。1972 年，加州有了第一个 ACH 协会。1974 年，各地组织又联合成立了今天的 Nacha。
+1968 年，加州一群銀行家開始擔心，按支票數量增長的速度，處理支票的設備遲早跟不上。他們乾脆成立了一個研究「無紙化記賬」的委員會。1972 年，加州有了第一個 ACH 協會。1974 年，各地組織又聯合成立了今天的 Nacha。
 
-**ACH（Automated Clearing House，自动清算所）**让银行可以成批交换电子收付款指令。公司发工资，以前可能要开几百张支票，员工再分别去存。现在公司可以一次交给银行一批记录，写清每个人的银行、账号和金额。
+**ACH（Automated Clearing House，自動清算所）**讓銀行可以成批交換電子收付款指令。公司發工資，以前可能要開幾百張支票，員工再分別去存。現在公司可以一次交給銀行一批記錄，寫清每個人的銀行、賬號和金額。
 
-你在美国银行 App 里见到的两笔常见交易，正好能把 ACH 的两个方向讲清楚。
+你在美國銀行 App 裡見到的兩筆常見交易，正好能把 ACH 的兩個方向講清楚。
 
-- **发工资。** 公司告诉自己的银行，把工资打到你的账户。这种直接入账叫 Direct Deposit，常用的是 ACH Credit，由付款一方发起。
-- **还信用卡。** 你事先授权信用卡公司每月从存款账户扣款。到还款日，信用卡公司按约定发起 ACH Debit，向你的银行收钱。
+- **發工資。** 公司告訴自己的銀行，把工資打到你的賬戶。這種直接入賬叫 Direct Deposit，常用的是 ACH Credit，由付款一方發起。
+- **還信用卡。** 你事先授權信用卡公司每月從存款賬戶扣款。到還款日，信用卡公司按約定發起 ACH Debit，向你的銀行收錢。
 
-这里的 Credit 和 Debit 很容易让人想起信用卡和借记卡。其实发工资用 ACH Credit，你连一张信用卡都不用有。两个词讲的是谁发起这笔转账，钱朝哪个方向走。
+這裡的 Credit 和 Debit 很容易讓人想起信用卡和借記卡。其實發工資用 ACH Credit，你連一張信用卡都不用有。兩個詞講的是誰發起這筆轉賬，錢朝哪個方向走。
 
-ACH 可以当天结算，也可能跨银行工作日。周五晚上点了提交，碰上周末或假期，别只凭页面上的「已安排」就把钱挪走。扣款时余额不足，交易可能退回。
+ACH 可以當天結算，也可能跨銀行工作日。週五晚上點了提交，碰上週末或假期，別只憑頁面上的「已安排」就把錢挪走。扣款時餘額不足，交易可能退回。
 
-### 同样是银行转账，什么时候会遇到 Wire 和 Zelle？
+### 同樣是銀行轉賬，什麼時候會遇到 Wire 和 Zelle？
 
-公司发工资、每月扣保险费，常见的是 ACH。买房交割等大额付款，收款方可能给你一份 Wire Transfer（电汇）指引。电汇有自己的到账时间、费用和收款资料要求。遇到邮件临时通知更换收款账户，先用原先确认过的电话号码联系对方核实。
+公司發工資、每月扣保險費，常見的是 ACH。買房交割等大額付款，收款方可能給你一份 Wire Transfer（電匯）指引。電匯有自己的到賬時間、費用和收款資料要求。遇到郵件臨時通知更換收款賬戶，先用原先確認過的電話號碼聯繫對方核實。
 
-和朋友吃完饭平摊账单，两家银行都支持 Zelle 的话，用登记的邮箱或美国手机号就能找到对方。对方已经注册时，钱通常几分钟就能到，很难撤回。用它给熟人分饭钱合适，给陌生卖家付订金就要当心。
+和朋友吃完飯平攤賬單，兩家銀行都支持 Zelle 的話，用登記的郵箱或美國手機號就能找到對方。對方已經註冊時，錢通常幾分鐘就能到，很難撤回。用它給熟人分飯錢合適，給陌生賣家付訂金就要當心。
 
-## 那 500 美元到底放在哪儿？
+## 那 500 美元到底放在哪兒？
 
-刚才用来还款的通常是 **Checking Account**，中文常叫「支票账户」。就算你一次支票也不开，工资进来、房租出去、刷借记卡买菜，都可以用它。
+剛才用來還款的通常是 **Checking Account**，中文常叫「支票賬戶」。就算你一次支票也不開，工資進來、房租出去、刷借記卡買菜，都可以用它。
 
-想把旅行预算单独留出来，可以看看 **Savings Account（储蓄账户）** 的利率和转账规则。确定半年用不着的钱，还能比较一下 **CD（定期存单）**。提前取出可能要付罚金，别把下周要还的卡账也存进去。
+想把旅行預算單獨留出來，可以看看 **Savings Account（儲蓄賬戶）** 的利率和轉賬規則。確定半年用不著的錢，還能比較一下 **CD（定期存單）**。提前取出可能要付罰金，別把下週要還的卡賬也存進去。
 
-开户页面写着「每月有符合条件的 Direct Deposit 可免账户管理费」，别把它读成「每月有钱进来就行」。自己从另一家银行转钱，即使同样经过 ACH，也未必算合资格的工资入账。先翻费用表，看看什么收入算数、每月要达到多少。
+開戶頁面寫著「每月有符合條件的 Direct Deposit 可免賬戶管理費」，別把它讀成「每月有錢進來就行」。自己從另一家銀行轉錢，即使同樣經過 ACH，也未必算合資格的工資入賬。先翻費用表，看看什麼收入算數、每月要達到多少。
 
-还有个容易数错的数字。美国联邦存款保险公司（FDIC）的标准保障上限，按每位存款人、每家受保银行、每种账户所有权类别计算，通常是 25 万美元。
+還有個容易數錯的數字。美國聯邦存款保險公司（FDIC）的標準保障上限，按每位存款人、每家受保銀行、每種賬戶所有權類別計算，通常是 25 萬美元。
 
-假设你在同一家受保银行，个人单独持有的 Checking 里有 10 万美元，CD 里有 20 万美元，也没有其他同类存款。两笔合计 30 万，超过标准上限 5 万。**多开一个账户，不一定多一份保障。** 通过金融科技平台存钱，还要确认实际存款在哪家银行、记录和持有方式是否符合条件。
+假設你在同一家受保銀行，個人單獨持有的 Checking 裡有 10 萬美元，CD 裡有 20 萬美元，也沒有其他同類存款。兩筆合計 30 萬，超過標準上限 5 萬。**多開一個賬戶，不一定多一份保障。** 通過金融科技平臺存錢，還要確認實際存款在哪家銀行、記錄和持有方式是否符合條件。
 
-## 回到那笔 20 美元，自动还款该选哪个数？
+## 回到那筆 20 美元，自動還款該選哪個數？
 
-你用的是信用卡。订会员时，发卡行给你记了一笔欠款。等你还卡账，存款账户才真正出钱。如果当时拿的是直接连着 Checking 的借记卡，可用余额通常在刷卡时就会变。
+你用的是信用卡。訂會員時，髮卡行給你記了一筆欠款。等你還卡賬，存款賬戶才真正出錢。如果當時拿的是直接連著 Checking 的借記卡，可用餘額通常在刷卡時就會變。
 
-假设这个月只有 20 美元会员费，出了账单，第二天你又刷了 8 美元买午饭。等午饭也入账，打开信用卡 App，可能同时看见三个金额。
+假設這個月只有 20 美元會員費，出了賬單，第二天你又刷了 8 美元買午飯。等午飯也入賬，打開信用卡 App，可能同時看見三個金額。
 
-| 页面上的选项 | 这次指多少钱 |
+| 頁面上的選項 | 這次指多少錢 |
 | --- | --- |
-| Statement Balance，上期账单余额 | 20 美元，出账那天结出来的数 |
-| Current Balance，当前余额 | 28 美元，含后来那顿午饭 |
-| Minimum Payment，最低还款额 | 看账单，有时会等于整笔小额账单 |
+| Statement Balance，上期賬單餘額 | 20 美元，出賬那天結出來的數 |
+| Current Balance，當前餘額 | 28 美元，含後來那頓午飯 |
+| Minimum Payment，最低還款額 | 看賬單，有時會等於整筆小額賬單 |
 
-假设没有其他交易、退款或还款。你选了按账单余额自动还款，扣款成功后，Checking 从 500 变成 480 美元。卡上还欠 8 美元，那顿午饭会进下一期账单。
+假設沒有其他交易、退款或還款。你選了按賬單餘額自動還款，扣款成功後，Checking 從 500 變成 480 美元。卡上還欠 8 美元，那頓午飯會進下一期賬單。
 
-如果信用卡有消费免息期，而且你仍享有这项待遇，通常在到期日前全额还清账单余额，就能避免这部分消费利息。只还最低额，剩余欠款可能开始计息。已经在付循环利息，或用信用卡预借现金，计息规则又不同。
+如果信用卡有消費免息期，而且你仍享有這項待遇，通常在到期日前全額還清賬單餘額，就能避免這部分消費利息。只還最低額，剩餘欠款可能開始計息。已經在付循環利息，或用信用卡預借現金，計息規則又不同。
 
-第一次开通 AutoPay，记得看它从哪一期生效。尤其是账单已经出了才设置，确认本期有没有排上扣款。
+第一次開通 AutoPay，記得看它從哪一期生效。尤其是賬單已經出了才設置，確認本期有沒有排上扣款。
 
-## 订会员只填了卡号，商家怎么知道是张美国卡？
+## 訂會員只填了卡號，商家怎麼知道是張美國卡？
 
-刚才追的是还款。现在把时间拨回最早的那次刷卡。
+剛才追的是還款。現在把時間撥回最早的那次刷卡。
 
-1958 年，美国银行推出 BankAmericard。到了 1976 年，Visa 这个品牌诞生了。今天你可以从许多银行办到印着 Visa 的卡。商家认得卡面上那个标志，还得有办法知道这张卡是谁发的。
+1958 年，美國銀行推出 BankAmericard。到了 1976 年，Visa 這個品牌誕生了。今天你可以從許多銀行辦到印著 Visa 的卡。商家認得卡面上那個標誌，還得有辦法知道這張卡是誰發的。
 
-卡号开头有一段用来识别发卡机构的数字，常叫 **BIN（Bank Identification Number）**。现在还有其他类型的机构发卡，所以你也会见到一个更宽泛的名称 IIN（Issuer Identification Number）。以 Visa 为例，BIN 可能是前 6 位，也可能是前 8 位。支付服务商结合卡组织提供的号段资料，可以查到发卡地区、资金类型等信息。
+卡號開頭有一段用來識別髮卡機構的數字，常叫 **BIN（Bank Identification Number）**。現在還有其他類型的機構髮卡，所以你也會見到一個更寬泛的名稱 IIN（Issuer Identification Number）。以 Visa 為例，BIN 可能是前 6 位，也可能是前 8 位。支付服務商結合卡組織提供的號段資料，可以查到髮卡地區、資金類型等信息。
 
-这也解释了一个小谜题。两张卡的前六位一样，为什么查出来的卡种还可能不同？Visa 的资料能细分到卡号前 9 位对应的账户区间。只拿前六位查一张过时的对照表，很容易把两种卡认成同一种。
+這也解釋了一個小謎題。兩張卡的前六位一樣，為什麼查出來的卡種還可能不同？Visa 的資料能細分到卡號前 9 位對應的賬戶區間。只拿前六位查一張過時的對照表，很容易把兩種卡認成同一種。
 
-**发卡地能说明卡在哪儿发行，说明不了你住在哪儿。** 你带着美国发行的卡去日本旅行，卡的发行地还在美国。商家另有服务地区限制，支付时还可能核对账单地址，发卡行也会检查额度、交易权限或要求你在手机上确认。单凭一个 BIN，猜不出订阅一定能不能过。
+**髮卡地能說明卡在哪兒發行，說明不了你住在哪兒。** 你帶著美國發行的卡去日本旅行，卡的發行地還在美國。商家另有服務地區限制，支付時還可能核對賬單地址，髮卡行也會檢查額度、交易權限或要求你在手機上確認。單憑一個 BIN，猜不出訂閱一定能不能過。
 
-那 20 美元，刷卡时沿着卡组织的网络记在信用卡上，还款时又通过 ACH 从存款账户划走。卡号和支票上的两串数字，各派上了一次用场。
+那 20 美元，刷卡時沿著卡組織的網絡記在信用卡上，還款時又通過 ACH 從存款賬戶划走。卡號和支票上的兩串數字，各派上了一次用場。
 
-## 参考资料
+## 參考資料
 
-- 美国银行家协会的[支票与路由号历史](https://explore.aba.com/celebrate150)和[路由号说明](https://www.aba.com/about-us/routing-number) · 美国银行的[支票、电子支付与电汇路由号](https://www.bankofamerica.com/deposits/routing-number-faqs/)
-- Nacha 的[支票处理史与 ACH 的起源](https://www.nacha.org/content/history-nacha-and-ach-network)和[ACH 如何运作](https://www.nacha.org/content/how-ach-payments-work) · [Zelle 的转账安全说明](https://www.zelle.com/digital-payment-education)
-- 美国消费者金融保护局的[账户管理费](https://www.consumerfinance.gov/ask-cfpb/why-am-i-being-charged-a-monthly-maintenance-fee-for-my-bank-or-credit-union-account-en-2151/)、[ACH 交易](https://www.consumerfinance.gov/ask-cfpb/what-is-an-ach-transaction-en-1065/)和[信用卡免息期](https://www.consumerfinance.gov/ask-cfpb/what-is-a-grace-period-for-a-credit-card-en-47/)
-- 美国消费者金融保护局的[定期存单说明](https://www.consumerfinance.gov/ask-cfpb/what-is-a-certificate-of-deposit-cd-en-917/)和[交割电汇防骗提示](https://www.consumerfinance.gov/archive/blog/mortgage-closing-scams-how-protect-yourself-and-your-closing-funds/)
-- FDIC 的[通过中介持有存款的保障条件](https://www.fdic.gov/system/files/2024-05/pass-through.pdf)和[存款保险范围](https://www.fdic.gov/system/files/2024-07/deposit-insurance-at-a-glance-english.pdf) · Capital One 的[信用卡自动还款说明](https://www.capitalone.com/help-center/credit-cards/how-to-set-up-autopay/)
-- Visa 的[早期历史](https://usa.visa.com/dam/VCOM/download/corporate/media/visa-inc-factsheet.pdf#page=1)、[BIN 扩展到八位的原因](https://usa.visa.com/content/dam/VCOM/global/partner-with-us/documents/na-enca-visa-8digitbinexpansion-issuers-idml.pdf)和[BIN 与账户区间说明](https://developer.visa.com/docs/visa-bin-attribute-sharing-service/faq) · OpenAI 的[付款被拒原因](https://help.openai.com/en/articles/7232916-why-was-my-credit-card-declined)
-- 美国消费者金融保护局 · [银行卡的种类](https://www.consumerfinance.gov/ask-cfpb/how-are-prepaid-cards-debit-cards-and-credit-cards-different-en-433/) · [跨境交易费示例](https://www.consumerfinance.gov/rules-policy/regulations/1026/4/) · [开户材料清单](https://files.consumerfinance.gov/f/documents/cfpb_checklist_opening_bank_account.pdf)
+- 美國銀行家協會的[支票與路由號歷史](https://explore.aba.com/celebrate150)和[路由號說明](https://www.aba.com/about-us/routing-number) · 美國銀行的[支票、電子支付與電匯路由號](https://www.bankofamerica.com/deposits/routing-number-faqs/)
+- Nacha 的[支票處理史與 ACH 的起源](https://www.nacha.org/content/history-nacha-and-ach-network)和[ACH 如何運作](https://www.nacha.org/content/how-ach-payments-work) · [Zelle 的轉賬安全說明](https://www.zelle.com/digital-payment-education)
+- 美國消費者金融保護局的[賬戶管理費](https://www.consumerfinance.gov/ask-cfpb/why-am-i-being-charged-a-monthly-maintenance-fee-for-my-bank-or-credit-union-account-en-2151/)、[ACH 交易](https://www.consumerfinance.gov/ask-cfpb/what-is-an-ach-transaction-en-1065/)和[信用卡免息期](https://www.consumerfinance.gov/ask-cfpb/what-is-a-grace-period-for-a-credit-card-en-47/)
+- 美國消費者金融保護局的[定期存單說明](https://www.consumerfinance.gov/ask-cfpb/what-is-a-certificate-of-deposit-cd-en-917/)和[交割電匯防騙提示](https://www.consumerfinance.gov/archive/blog/mortgage-closing-scams-how-protect-yourself-and-your-closing-funds/)
+- FDIC 的[通過中介持有存款的保障條件](https://www.fdic.gov/system/files/2024-05/pass-through.pdf)和[存款保險範圍](https://www.fdic.gov/system/files/2024-07/deposit-insurance-at-a-glance-english.pdf) · Capital One 的[信用卡自動還款說明](https://www.capitalone.com/help-center/credit-cards/how-to-set-up-autopay/)
+- Visa 的[早期歷史](https://usa.visa.com/dam/VCOM/download/corporate/media/visa-inc-factsheet.pdf#page=1)、[BIN 擴展到八位的原因](https://usa.visa.com/content/dam/VCOM/global/partner-with-us/documents/na-enca-visa-8digitbinexpansion-issuers-idml.pdf)和[BIN 與賬戶區間說明](https://developer.visa.com/docs/visa-bin-attribute-sharing-service/faq) · OpenAI 的[付款被拒原因](https://help.openai.com/en/articles/7232916-why-was-my-credit-card-declined)
+- 美國消費者金融保護局 · [銀行卡的種類](https://www.consumerfinance.gov/ask-cfpb/how-are-prepaid-cards-debit-cards-and-credit-cards-different-en-433/) · [跨境交易費示例](https://www.consumerfinance.gov/rules-policy/regulations/1026/4/) · [開戶材料清單](https://files.consumerfinance.gov/f/documents/cfpb_checklist_opening_bank_account.pdf)

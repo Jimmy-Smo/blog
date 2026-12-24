@@ -1,6 +1,6 @@
 ---
-title: AI 开发者生态的五层
-description: 从模型、工具、编排往下看到网络和账号：上面三层决定能做什么，下面两层决定能不能稳定用。
+title: AI 開發者生態的五層
+description: 從模型、工具、編排往下看到網絡和賬號：上面三層決定能做什麼，下面兩層決定能不能穩定用。
 date: 2026-07-20
 updated: 2026-09-05
 topic: ai
@@ -10,150 +10,150 @@ status: archived
 draft: false
 ---
 
-> 这篇是 2026 年年中的快照，已归档。之后的变化见两篇新文：普通人开始用个人 Agent、Agent 之间怎么联系，见 [Agent 多起来以后，它们得互相说话](/blog/ai-tools/agents-need-to-talk/)；开发者怎么同时管好几个编程 Agent，见 [从一个 Agent 到一组 Agent](/blog/ai-tools/multi-agent-development/)。网络和账号两层的内容仍然适用。
+> 這篇是 2026 年年中的快照，已歸檔。之後的變化見兩篇新文：普通人開始用個人 Agent、Agent 之間怎麼聯繫，見 [Agent 多起來以後，它們得互相說話](/blog/ai-tools/agents-need-to-talk/)；開發者怎麼同時管好幾個編程 Agent，見 [從一個 Agent 到一組 Agent](/blog/ai-tools/multi-agent-development/)。網絡和賬號兩層的內容仍然適用。
 >
-> 工具名单、接口和订阅档位变化很快。文中产品描述与调查数字最近核验于 2026-09-05，使用前对照官方文档。
+> 工具名單、接口和訂閱檔位變化很快。文中產品描述與調查數字最近核驗於 2026-09-05，使用前對照官方文檔。
 
-网页能打开 ChatGPT，终端里的 CLI 却连不上；换个出口能注册，过两天又开始人机验证。这类情况很容易被当成模型或工具坏了。更常见的原因在下面：出口 IP 质量、DNS 是否泄露、账号是不是干净。
+網頁能打開 ChatGPT，終端裡的 CLI 卻連不上；換個出口能註冊，過兩天又開始人機驗證。這類情況很容易被當成模型或工具壞了。更常見的原因在下面：出口 IP 質量、DNS 是否洩露、賬號是不是乾淨。
 
-把生态压成这五层之后，模型换了、CLI 换了，只是上面某一格变了；风控、封号、连不上，多半还是下面两格的事。
+把生態壓成這五層之後，模型換了、CLI 換了，只是上面某一格變了；風控、封號、連不上，多半還是下面兩格的事。
 
-## 先说结论
+## 先說結論
 
-Chat、CLI、Agent 的核心差别是**执行权在谁手里**。CLI 已经进入日常开发，Agent 仍处早期采用阶段。
+Chat、CLI、Agent 的核心差別是**執行權在誰手裡**。CLI 已經進入日常開發，Agent 仍處早期採用階段。
 
-采用面已经很大，信任没有跟上。工具好不好用，取决于上下文、权限、验证，以及人自己的判断。
+採用面已經很大，信任沒有跟上。工具好不好用，取決於上下文、權限、驗證，以及人自己的判斷。
 
-## 从 Chat 到 Agent：执行权在谁手里
+## 從 Chat 到 Agent：執行權在誰手裡
 
-| 形态 | 交互方式 | 典型代表 | 当前位置 |
+| 形態 | 交互方式 | 典型代表 | 當前位置 |
 | --- | --- | --- | --- |
-| Web Chat | 人提问，AI 输出文本或其他内容，人负责后续执行 | ChatGPT 网页版、Claude.ai | 成熟的通用入口 |
-| CLI 工具 | AI 按需读取项目文件、修改代码并运行命令 | Claude Code、Codex、Grok Build、Pi | 逐渐进入日常开发流程 |
-| Agent | 给定目标后，AI 规划步骤、调用工具并根据结果迭代 | Hermes Agent、DeepSeek Harness、各类 Agent 框架 | 仍在早期采用阶段 |
+| Web Chat | 人提問，AI 輸出文本或其他內容，人負責後續執行 | ChatGPT 網頁版、Claude.ai | 成熟的通用入口 |
+| CLI 工具 | AI 按需讀取項目文件、修改代碼並運行命令 | Claude Code、Codex、Grok Build、Pi | 逐漸進入日常開發流程 |
+| Agent | 給定目標後，AI 規劃步驟、調用工具並根據結果迭代 | Hermes Agent、DeepSeek Harness、各類 Agent 框架 | 仍在早期採用階段 |
 
-CLI 和 Agent 能进开发流程，主要是三件事叠在一起。网页 Chat 经常要手动粘贴文件和错误信息，CLI 可以在授权范围内按需读仓库；它们还能直接跑命令、测试和检查工具，少一层复制粘贴，结果仍要人审；CLI 能进脚本、进 CI、被其他程序调用，网页 Chat 是交互终点，不好组合。
+CLI 和 Agent 能進開發流程，主要是三件事疊在一起。網頁 Chat 經常要手動粘貼文件和錯誤信息，CLI 可以在授權範圍內按需讀倉庫；它們還能直接跑命令、測試和檢查工具，少一層複製粘貼，結果仍要人審；CLI 能進腳本、進 CI、被其他程序調用，網頁 Chat 是交互終點，不好組合。
 
-三种形态都值得了解。优先练的是：给足上下文、收紧权限，并用测试或其他可观察结果验证输出。具体怎么把 Claude Code 这类 CLI 接进工作流，我另写过 [AI 编程工作流：一份指令文件，几个终端 Agent](/blog/ai-tools/ai-coding-workflow/)。
+三種形態都值得了解。優先練的是：給足上下文、收緊權限，並用測試或其他可觀察結果驗證輸出。具體怎麼把 Claude Code 這類 CLI 接進工作流，我另寫過 [AI 編程工作流：一份指令文件，幾個終端 Agent](/blog/ai-tools/ai-coding-workflow/)。
 
-## 五层：上面是生产力，下面是可用性
+## 五層：上面是生產力，下面是可用性
 
-| 层级 | 职责 | 代表 |
+| 層級 | 職責 | 代表 |
 | --- | --- | --- |
-| 模型层 | 提供智能能力（API / 订阅） | OpenAI / Anthropic (Claude) / xAI (Grok) / DeepSeek / Kimi / GLM |
-| 工具层 | 把模型接入本地开发环境 | Claude Code / Codex / Grok Build / Pi / DeepSeek Harness / OpenCode |
-| 编排层 | 统一管理多工具、多模型配置 | CC Switch / Magpie 等同类工具 |
-| 网络基础设施层 | 保证对境外服务的稳定、高质量访问 | 代理客户端 / 节点 / IP 质量 / DNS |
-| 账号入口层 | 服务的身份基础 | Google 账号 / GitHub 账号 / 各 AI 平台账号 |
+| 模型層 | 提供智能能力（API / 訂閱） | OpenAI / Anthropic (Claude) / xAI (Grok) / DeepSeek / Kimi / GLM |
+| 工具層 | 把模型接入本地開發環境 | Claude Code / Codex / Grok Build / Pi / DeepSeek Harness / OpenCode |
+| 編排層 | 統一管理多工具、多模型配置 | CC Switch / Magpie 等同類工具 |
+| 網絡基礎設施層 | 保證對境外服務的穩定、高質量訪問 | 代理客戶端 / 節點 / IP 質量 / DNS |
+| 賬號入口層 | 服務的身份基礎 | Google 賬號 / GitHub 賬號 / 各 AI 平臺賬號 |
 
-自上而下是生产力路径：选模型 → 选工具 → 管理配置。显性、讨论也多。自下而上是可用性路径：账号能注册、网络能稳定访问，是上面三层的前提。多数使用问题（风控、封号、限流、连接不稳）出在下面两层，而不是模型或 CLI 本身。
+自上而下是生產力路徑：選模型 → 選工具 → 管理配置。顯性、討論也多。自下而上是可用性路徑：賬號能註冊、網絡能穩定訪問，是上面三層的前提。多數使用問題（風控、封號、限流、連接不穩）出在下面兩層，而不是模型或 CLI 本身。
 
-## 模型层：同一套 CLI 可以换后端
+## 模型層：同一套 CLI 可以換後端
 
-这些平台通常同时有面向普通用户的产品或会员，以及面向开发者的 API。学工具链时，主要会碰到 API Key、用量页面、模型列表和速率限制。ChatGPT 订阅（对话）与 API 平台（开发、按 token 计费）是两套独立的账号计费体系，别的家也常有类似拆分。
+這些平臺通常同時有面向普通用戶的產品或會員，以及面向開發者的 API。學工具鏈時，主要會碰到 API Key、用量頁面、模型列表和速率限制。ChatGPT 訂閱（對話）與 API 平臺（開發、按 token 計費）是兩套獨立的賬號計費體系，別的家也常有類似拆分。
 
-| 平台 | 定位 | 入口 |
+| 平臺 | 定位 | 入口 |
 | --- | --- | --- |
-| OpenAI | 生态最大 | [platform.openai.com](https://platform.openai.com)、[Codex 入门](https://chatgpt.com/codex/get-started/) |
-| Anthropic / Claude | 长上下文和代码能力突出；Claude Code 是官方终端 Agent，订阅（Pro/Max）与 API 都可作后端 | [docs.anthropic.com](https://docs.anthropic.com) |
-| xAI / Grok | Grok 模型，以及终端 / TUI 编程工具 Grok Build，可读写仓库、跑命令，并兼容常见的 `AGENTS.md` / `CLAUDE.md`、skills、hooks | [x.ai](https://x.ai/)、[Grok Build 文档](https://x.ai/docs/build/overview) |
-| DeepSeek | 国内可直连，API 价格显著低于海外平台，适合高频调用、批处理。另有官方 harness（dsh），见工具层 | [platform.deepseek.com](https://platform.deepseek.com/usage) |
-| Kimi（月之暗面） | Kimi K2 系列开放权重，主打长上下文与 Agent / 代码；API 提供 Anthropic 兼容接口，常被当作 Claude Code 等 CLI 的低成本替换后端 | [platform.kimi.com](https://platform.kimi.com)（国内）、[platform.kimi.ai](https://platform.kimi.ai)（国际） |
-| GLM（智谱 AI） | GLM-4.x 系列同样开放权重；GLM Coding Plan 以包月方式提供 Claude Code 兼容接入，是国内「低成本跑 CLI」的常见路线 | [open.bigmodel.cn](https://open.bigmodel.cn)（国内）、[z.ai](https://z.ai)（国际） |
+| OpenAI | 生態最大 | [platform.openai.com](https://platform.openai.com)、[Codex 入門](https://chatgpt.com/codex/get-started/) |
+| Anthropic / Claude | 長上下文和代碼能力突出；Claude Code 是官方終端 Agent，訂閱（Pro/Max）與 API 都可作後端 | [docs.anthropic.com](https://docs.anthropic.com) |
+| xAI / Grok | Grok 模型，以及終端 / TUI 編程工具 Grok Build，可讀寫倉庫、跑命令，併兼容常見的 `AGENTS.md` / `CLAUDE.md`、skills、hooks | [x.ai](https://x.ai/)、[Grok Build 文檔](https://x.ai/docs/build/overview) |
+| DeepSeek | 國內可直連，API 價格顯著低於海外平臺，適合高頻調用、批處理。另有官方 harness（dsh），見工具層 | [platform.deepseek.com](https://platform.deepseek.com/usage) |
+| Kimi（月之暗面） | Kimi K2 系列開放權重，主打長上下文與 Agent / 代碼；API 提供 Anthropic 兼容接口，常被當作 Claude Code 等 CLI 的低成本替換後端 | [platform.kimi.com](https://platform.kimi.com)（國內）、[platform.kimi.ai](https://platform.kimi.ai)（國際） |
+| GLM（智譜 AI） | GLM-4.x 系列同樣開放權重；GLM Coding Plan 以包月方式提供 Claude Code 兼容接入，是國內「低成本跑 CLI」的常見路線 | [open.bigmodel.cn](https://open.bigmodel.cn)（國內）、[z.ai](https://z.ai)（國際） |
 
-DeepSeek、Kimi、GLM 的共同意义，是让工具层与模型层解耦变得实用：同一个 Claude Code 或 OpenCode，可以按任务成本在多家后端之间切换。这是后文 CC Switch 这类编排工具存在的前提。DeepSeek 后来把 harness 也开源了，解耦还可以发生在驾驭层：不必只把 Claude Code 接到便宜后端，可以直接换运行时。Kimi / GLM 的 Anthropic 兼容接入我还没实测，配置方式和稳定性以各家文档为准。
+DeepSeek、Kimi、GLM 的共同意義，是讓工具層與模型層解耦變得實用：同一個 Claude Code 或 OpenCode，可以按任務成本在多家後端之間切換。這是後文 CC Switch 這類編排工具存在的前提。DeepSeek 後來把 harness 也開源了，解耦還可以發生在駕馭層：不必只把 Claude Code 接到便宜後端，可以直接換運行時。Kimi / GLM 的 Anthropic 兼容接入我還沒實測，配置方式和穩定性以各家文檔為準。
 
-Google 在这篇里不当作模型供应商展开，只作为账号、浏览器与搜索基础设施，放到账号层。
+Google 在這篇裡不當作模型供應商展開，只作為賬號、瀏覽器與搜索基礎設施，放到賬號層。
 
-## 工具层正在分叉：厂商产品和开源 harness
+## 工具層正在分叉：廠商產品和開源 harness
 
-工具层有两条路。厂商产品把模型和驾驭层绑在一起卖。开源 harness 把模型当插件，核心做多厚、哪些能力留给你装，各家不一样。
+工具層有兩條路。廠商產品把模型和駕馭層綁在一起賣。開源 harness 把模型當插件，核心做多厚、哪些能力留給你裝，各家不一樣。
 
-厂商产品选哪个，主要看你订阅了哪家模型。开源 harness 选哪个，看你要的是最小核心（Pi）、插件内核（dsh），还是一个现成能跑的多后端客户端（OpenCode / Hermes）。
+廠商產品選哪個，主要看你訂閱了哪家模型。開源 harness 選哪個，看你要的是最小核心（Pi）、插件內核（dsh），還是一個現成能跑的多後端客戶端（OpenCode / Hermes）。
 
-| 工具 | 类型 | 定位 |
+| 工具 | 類型 | 定位 |
 | --- | --- | --- |
-| [Claude Code](https://code.claude.com/docs/en/overview)（Anthropic 官方） | 厂商产品 | 以终端 CLI 为主要入口，也支持 IDE、桌面端和网页端。可读写代码库、执行命令，并通过 Git、MCP、Skills、Hooks 接入开发流程 |
-| [Codex](https://chatgpt.com/codex/get-started/)（OpenAI） | 厂商产品 | 代码生成与执行环境，本地 CLI 与云端任务两种形态 |
-| [Grok Build](https://x.ai/docs/build/overview)（xAI 官方） | 厂商产品 | 终端 / TUI 侧 Agent 编程工具，可读写仓库、跑命令，与 `AGENTS.md` / skills / hooks 等配置配合使用 |
-| [Pi](https://pi.dev)（Earendil Works，开源） | 开源 harness | 最小核心的终端 harness。默认四个工具（read / write / edit / bash），用 TypeScript 扩展、skills、packages 自己加能力；接 15+ 家供应商，会话中途可切换。官方不内置权限弹窗，默认以启动它的用户权限运行 |
-| [DeepSeek Harness](https://www.deepseek.com/harness/en/)（`dsh`，DeepSeek 官方，开源） | 开源 harness | 口号是 everything is a plugin：模型、工具、skills、会话、沙箱、调度和 UI 都是插件。默认入口是本地 Web UI（`npx @deepseek-ai/dsh web`）。目前是开发者预览，官方写明会有破坏兼容性的变更 |
-| [OpenCode](https://opencode.ai) | 开源 harness | 开源社区的终端 AI 编程工具，可接多家模型后端，适合想降低单一供应商绑定的场景 |
-| [Hermes Agent](https://github.com/nousresearch/hermes-agent)（Nous Research，开源） | 开源 harness | 仓库已经很大，更适合先当成品用，不适合当源码入门材料 |
+| [Claude Code](https://code.claude.com/docs/en/overview)（Anthropic 官方） | 廠商產品 | 以終端 CLI 為主要入口，也支持 IDE、桌面端和網頁端。可讀寫代碼庫、執行命令，並通過 Git、MCP、Skills、Hooks 接入開發流程 |
+| [Codex](https://chatgpt.com/codex/get-started/)（OpenAI） | 廠商產品 | 代碼生成與執行環境，本地 CLI 與雲端任務兩種形態 |
+| [Grok Build](https://x.ai/docs/build/overview)（xAI 官方） | 廠商產品 | 終端 / TUI 側 Agent 編程工具，可讀寫倉庫、跑命令，與 `AGENTS.md` / skills / hooks 等配置配合使用 |
+| [Pi](https://pi.dev)（Earendil Works，開源） | 開源 harness | 最小核心的終端 harness。默認四個工具（read / write / edit / bash），用 TypeScript 擴展、skills、packages 自己加能力；接 15+ 家供應商，會話中途可切換。官方不內置權限彈窗，默認以啟動它的用戶權限運行 |
+| [DeepSeek Harness](https://www.deepseek.com/harness/en/)（`dsh`，DeepSeek 官方，開源） | 開源 harness | 口號是 everything is a plugin：模型、工具、skills、會話、沙箱、調度和 UI 都是插件。默認入口是本地 Web UI（`npx @deepseek-ai/dsh web`）。目前是開發者預覽，官方寫明會有破壞兼容性的變更 |
+| [OpenCode](https://opencode.ai) | 開源 harness | 開源社區的終端 AI 編程工具，可接多家模型後端，適合想降低單一供應商綁定的場景 |
+| [Hermes Agent](https://github.com/nousresearch/hermes-agent)（Nous Research，開源） | 開源 harness | 倉庫已經很大，更適合先當成品用，不適合當源碼入門材料 |
 
-Pi 和 dsh 把 harness 本身做成了产品，和仓库里的 `AGENTS.md`、skills、hooks 不是同一层：前者是你装哪个运行时，后者是你给运行时什么规矩。仓库里那套配置这篇不展开。
+Pi 和 dsh 把 harness 本身做成了產品，和倉庫裡的 `AGENTS.md`、skills、hooks 不是同一層：前者是你裝哪個運行時，後者是你給運行時什麼規矩。倉庫裡那套配置這篇不展開。
 
-MCP（Model Context Protocol）是 Anthropic 发起的开放协议，用统一接口把外部工具和数据源（数据库、浏览器、内部 API 等）接到 AI 工具上。Claude Code、Codex、Grok Build 等厂商 CLI 均支持或兼容同类扩展方式。它之于 AI 工具，类似 LSP 之于编辑器：工具方接入一次，兼容客户端都能调用。Pi 默认不内置 MCP，官方建议用 skills 或自己写扩展，这是最小核心的一部分。评估 CLI 生态，既要看 MCP 与插件，也要看它把哪些能力留在核心、哪些留给你装。
+MCP（Model Context Protocol）是 Anthropic 發起的開放協議，用統一接口把外部工具和數據源（數據庫、瀏覽器、內部 API 等）接到 AI 工具上。Claude Code、Codex、Grok Build 等廠商 CLI 均支持或兼容同類擴展方式。它之於 AI 工具，類似 LSP 之於編輯器：工具方接入一次，兼容客戶端都能調用。Pi 默認不內置 MCP，官方建議用 skills 或自己寫擴展，這是最小核心的一部分。評估 CLI 生態，既要看 MCP 與插件，也要看它把哪些能力留在核心、哪些留給你裝。
 
-网页本身还不是模型能直接吃的输入。[Firecrawl](https://www.firecrawl.dev/) 把任意网页抓成干净的 Markdown 或 JSON，典型场景是给 RAG（检索增强生成）准备语料、让 Agent 读一个网站而不被 HTML 噪音淹没、批量采集文档站做知识库。在工具链里：Agent 是手，Firecrawl 是眼，负责把网页变成模型可读输入。
+網頁本身還不是模型能直接吃的輸入。[Firecrawl](https://www.firecrawl.dev/) 把任意網頁抓成乾淨的 Markdown 或 JSON，典型場景是給 RAG（檢索增強生成）準備語料、讓 Agent 讀一個網站而不被 HTML 噪音淹沒、批量採集文檔站做知識庫。在工具鏈裡：Agent 是手，Firecrawl 是眼，負責把網頁變成模型可讀輸入。
 
-## 编排层：配置散了才需要统一管理
+## 編排層：配置散了才需要統一管理
 
-同时用两三个 CLI、接两三家模型时，配置散在各自文件里，切供应商要逐个改。这时可以用 CC Switch、Magpie 或其他同类工具提供统一入口，降低切换成本。按自己用的 CLI 和模型选合适的就行。
+同時用兩三個 CLI、接兩三家模型時，配置散在各自文件裡，切供應商要逐個改。這時可以用 CC Switch、Magpie 或其他同類工具提供統一入口，降低切換成本。按自己用的 CLI 和模型選合適的就行。
 
-以 [CC Switch](https://ccswitch.io/)（[中文](https://ccswitch.io/zh/)）为例，它是跨平台桌面工具，统一管理多个 AI 编程工具的配置（API Key、模型选择、供应商切换）。截至 2026-09-05，官网列出的是 Claude Code、Claude Desktop、Codex、Gemini CLI、OpenCode、OpenClaw 和 Hermes Agent（以官网当前列表为准；Grok Build、Pi、DeepSeek Harness 等可用其自身配置或兼容层管理）。
+以 [CC Switch](https://ccswitch.io/)（[中文](https://ccswitch.io/zh/)）為例，它是跨平臺桌面工具，統一管理多個 AI 編程工具的配置（API Key、模型選擇、供應商切換）。截至 2026-09-05，官網列出的是 Claude Code、Claude Desktop、Codex、Gemini CLI、OpenCode、OpenClaw 和 Hermes Agent（以官網當前列表為準；Grok Build、Pi、DeepSeek Harness 等可用其自身配置或兼容層管理）。
 
-工具层已经多到需要「管理工具的工具」，类似当年 nvm 之于 Node 版本。只用一家、只装一个 CLI，不必上这一层。
+工具層已經多到需要「管理工具的工具」，類似當年 nvm 之於 Node 版本。只用一家、只裝一個 CLI，不必上這一層。
 
-## 网络层：能打开网页不等于能稳定用
+## 網絡層：能打開網頁不等於能穩定用
 
-原则就一句：**节点质量大于是否能连通**。
+原則就一句：**節點質量大於是否能連通**。
 
-境外 AI 服务普遍对来源 IP 做画像评分。住宅 IP（家庭宽带）信誉最高；机房 IP（数据中心）是代理、爬虫的典型特征，信誉天然偏低。一个 IP 背后挂的用户越多，行为越杂，越容易被标成滥用来源。IP 若曾被用于批量注册、爬虫、垃圾邮件，会进入各类黑名单。低质量 IP 之后是风控，再往后是注册被拒、频繁人机验证、账号封禁或服务降级。能打开网页，不等于能稳定使用。
+境外 AI 服務普遍對來源 IP 做畫像評分。住宅 IP（家庭寬帶）信譽最高；機房 IP（數據中心）是代理、爬蟲的典型特徵，信譽天然偏低。一個 IP 背後掛的用戶越多，行為越雜，越容易被標成濫用來源。IP 若曾被用於批量註冊、爬蟲、垃圾郵件，會進入各類黑名單。低質量 IP 之後是風控，再往後是註冊被拒、頻繁人機驗證、賬號封禁或服務降級。能打開網頁，不等於能穩定使用。
 
-同一节点的 IPv4 和 IPv6 路由可能完全不同，实测延迟可能差数倍，部分服务对 IPv6 支持不完整。台湾、日本、美国等不同出口，延迟、丢包与目标服务的风控策略都不同，物理距离近不等于路由优。DNS 解析结果决定连到哪个机房；解析请求如果走了本地运营商，还会造成环境不一致，本身就是风控信号。
+同一節點的 IPv4 和 IPv6 路由可能完全不同，實測延遲可能差數倍，部分服務對 IPv6 支持不完整。臺灣、日本、美國等不同出口，延遲、丟包與目標服務的風控策略都不同，物理距離近不等於路由優。DNS 解析結果決定連到哪個機房；解析請求如果走了本地運營商，還會造成環境不一致，本身就是風控信號。
 
-换节点后，习惯是先跑一遍检测（IP 类型、风险分、DNS 出口、WebRTC 是否泄露），再登录重要账号。
+換節點後，習慣是先跑一遍檢測（IP 類型、風險分、DNS 出口、WebRTC 是否洩露），再登錄重要賬號。
 
 | 工具 | 用途 |
 | --- | --- |
-| [ipdata.co](https://ipdata.co/) | IP 归属、类型、威胁情报评分 |
-| [ip.net.coffee/ip](https://ip.net.coffee/ip/) | 综合 IP 属性检测 |
-| [ip.net.coffee/gpt](https://ip.net.coffee/gpt/) | 针对 ChatGPT 的 IP 环境检测（住宅 / 机房 / 风险 / DNS） |
-| [Claude Code 稳定性说明](https://ip.net.coffee/claude/claudecode.html) | 使用环境与配置优化说明 |
+| [ipdata.co](https://ipdata.co/) | IP 歸屬、類型、威脅情報評分 |
+| [ip.net.coffee/ip](https://ip.net.coffee/ip/) | 綜合 IP 屬性檢測 |
+| [ip.net.coffee/gpt](https://ip.net.coffee/gpt/) | 針對 ChatGPT 的 IP 環境檢測（住宅 / 機房 / 風險 / DNS） |
+| [Claude Code 穩定性說明](https://ip.net.coffee/claude/claudecode.html) | 使用環境與配置優化說明 |
 
-客户端只是壳，体验取决于订阅节点质量。具体机场和节点渠道不列名单，自己检索即可，名单也不构成推荐。
+客戶端只是殼，體驗取決於訂閱節點質量。具體機場和節點渠道不列名單，自己檢索即可，名單也不構成推薦。
 
-## 账号层：Google 和 GitHub 是根
+## 賬號層：Google 和 GitHub 是根
 
-[Google 账号](https://accounts.google.com/) 是国际服务的基础入口：ChatGPT、Claude、Grok 乃至大多数开发者服务都支持 Google OAuth 登录。一个信誉良好的 Google 账号是整个体系的根。Chrome 是日常浏览、扩展和登录态的基础环境，Google Search 则是定位官方文档、源码与一手资料的入口之一，再交给 CLI 或 Agent 深挖。
+[Google 賬號](https://accounts.google.com/) 是國際服務的基礎入口：ChatGPT、Claude、Grok 乃至大多數開發者服務都支持 Google OAuth 登錄。一個信譽良好的 Google 賬號是整個體系的根。Chrome 是日常瀏覽、擴展和登錄態的基礎環境，Google Search 則是定位官方文檔、源碼與一手資料的入口之一，再交給 CLI 或 Agent 深挖。
 
-ChatGPT（OpenAI）、Claude（Anthropic）、Grok（xAI）各自独立注册，均对注册和使用时的网络环境敏感。GitHub 在代码托管之外，也是大量开发者工具的 OAuth 身份源。
+ChatGPT（OpenAI）、Claude（Anthropic）、Grok（xAI）各自獨立註冊，均對註冊和使用時的網絡環境敏感。GitHub 在代碼託管之外，也是大量開發者工具的 OAuth 身份源。
 
-账号多了以后，密码复用是最大的单点风险。[1Password](https://1password.com/) 这类密码管理器的用处，是为每个服务生成唯一强密码。Google、GitHub 等根账号务必开启两步验证（2FA），优先用 TOTP 或硬件密钥而非短信。备用邮箱和恢复码离线保存：根账号一旦丢失，挂在上面的 OAuth 登录会连锁失效。买现成账号、外区 ID 这类渠道不写，自己注册、自己管密码。
+賬號多了以後，密碼複用是最大的單點風險。[1Password](https://1password.com/) 這類密碼管理器的用處，是為每個服務生成唯一強密碼。Google、GitHub 等根賬號務必開啟兩步驗證（2FA），優先用 TOTP 或硬件密鑰而非短信。備用郵箱和恢復碼離線保存：根賬號一旦丟失，掛在上面的 OAuth 登錄會連鎖失效。買現成賬號、外區 ID 這類渠道不寫，自己註冊、自己管密碼。
 
-## 采用面已经很大，信任还没有跟上
+## 採用面已經很大，信任還沒有跟上
 
-截至 2026-07，最近一轮大型开发者调查大致指向三件事。
+截至 2026-07，最近一輪大型開發者調查大致指向三件事。
 
-[Stack Overflow 2025 开发者调查](https://survey.stackoverflow.co/2025/ai) 里，84% 的受访者正在使用或计划使用 AI 工具；[DORA 2025 报告](https://dora.dev/research/2025/dora-report/) 里，约 90% 的受访者表示已在工作中使用 AI。采用面已经铺开。
+[Stack Overflow 2025 開發者調查](https://survey.stackoverflow.co/2025/ai) 裡，84% 的受訪者正在使用或計劃使用 AI 工具；[DORA 2025 報告](https://dora.dev/research/2025/dora-report/) 裡，約 90% 的受訪者表示已在工作中使用 AI。採用面已經鋪開。
 
-效率提升和信任不足同时存在。Stack Overflow 调查中，52% 的开发者认为 AI 工具或 Agent 提高了效率，但不信任输出准确性的人比信任的人更多（46% 对 33%）。最大的单项抱怨是「AI 给出的方案几乎对，但没完全对」（66%），紧随其后的是调试 AI 生成的代码更耗时（45%）。
+效率提升和信任不足同時存在。Stack Overflow 調查中，52% 的開發者認為 AI 工具或 Agent 提高了效率，但不信任輸出準確性的人比信任的人更多（46% 對 33%）。最大的單項抱怨是「AI 給出的方案几乎對，但沒完全對」（66%），緊隨其後的是調試 AI 生成的代碼更耗時（45%）。
 
-Agent 还没有成为主流工作方式。Stack Overflow 调查中，52% 的开发者没有使用 Agent，或仍只用较简单的 AI 工具，38% 明确不打算采用。DORA 把 AI 归纳为组织能力的放大器：工程流程健全时更容易取得收益，原有的流程问题也会被一起放大。
+Agent 還沒有成為主流工作方式。Stack Overflow 調查中，52% 的開發者沒有使用 Agent，或仍只用較簡單的 AI 工具，38% 明確不打算採用。DORA 把 AI 歸納為組織能力的放大器：工程流程健全時更容易取得收益，原有的流程問題也會被一起放大。
 
-调查数据和分层模型落到同一件事上：工具已经普及，但输出仍要人审；下面两层配不好，上面三层再强也用不稳。我自己的顺序是先把网络和账号配稳，再把一个 CLI 当日常环境用起来，而不是同时追好几套。体系化资料（比如 [JavaGuide](https://javaguide.cn/)）仍然重要，信息获取的主入口仍是 Google 和 GitHub。AI 能替你写代码，审核输出需要判断力。
+調查數據和分層模型落到同一件事上：工具已經普及，但輸出仍要人審；下面兩層配不好，上面三層再強也用不穩。我自己的順序是先把網絡和賬號配穩，再把一個 CLI 當日常環境用起來，而不是同時追好幾套。體系化資料（比如 [JavaGuide](https://javaguide.cn/)）仍然重要，信息獲取的主入口仍是 Google 和 GitHub。AI 能替你寫代碼，審核輸出需要判斷力。
 
-## 本文没有覆盖的
+## 本文沒有覆蓋的
 
-指令文件、skills、hooks、权限和验收怎么写成一套 harness，这篇只点到为止，不写操作步骤。
+指令文件、skills、hooks、權限和驗收怎麼寫成一套 harness，這篇只點到為止，不寫操作步驟。
 
-Hermes Agent、Pi、DeepSeek Harness 都还没实际跑过。DeepSeek Harness 目前是开发者预览，插件契约会变，不能当稳定日用工具写。Kimi / GLM 的 Anthropic 兼容接入（配置方式、稳定性、与 CC Switch 的配合）也还没实测。ping0.cc 在 2026-07-20 那次核验里打不开，检测工具表里暂时没放。
+Hermes Agent、Pi、DeepSeek Harness 都還沒實際跑過。DeepSeek Harness 目前是開發者預覽，插件契約會變，不能當穩定日用工具寫。Kimi / GLM 的 Anthropic 兼容接入（配置方式、穩定性、與 CC Switch 的配合）也還沒實測。ping0.cc 在 2026-07-20 那次核驗裡打不開，檢測工具表裡暫時沒放。
 
-浏览器扩展和用户脚本是个人环境，不展开。具体机场、节点渠道和买号平台不列名单，自己检索即可。
+瀏覽器擴展和用戶腳本是個人環境，不展開。具體機場、節點渠道和買號平臺不列名單，自己檢索即可。
 
-## 参考资料
+## 參考資料
 
-- [Claude Code Overview](https://code.claude.com/docs/en/overview)（核验日期 2026-07-20）
-- [Anthropic 文档中心](https://docs.anthropic.com)
-- [OpenAI 开发者平台](https://platform.openai.com)
+- [Claude Code Overview](https://code.claude.com/docs/en/overview)（核驗日期 2026-07-20）
+- [Anthropic 文檔中心](https://docs.anthropic.com)
+- [OpenAI 開發者平臺](https://platform.openai.com)
 - [xAI](https://x.ai/)
 - [Grok Build](https://x.ai/docs/build/overview)
-- [Pi](https://pi.dev)（文档：[pi.dev/docs/latest](https://pi.dev/docs/latest)；仓库：[earendil-works/pi](https://github.com/earendil-works/pi)）
-- [DeepSeek Harness](https://www.deepseek.com/harness/en/)（仓库：[deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness)；核验日期 2026-09-05）
+- [Pi](https://pi.dev)（文檔：[pi.dev/docs/latest](https://pi.dev/docs/latest)；倉庫：[earendil-works/pi](https://github.com/earendil-works/pi)）
+- [DeepSeek Harness](https://www.deepseek.com/harness/en/)（倉庫：[deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness)；核驗日期 2026-09-05）
 - [OpenCode](https://opencode.ai)
 - [Firecrawl](https://www.firecrawl.dev/)
 - [CC Switch](https://ccswitch.io/)
-- [Stack Overflow 2025 Developer Survey · AI](https://survey.stackoverflow.co/2025/ai)（数字核验日期 2026-09-05）
+- [Stack Overflow 2025 Developer Survey · AI](https://survey.stackoverflow.co/2025/ai)（數字核驗日期 2026-09-05）
 - [DORA 2025: State of AI-assisted Software Development](https://dora.dev/research/2025/dora-report/)
-- [AI 编程工作流：一份指令文件，几个终端 Agent](https://jimmy42x.com/blog/ai-tools/ai-coding-workflow/)
+- [AI 編程工作流：一份指令文件，幾個終端 Agent](https://jimmy42x.com/blog/ai-tools/ai-coding-workflow/)

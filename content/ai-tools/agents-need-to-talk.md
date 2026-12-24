@@ -1,6 +1,6 @@
 ---
-title: Agent 多起来以后，它们得互相说话
-description: 从一个 Agent 管一个博客，到成百上千个 Agent 分散在云端、电脑和边缘：个人助手和系统内部是两种形态，中美的个人助手走到了不同阶段；不管怎么部署，它们之间都要联系，难的是联系之后的信任。
+title: Agent 多起來以後，它們得互相說話
+description: 從一個 Agent 管一個博客，到成百上千個 Agent 分散在雲端、電腦和邊緣：個人助手和系統內部是兩種形態，中美的個人助手走到了不同階段；不管怎麼部署，它們之間都要聯繫，難的是聯繫之後的信任。
 date: 2026-11-06T19:38:14+08:00
 topic: ai
 tags:
@@ -9,118 +9,118 @@ status: versioned
 draft: false
 ---
 
-> 产品和协议的情况核验于 2026-11-06。这是一篇判断多于教程的文章，里面的趋势是我的看法，事实部分附了来源。
+> 產品和協議的情況核驗於 2026-11-06。這是一篇判斷多於教程的文章，裡面的趨勢是我的看法，事實部分附了來源。
 
-这个博客现在就是由一个 Agent 帮我打理的。它读仓库里的 `AGENTS.md`，按里面的规矩改稿、改界面、跑构建，我看 diff，决定提不提交。一个人，一个 Agent，一个仓库，关系很简单。
+這個博客現在就是由一個 Agent 幫我打理的。它讀倉庫裡的 `AGENTS.md`，按裡面的規矩改稿、改界面、跑構建，我看 diff，決定提不提交。一個人，一個 Agent，一個倉庫，關係很簡單。
 
-但这个阶段不会停太久。写代码时我已经会同时开两三个会话，一个做需求，一个修 bug。再往后，几十个、几百个，甚至成千上万个 Agent 同时在跑，并不是夸张的说法。它们有的在云端，有的在我的电脑上，有的在某台边缘服务器上；可能由一个中心统一调度，也可能各自为政、点对点协作。
+但這個階段不會停太久。寫代碼時我已經會同時開兩三個會話，一個做需求，一個修 bug。再往後，幾十個、幾百個，甚至成千上萬個 Agent 同時在跑，並不是誇張的說法。它們有的在雲端，有的在我的電腦上，有的在某臺邊緣服務器上；可能由一箇中心統一調度，也可能各自為政、點對點協作。
 
-不管怎么部署、怎么组织，有一件事绕不开：它们之间得能联系上。
+不管怎麼部署、怎麼組織，有一件事繞不開：它們之間得能聯繫上。
 
-## 两种形态：替人办事的助手，和系统里的一群 Agent
+## 兩種形態：替人辦事的助手，和系統裡的一群 Agent
 
-Agent 多起来以后，我觉得会分成两种形态。
+Agent 多起來以後，我覺得會分成兩種形態。
 
-第一种是**个人助手**。它面向一个人，替这个人办事：订餐厅、整理邮件、比价下单。用户能看见它，跟它对话，它代表的是你。
+第一種是**個人助手**。它面向一個人，替這個人辦事：訂餐廳、整理郵件、比價下單。用戶能看見它，跟它對話，它代表的是你。
 
-第二种是**系统内部的 Agent**。一个系统为了完成自己的工作，在内部跑很多 Agent：一个大的代码迁移拆给几十个子代理分头改，一条客服流程里有负责查订单的、负责退款的、负责审核的。用户看不见它们，它们代表的是这个系统。
+第二種是**系統內部的 Agent**。一個系統為了完成自己的工作，在內部跑很多 Agent：一個大的代碼遷移拆給幾十個子代理分頭改，一條客服流程裡有負責查訂單的、負責退款的、負責審核的。用戶看不見它們，它們代表的是這個系統。
 
-这两种形态遇到的问题不一样。助手的问题是怎么拿到你的身份和授权，系统内部的问题是怎么分工和协调。但两者会碰到一起：你的助手要去办一件事，接待它的很可能是对方系统里的某个 Agent。
+這兩種形態遇到的問題不一樣。助手的問題是怎麼拿到你的身份和授權，系統內部的問題是怎麼分工和協調。但兩者會碰到一起：你的助手要去辦一件事，接待它的很可能是對方系統裡的某個 Agent。
 
-## 形态一：个人助手，电脑放在哪
+## 形態一：個人助手，電腦放在哪
 
-个人助手要替你长期办事，就得有一台一直开着的电脑。这台电脑放在哪，是这一代产品最大的分歧。
+個人助手要替你長期辦事，就得有一臺一直開著的電腦。這臺電腦放在哪，是這一代產品最大的分歧。
 
-放在本地，Agent 能直接拿到你电脑上的东西：文件、已经登录的浏览器、各种应用。方便，但它和你的个人环境缠在一起，能碰到的比你想让它碰的多。想自己掌控的人会在家里放一台 Mac mini，跑开源的 OpenClaw 或 Hermes Agent，但普通人不会为一个助手专门维护一台常开的电脑。
+放在本地，Agent 能直接拿到你電腦上的東西：文件、已經登錄的瀏覽器、各種應用。方便，但它和你的個人環境纏在一起，能碰到的比你想讓它碰的多。想自己掌控的人會在家裡放一臺 Mac mini，跑開源的 OpenClaw 或 Hermes Agent，但普通人不會為一個助手專門維護一臺常開的電腦。
 
-放在云端，服务商给你一台虚拟机，你关掉 App，它还在那台机器上替你干活。要用哪个服务，就在那台机器上单独登录、单独授权，边界更清楚。代价是换了地方：你登录的每个账号，凭据都交给了服务商保管；云端机器用的是机房 IP，网站对这类来源天然戒备。
+放在雲端，服務商給你一臺虛擬機，你關掉 App，它還在那臺機器上替你幹活。要用哪個服務，就在那臺機器上單獨登錄、單獨授權，邊界更清楚。代價是換了地方：你登錄的每個賬號，憑據都交給了服務商保管；雲端機器用的是機房 IP，網站對這類來源天然戒備。
 
-中美两边在这个问题上走出了不同的路，进展也差了一个阶段。
+中美兩邊在這個問題上走出了不同的路，進展也差了一個階段。
 
-## 美国：大厂都发了云端助手，处在付费早期
+## 美國：大廠都發了雲端助手，處在付費早期
 
-今年美国几家大厂几乎同时把个人 Agent 推了出来，而且路线高度一致：电脑放在云端。
+今年美國幾家大廠幾乎同時把個人 Agent 推了出來，而且路線高度一致：電腦放在雲端。
 
-- Google 在 5 月的 I/O 上发布 [Gemini Spark](https://techcrunch.com/2026/05/19/google-introduces-gemini-spark-a-24-7-agentic-assistant-with-gmail-integration/)，跑在 Google 的云上，有自己的 Gmail 地址，用 Chrome 办网页上的事，目前只对美国的高价订阅用户开放测试。
-- xAI 在 8 月放出 [Grok Bot](https://x.ai/bot) 测试版，Bot 在一台带浏览器、文件系统和终端的云端电脑上干活（文档写明同一账号下的多个 Bot 共用这台电脑）。
-- Meta 在 9 月 8 日推出 [Muse](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/)，有免费档，能在 WhatsApp 里用，是这几家里离普通人最近的一个。
-- OpenAI 在 9 月底的 DevDay 上发布 [Dots](https://thenextweb.com/news/openai-dots-always-on-ai-agents-cloud-computers-devday)，同样是每个 Agent 一台云端电脑，接入几千个应用，先开放给 Pro 和企业高价档。
+- Google 在 5 月的 I/O 上發佈 [Gemini Spark](https://techcrunch.com/2026/05/19/google-introduces-gemini-spark-a-24-7-agentic-assistant-with-gmail-integration/)，跑在 Google 的雲上，有自己的 Gmail 地址，用 Chrome 辦網頁上的事，目前只對美國的高價訂閱用戶開放測試。
+- xAI 在 8 月放出 [Grok Bot](https://x.ai/bot) 測試版，Bot 在一臺帶瀏覽器、文件系統和終端的雲端電腦上幹活（文檔寫明同一賬號下的多個 Bot 共用這臺電腦）。
+- Meta 在 9 月 8 日推出 [Muse](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/)，有免費檔，能在 WhatsApp 裡用，是這幾家裡離普通人最近的一個。
+- OpenAI 在 9 月底的 DevDay 上發佈 [Dots](https://thenextweb.com/news/openai-dots-always-on-ai-agents-cloud-computers-devday)，同樣是每個 Agent 一臺雲端電腦，接入幾千個應用，先開放給 Pro 和企業高價檔。
 
-Apple 是个例外。6 月发布的 [新 Siri](https://www.apple.com/newsroom/2026/06/apple-introduces-siri-ai-a-profoundly-more-capable-and-personal-assistant/) 走的是本地路线：读你手机里的消息、邮件、照片，看懂屏幕，在 App 之间替你操作，需要算力时再交给 Apple 自己的私有云。
+Apple 是個例外。6 月發佈的 [新 Siri](https://www.apple.com/newsroom/2026/06/apple-introduces-siri-ai-a-profoundly-more-capable-and-personal-assistant/) 走的是本地路線：讀你手機裡的消息、郵件、照片，看懂屏幕，在 App 之間替你操作，需要算力時再交給 Apple 自己的私有云。
 
-这几家都在做同一件事：把「什么能自己做、什么要问人」变成产品功能。Dots 让用户自己写规则，指定哪些操作允许、禁止或必须确认；没人在旁边时，它只能用只读工具做调研，不能发消息、不能操作浏览器。
+這幾家都在做同一件事：把「什麼能自己做、什麼要問人」變成產品功能。Dots 讓用戶自己寫規則，指定哪些操作允許、禁止或必須確認；沒人在旁邊時，它只能用只讀工具做調研，不能發消息、不能操作瀏覽器。
 
-所以美国的阶段是：产品已经发布，玩法基本收敛到「云端电脑 + 授权规则」，但大多还在测试或高价订阅档，离普通人日常在用还有一段距离。阻力也开始出现：Muse 上线两周，[Amazon 就把它挡在了商店外面](https://en.wikipedia.org/wiki/Muse_(AI_agent))。平台把关的问题，美国也有。
+所以美國的階段是：產品已經發布，玩法基本收斂到「雲端電腦 + 授權規則」，但大多還在測試或高價訂閱檔，離普通人日常在用還有一段距離。阻力也開始出現：Muse 上線兩週，[Amazon 就把它擋在了商店外面](https://en.wikipedia.org/wiki/Muse_(AI_agent))。平臺把關的問題，美國也有。
 
-## 中国：在一个生态里先跑起来，跨平台还走不通
+## 中國：在一個生態裡先跑起來，跨平臺還走不通
 
-国内的互联网封闭得多。很多服务只在自家 App 里提供完整功能，登录绑手机验证码，敏感操作要人脸识别，各家之间很少开放接口。一个跑在云端虚拟机上、替你登录各个网站的 Agent，在国内几乎走不通。所以国内的个人 Agent 走了另外几条路。
+國內的互聯網封閉得多。很多服務只在自家 App 裡提供完整功能，登錄綁手機驗證碼，敏感操作要人臉識別，各家之間很少開放接口。一個跑在雲端虛擬機上、替你登錄各個網站的 Agent，在國內幾乎走不通。所以國內的個人 Agent 走了另外幾條路。
 
-第一条是平台自己做，在自家生态里办事。阿里的千问 1 月 [接入了淘宝、支付宝、飞猪、高德](https://finance.sina.com.cn/jjxw/2026-01-15/doc-inhhiyxz3472379.shtml)，可以在对话里点外卖、订机票、用支付宝付款，第一次使用时授权绑定各个 App 的账号。它调用的是自家业务的接口，不是去模拟点屏幕。10 月又开始小范围内测「千问 Go!」，往个人 Agent 的方向再走一步。这是国内目前走得最远的，但走得远的前提是这些服务都是阿里自己的。
+第一條是平臺自己做，在自家生態裡辦事。阿里的千問 1 月 [接入了淘寶、支付寶、飛豬、高德](https://finance.sina.com.cn/jjxw/2026-01-15/doc-inhhiyxz3472379.shtml)，可以在對話裡點外賣、訂機票、用支付寶付款，第一次使用時授權綁定各個 App 的賬號。它調用的是自家業務的接口，不是去模擬點屏幕。10 月又開始小範圍內測「千問 Go!」，往個人 Agent 的方向再走一步。這是國內目前走得最遠的，但走得遠的前提是這些服務都是阿里自己的。
 
-第二条是装在手机里，以系统权限替你操作各个 App。去年 12 月的豆包手机助手是代表。技术上能做到，结果上线几天就碰了壁：微信提示登录环境异常、强制下线账号，淘宝触发风控，[新京报实测的 23 款 App 里有 8 款用不了](https://m.bjnews.com.cn/detail/1765335074129085.html)。今年字节一直在和荣耀、vivo 等手机厂商谈合作，但截至我查到的报道，还没有正式落地。卡住它的不是模型能力，而是平台不放行。
+第二條是裝在手機裡，以系統權限替你操作各個 App。去年 12 月的豆包手機助手是代表。技術上能做到，結果上線幾天就碰了壁：微信提示登錄環境異常、強制下線賬號，淘寶觸發風控，[新京報實測的 23 款 App 裡有 8 款用不了](https://m.bjnews.com.cn/detail/1765335074129085.html)。今年字節一直在和榮耀、vivo 等手機廠商談合作，但截至我查到的報道，還沒有正式落地。卡住它的不是模型能力，而是平臺不放行。
 
-第三条是把本地的 Agent 接进聊天软件。腾讯 3 月开始内测 QClaw，Agent 跑在你自己的电脑上，你在微信里发消息遥控它；微信同月还出了 [ClawBot 插件](https://www.ithome.com/0/931/431.htm)，在聊天界面里直接调用 OpenClaw。电脑放在本地，入口放在微信，绕开了「云端替你登录」这个难题。
+第三條是把本地的 Agent 接進聊天軟件。騰訊 3 月開始內測 QClaw，Agent 跑在你自己的電腦上，你在微信裡發消息遙控它；微信同月還出了 [ClawBot 插件](https://www.ithome.com/0/931/431.htm)，在聊天界面裡直接調用 OpenClaw。電腦放在本地，入口放在微信，繞開了「雲端替你登錄」這個難題。
 
-监管也走在了前面。5 月，网信办、发改委、工信部联合印发 [《智能体规范应用与创新发展实施意见》](https://sf.sz.gov.cn/ztzl/hg/yjxx/zdhy/xxcs/content/post_12860204.html)，要求把决策分成三类：只能由用户本人决定的、需要用户授权的、智能体可以自主决定的。这和 Dots 的授权规则说的是同一件事，美国靠产品设计，中国靠监管先划线。
+監管也走在了前面。5 月，網信辦、發改委、工信部聯合印發 [《智能體規範應用與創新發展實施意見》](https://sf.sz.gov.cn/ztzl/hg/yjxx/zdhy/xxcs/content/post_12860204.html)，要求把決策分成三類：只能由用戶本人決定的、需要用戶授權的、智能體可以自主決定的。這和 Dots 的授權規則說的是同一件事，美國靠產品設計，中國靠監管先劃線。
 
-所以中国的阶段是：用户规模很大，豆包、千问这类 AI 应用的月活已经以亿计，但能真正替你跨平台办事的个人 Agent 还没有。进展最快的在单一生态内部，跨生态的那条路被平台挡着。
+所以中國的階段是：用戶規模很大，豆包、千問這類 AI 應用的月活已經以億計，但能真正替你跨平臺辦事的個人 Agent 還沒有。進展最快的在單一生態內部，跨生態的那條路被平臺擋著。
 
-## 两边差在哪
+## 兩邊差在哪
 
-| | 美国 | 中国 |
+| | 美國 | 中國 |
 | --- | --- | --- |
-| 代表产品 | Muse、Dots、Gemini Spark、Grok Bot；Apple 新 Siri | 千问（阿里生态）、豆包手机助手、QClaw + 微信 |
-| 电脑放在哪 | 主流是云端虚拟机，Apple 走本地 | 平台接口、手机系统、自己的电脑，很少放云端 |
-| 怎么跨平台 | 开放接口、OAuth、插件，加云端浏览器 | 主要在自家生态内；跨平台的尝试被风控拦下 |
-| 授权怎么定 | 产品里的授权规则，用户自定义 | 监管划定三类决策，平台自己的授权绑定 |
-| 所处阶段 | 已发布，测试和付费早期 | 生态内可用，个人 Agent 在内测 |
+| 代表產品 | Muse、Dots、Gemini Spark、Grok Bot；Apple 新 Siri | 千問（阿里生態）、豆包手機助手、QClaw + 微信 |
+| 電腦放在哪 | 主流是雲端虛擬機，Apple 走本地 | 平臺接口、手機系統、自己的電腦，很少放雲端 |
+| 怎麼跨平臺 | 開放接口、OAuth、插件，加雲端瀏覽器 | 主要在自家生態內；跨平臺的嘗試被風控攔下 |
+| 授權怎麼定 | 產品裡的授權規則，用戶自定義 | 監管劃定三類決策，平臺自己的授權綁定 |
+| 所處階段 | 已發佈，測試和付費早期 | 生態內可用，個人 Agent 在內測 |
 
-我原来的判断是「国内还没有成熟的个人 Agent」，查完资料，这个判断大体成立，但要补一句：美国其实也还没到成熟，只是早了一个阶段，产品都发了，路线也收敛了。国内的差距不在模型，在生态：身份绑在手机和人脸上，服务锁在各家 App 里。所以国内的个人 Agent 更可能长在手机系统和超级 App 里，而不是一台云端虚拟机上。
+我原來的判斷是「國內還沒有成熟的個人 Agent」，查完資料，這個判斷大體成立，但要補一句：美國其實也還沒到成熟，只是早了一個階段，產品都發了，路線也收斂了。國內的差距不在模型，在生態：身份綁在手機和人臉上，服務鎖在各家 App 裡。所以國內的個人 Agent 更可能長在手機系統和超級 App 裡，而不是一臺雲端虛擬機上。
 
-## 形态二：系统内部的一群 Agent
+## 形態二：系統內部的一群 Agent
 
-系统内部的多 Agent，开发者现在最容易看到的例子在编程工具里。Claude Code 的 `/batch` 会把一个大改动拆给 5 到 30 个子代理，每个在独立的 worktree 里改，最后汇总；agent teams 让一个主会话带着几个成员分工，有共享的任务列表。这些 Agent 都属于同一个系统，归一个调度者管。
+系統內部的多 Agent，開發者現在最容易看到的例子在編程工具裡。Claude Code 的 `/batch` 會把一個大改動拆給 5 到 30 個子代理，每個在獨立的 worktree 裡改，最後彙總；agent teams 讓一個主會話帶著幾個成員分工，有共享的任務列表。這些 Agent 都屬於同一個系統，歸一個調度者管。
 
-把视野放大，企业系统也在这样做。审批、客服、运维流程里，一个 Agent 不够，就拆成几个各管一段。跨系统的时候，问题就变了：我的 Agent 要和另一家公司的 Agent 打交道，谁也不归谁管。
+把視野放大，企業系統也在這樣做。審批、客服、運維流程裡，一個 Agent 不夠，就拆成幾個各管一段。跨系統的時候，問題就變了：我的 Agent 要和另一家公司的 Agent 打交道，誰也不歸誰管。
 
-## 不管怎么部署，都要互相联系
+## 不管怎麼部署，都要互相聯繫
 
-Agent 之间的联系，我会分成三类。
+Agent 之間的聯繫，我會分成三類。
 
-**Agent 和工具。** Agent 要调数据库、调接口、读网页。这一层基本统一到了 MCP 上，工具方接一次，各家 Agent 都能用。
+**Agent 和工具。** Agent 要調數據庫、調接口、讀網頁。這一層基本統一到了 MCP 上，工具方接一次，各家 Agent 都能用。
 
-**Agent 和 Agent。** 两个 Agent 之间传递任务、交换结果。同一个系统里，调度者派活、收结果就够了。跨系统时需要一个公共的协议，Google 发起的 [A2A](https://www.linuxfoundation.org/press/a2a-protocol-surpasses-150-organizations-lands-in-major-cloud-platforms-and-sees-enterprise-production-use-in-first-year) 是目前最主要的一个：每个 Agent 公开一张描述自己能做什么的卡片，别的 Agent 据此找到它、给它派任务。
+**Agent 和 Agent。** 兩個 Agent 之間傳遞任務、交換結果。同一個系統裡，調度者派活、收結果就夠了。跨系統時需要一個公共的協議，Google 發起的 [A2A](https://www.linuxfoundation.org/press/a2a-protocol-surpasses-150-organizations-lands-in-major-cloud-platforms-and-sees-enterprise-production-use-in-first-year) 是目前最主要的一個：每個 Agent 公開一張描述自己能做什麼的卡片，別的 Agent 據此找到它、給它派任務。
 
-**Agent 和人。** 关键操作停下来等人确认，这条线不管 Agent 多少都不会消失。
+**Agent 和人。** 關鍵操作停下來等人確認，這條線不管 Agent 多少都不會消失。
 
-值得注意的是，这些标准正在往一处收拢。Linux 基金会去年 12 月成立了 [Agentic AI Foundation](https://github.com/aaif)，首批项目是 MCP、AGENTS.md 和 goose；A2A 今年 8 月也并了进来。工具怎么接、规矩怎么写、Agent 之间怎么说话，开始有了共同的底座。
+值得注意的是，這些標準正在往一處收攏。Linux 基金會去年 12 月成立了 [Agentic AI Foundation](https://github.com/aaif)，首批項目是 MCP、AGENTS.md 和 goose；A2A 今年 8 月也並了進來。工具怎麼接、規矩怎麼寫、Agent 之間怎麼說話，開始有了共同的底座。
 
-至于中心化还是去中心化，我觉得两种会长期并存。同一个系统内部，中心调度最省事，分工清楚，出了问题知道找谁。跨组织的时候没有天然的中心，只能靠协议点对点联系。就像今天的服务架构，公司内部有自己的服务治理，公司之间靠 HTTP 接口。
+至於中心化還是去中心化，我覺得兩種會長期並存。同一個系統內部，中心調度最省事，分工清楚，出了問題知道找誰。跨組織的時候沒有天然的中心，只能靠協議點對點聯繫。就像今天的服務架構，公司內部有自己的服務治理，公司之間靠 HTTP 接口。
 
-## 联系上之后，难的是信任
+## 聯繫上之後，難的是信任
 
-能联系上只是第一步。真正难的问题是：另一个 Agent 发来的话，我该信几分？
+能聯繫上只是第一步。真正難的問題是：另一個 Agent 發來的話，我該信幾分？
 
-Claude Code 的跨会话消息给了一个很小但很清楚的答案。我在一台电脑上开几个会话，它们可以互相发消息，比如一个会话做完数据库迁移，通知另一个可以继续了。但文档规定，另一个会话发来的消息永远不算用户本人的同意：它不能替你批准权限请求，不能让接收方改配置或 `CLAUDE.md`，里面写的命令也不会被执行。接收方要做的事如果需要权限，弹出来的还是给你的确认框。
+Claude Code 的跨會話消息給了一個很小但很清楚的答案。我在一臺電腦上開幾個會話，它們可以互相發消息，比如一個會話做完數據庫遷移，通知另一個可以繼續了。但文檔規定，另一個會話發來的消息永遠不算用戶本人的同意：它不能替你批准權限請求，不能讓接收方改配置或 `CLAUDE.md`，裡面寫的命令也不會被執行。接收方要做的事如果需要權限，彈出來的還是給你的確認框。
 
-这条规矩放大到成千上万个 Agent 也成立：Agent 之间传的是信息，不是授权。我的 Agent 可以把对方 Agent 说的话当作参考，但不能因为对方说了，就替我付款、删数据、改设置。授权只能来自人，或者来自人事先明确划定的范围。
+這條規矩放大到成千上萬個 Agent 也成立：Agent 之間傳的是信息，不是授權。我的 Agent 可以把對方 Agent 說的話當作參考，但不能因為對方說了，就替我付款、刪數據、改設置。授權只能來自人，或者來自人事先明確劃定的範圍。
 
-身份也是同一个问题的另一面。一个 Agent 找上门来，它代表谁？是用户本人派来的，还是谁伪装的？个人助手要拿到「代表我」的凭证，系统要能验证这份凭证。美国有 OAuth 这类现成的授权方式可以借用，国内恰恰卡在这一步：身份绑在手机和人脸上，还没有一个能交给 Agent、又能随时撤销的授权方式。
+身份也是同一個問題的另一面。一個 Agent 找上門來，它代表誰？是用戶本人派來的，還是誰偽裝的？個人助手要拿到「代表我」的憑證，系統要能驗證這份憑證。美國有 OAuth 這類現成的授權方式可以借用，國內恰恰卡在這一步：身份綁在手機和人臉上，還沒有一個能交給 Agent、又能隨時撤銷的授權方式。
 
-## 对开发者意味着什么
+## 對開發者意味著什麼
 
-Agent 从一个变成一群，开发者要多想几件事。
+Agent 從一個變成一群，開發者要多想幾件事。
 
-自己的产品，要想清楚 Agent 来访时怎么办。是给它一个正式的入口（API、MCP 服务、A2A 的能力卡片），还是像今天很多 App 那样，检测到自动化操作就拦下来。拦是最省事的，但当用户越来越多地通过自己的助手来办事，一直拦下去，也就把这部分用户挡在了门外。
+自己的產品，要想清楚 Agent 來訪時怎麼辦。是給它一個正式的入口（API、MCP 服務、A2A 的能力卡片），還是像今天很多 App 那樣，檢測到自動化操作就攔下來。攔是最省事的，但當用戶越來越多地通過自己的助手來辦事，一直攔下去，也就把這部分用戶擋在了門外。
 
-给 Agent 的入口，授权要能细分、能撤销。哪些操作 Agent 可以直接做，哪些必须本人确认，要在设计时就定下来，而不是出了事再补。
+給 Agent 的入口，授權要能細分、能撤銷。哪些操作 Agent 可以直接做，哪些必須本人確認，要在設計時就定下來，而不是出了事再補。
 
-在自己的系统里用多个 Agent 时，先选中心调度。等到真的需要跨团队、跨系统协作，再上协议。
+在自己的系統裡用多個 Agent 時，先選中心調度。等到真的需要跨團隊、跨系統協作，再上協議。
 
-我自己还停在第一个阶段：一个 Agent 管博客，写代码时开两三个会话。多 Agent 在编程里怎么落地，我在 [从一个 Agent 到一组 Agent](/blog/ai-tools/multi-agent-development/) 里写了现在的做法。更大规模的部分，这篇只是一个方向上的判断，等真的用上了再回来修订。
+我自己還停在第一個階段：一個 Agent 管博客，寫代碼時開兩三個會話。多 Agent 在編程裡怎麼落地，我在 [從一個 Agent 到一組 Agent](/blog/ai-tools/multi-agent-development/) 裡寫了現在的做法。更大規模的部分，這篇只是一個方向上的判斷，等真的用上了再回來修訂。
 
-## 参考资料
+## 參考資料
 
 - [Introducing Muse（Meta）](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/)
 - [Muse (AI agent)（Wikipedia）](https://en.wikipedia.org/wiki/Muse_(AI_agent))
@@ -128,14 +128,14 @@ Agent 从一个变成一群，开发者要多想几件事。
 - [Google introduces Gemini Spark（TechCrunch）](https://techcrunch.com/2026/05/19/google-introduces-gemini-spark-a-24-7-agentic-assistant-with-gmail-integration/)
 - [OpenAI launches dots（TNW）](https://thenextweb.com/news/openai-dots-always-on-ai-agents-cloud-computers-devday)
 - [Apple introduces Siri AI（Apple）](https://www.apple.com/newsroom/2026/06/apple-introduces-siri-ai-a-profoundly-more-capable-and-personal-assistant/)
-- [千问 App 全面接入淘宝、支付宝、飞猪等阿里生态业务（新浪财经）](https://finance.sina.com.cn/jjxw/2026-01-15/doc-inhhiyxz3472379.shtml)
-- [腾讯发布微信 ClawBot 插件（IT 之家）](https://www.ithome.com/0/931/431.htm)
-- [不甘心的豆包盯上荣耀（21 经济网）](https://www.21jingji.com/article/20260414/herald/ae00b40b7b15d73261cf3bb7cea6c70b.html)
-- [三部门印发《智能体规范应用与创新发展实施意见》（深圳市司法局转载）](https://sf.sz.gov.cn/ztzl/hg/yjxx/zdhy/xxcs/content/post_12860204.html)
-- [23款App8款「使不动」：「五大派」围剿豆包手机，实测来了（新京报）](https://m.bjnews.com.cn/detail/1765335074129085.html)
-- [豆包手机助手被微信「限制操作」（21 经济网）](https://www.21jingji.com/article/20251203/herald/c5bd5b6275684669e493723dc4c54e94.html)
+- [千問 App 全面接入淘寶、支付寶、飛豬等阿里生態業務（新浪財經）](https://finance.sina.com.cn/jjxw/2026-01-15/doc-inhhiyxz3472379.shtml)
+- [騰訊發佈微信 ClawBot 插件（IT 之家）](https://www.ithome.com/0/931/431.htm)
+- [不甘心的豆包盯上榮耀（21 經濟網）](https://www.21jingji.com/article/20260414/herald/ae00b40b7b15d73261cf3bb7cea6c70b.html)
+- [三部門印發《智能體規範應用與創新發展實施意見》（深圳市司法局轉載）](https://sf.sz.gov.cn/ztzl/hg/yjxx/zdhy/xxcs/content/post_12860204.html)
+- [23款App8款「使不動」：「五大派」圍剿豆包手機，實測來了（新京報）](https://m.bjnews.com.cn/detail/1765335074129085.html)
+- [豆包手機助手被微信「限制操作」（21 經濟網）](https://www.21jingji.com/article/20251203/herald/c5bd5b6275684669e493723dc4c54e94.html)
 - [Linux Foundation 成立 Agentic AI Foundation（PR Newswire）](https://www.prnewswire.com/news-releases/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation-aaif-anchored-by-new-project-contributions-including-model-context-protocol-mcp-goose-and-agentsmd-302636897.html)
 - [A2A Protocol Surpasses 150 Organizations（Linux Foundation）](https://www.linuxfoundation.org/press/a2a-protocol-surpasses-150-organizations-lands-in-major-cloud-platforms-and-sees-enterprise-production-use-in-first-year)
 - [Agentic AI Foundation（GitHub）](https://github.com/aaif)
-- [Claude Code：跨会话消息](https://code.claude.com/docs/en/cross-session-messaging)
-- [Claude Code：并行运行 Agent 的几种方式](https://code.claude.com/docs/en/agents)
+- [Claude Code：跨會話消息](https://code.claude.com/docs/en/cross-session-messaging)
+- [Claude Code：並行運行 Agent 的幾種方式](https://code.claude.com/docs/en/agents)

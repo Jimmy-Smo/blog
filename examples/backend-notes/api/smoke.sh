@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# 从示例目录执行；需要 curl、jq 和已启动的 QuoteServer / WireMock。
-# 仅操作本地专用模拟服务，切换场景会删除该服务现有映射。
+# 從示例目錄執行；需要 curl、jq 和已啟動的 QuoteServer / WireMock。
+# 僅操作本地專用模擬服務，切換場景會刪除該服務現有映射。
 cd "$(dirname "$0")/.."
 result_dir=$(mktemp -d)
 trap 'rm -rf "$result_dir"' EXIT
@@ -20,7 +20,7 @@ for scenario in success timeout error; do
     -H 'Content-Type: application/json' \
     --data-binary "@api/$scenario.json" > /dev/null
   request_id="smoke-$scenario"
-  # 故障场景预期非 2xx，因此在这里显式检查状态和响应，不使用 --fail。
+  # 故障場景預期非 2xx，因此在這裡顯式檢查狀態和響應，不使用 --fail。
   actual_status=$(curl -sS --max-time 5 \
     -D "$result_dir/headers" -o "$result_dir/body" -w '%{http_code}' \
     -H "X-Request-Id: $request_id" http://127.0.0.1:8080/quote)

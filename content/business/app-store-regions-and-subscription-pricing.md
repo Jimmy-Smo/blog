@@ -1,6 +1,6 @@
 ---
-title: 找不到的 ChatGPT 订阅，多出来的酒店账单
-description: 用一部 iPhone 查续费、算 Apple One 差价，再去日本住一晚酒店。拿着收据和银行账单，看看钱到底是怎么扣的。
+title: 找不到的 ChatGPT 訂閱，多出來的酒店賬單
+description: 用一部 iPhone 查續費、算 Apple One 差價，再去日本住一晚酒店。拿著收據和銀行賬單，看看錢到底是怎麼扣的。
 date: 2026-12-22T16:24:33+08:00
 updated: 2026-12-22T21:57:08+08:00
 topic: business
@@ -11,182 +11,182 @@ status: versioned
 draft: false
 ---
 
-银行卡每月都扣 ChatGPT 会员费。打开 iPhone 的「订阅」，从头翻到尾，偏偏没有 ChatGPT。
+銀行卡每月都扣 ChatGPT 會員費。打開 iPhone 的「訂閱」，從頭翻到尾，偏偏沒有 ChatGPT。
 
-「我明明就是用这部手机订的啊。」
+「我明明就是用這部手機訂的啊。」
 
-确实有可能。回想一下，当时你是在 ChatGPT 里点了升级，还是用 Safari 打开了官网？同一部手机，前后两次购买，账单可能分在两家公司。
+確實有可能。回想一下，當時你是在 ChatGPT 裡點了升級，還是用 Safari 打開了官網？同一部手機，前後兩次購買，賬單可能分在兩家公司。
 
-记不清也没关系。**搜一下邮箱里最近那张收据，看是谁开的。**
+記不清也沒關係。**搜一下郵箱裡最近那張收據，看是誰開的。**
 
-![两只小狗核对收据和手机上的会员标记，日历上圈出了续费日](https://img.jimmy42x.com/images/2026/12/business/app-store-regions-and-subscription-pricing/subscription-receipt.3cf4ebac.webp)
+![兩隻小狗核對收據和手機上的會員標記，日曆上圈出了續費日](https://img.jimmy42x.com/images/2026/12/business/app-store-regions-and-subscription-pricing/subscription-receipt.3cf4ebac.webp)
 
-## 找不到订阅，去哪儿关续费？
+## 找不到訂閱，去哪兒關續費？
 
-| 收据来自谁 | 在哪里管理 ChatGPT 个人订阅 |
+| 收據來自誰 | 在哪裡管理 ChatGPT 個人訂閱 |
 | --- | --- |
-| Apple | 用购买时的 Apple 账号打开 iPhone 的[「设置 → 你的名字 → 订阅」](https://support.apple.com/zh-cn/118428) |
-| OpenAI | 用订阅时的账号登录 ChatGPT 网页版，打开[「设置 → 账单」](https://help.openai.com/en/articles/7232927-canceling-your-chatgpt-subscription) |
-| Google Play | 切到付款时的 Google 账号，查看[订阅列表](https://support.google.com/googleplay/answer/7018481?hl=zh-Hans) |
+| Apple | 用購買時的 Apple 賬號打開 iPhone 的[「設置 → 你的名字 → 訂閱」](https://support.apple.com/zh-cn/118428) |
+| OpenAI | 用訂閱時的賬號登錄 ChatGPT 網頁版，打開[「設置 → 賬單」](https://help.openai.com/en/articles/7232927-canceling-your-chatgpt-subscription) |
+| Google Play | 切到付款時的 Google 賬號，查看[訂閱列表](https://support.google.com/googleplay/answer/7018481?hl=zh-Hans) |
 
-如果你想把昨天扣的钱要回来，还得单独申请退款。按 OpenAI 的说明，苹果内购找苹果。官网或 Google Play 的订单，可以登录购买时的账号，去 OpenAI 帮助中心申请。
+如果你想把昨天扣的錢要回來，還得單獨申請退款。按 OpenAI 的說明，蘋果內購找蘋果。官網或 Google Play 的訂單，可以登錄購買時的賬號，去 OpenAI 幫助中心申請。
 
-删掉 App 不会取消订阅。换张银行卡也未必管用。比如旧卡到期后，参加 [Visa 卡片信息更新服务](https://www.visa.com/en-us/products/visa-account-updater)的商家可能收到新卡资料，照常续费。
+刪掉 App 不會取消訂閱。換張銀行卡也未必管用。比如舊卡到期後，參加 [Visa 卡片信息更新服務](https://www.visa.com/en-us/products/visa-account-updater)的商家可能收到新卡資料，照常續費。
 
-### 苹果明明显示「有效」，怎么还是免费版？
+### 蘋果明明顯示「有效」，怎麼還是免費版？
 
-比如你平时用私人邮箱登录 ChatGPT，买会员那天却刚好在用工作邮箱。**苹果把订单记在 Apple 账号上，OpenAI 把会员开给购买时登录的 ChatGPT 账号。** 两个邮箱可以不同。先核对这两个账号，再到 ChatGPT 的设置里点「恢复购买」。
+比如你平時用私人郵箱登錄 ChatGPT，買會員那天卻剛好在用工作郵箱。**蘋果把訂單記在 Apple 賬號上，OpenAI 把會員開給購買時登錄的 ChatGPT 賬號。** 兩個郵箱可以不同。先核對這兩個賬號，再到 ChatGPT 的設置裡點「恢復購買」。
 
-### 两笔钱只差一美分，会不会是重复扣款？
+### 兩筆錢只差一美分，會不會是重複扣款？
 
-有可能。2026 年 12 月 22 日查价时，OpenAI 帮助中心列出的 ChatGPT Plus 网页版月费是 20 美元。美国 App Store 的 Plus 内购标价是 19.99 美元，日本商店列的是 3,000 日元。实际扣多少，还得看结账币种、税费和你选的方案。
+有可能。2026 年 12 月 22 日查價時，OpenAI 幫助中心列出的 ChatGPT Plus 網頁版月費是 20 美元。美國 App Store 的 Plus 內購標價是 19.99 美元，日本商店列的是 3,000 日元。實際扣多少，還得看結賬幣種、稅費和你選的方案。
 
-如果账单里同时出现 20 美元和 19.99 美元，先去官网和苹果各查一次。只有对过两张收据上的账号和计费周期，才知道是不是为同一个月买了两次。
+如果賬單裡同時出現 20 美元和 19.99 美元，先去官網和蘋果各查一次。只有對過兩張收據上的賬號和計費週期，才知道是不是為同一個月買了兩次。
 
-苹果续费失败时，尤其容易多花一笔钱。你看到会员失效，转去官网买了一份。过了两天，苹果重试扣款成功。现在两个平台各有一份有效订阅。想换渠道，先在原平台取消续费，确认这一期已到期再订。
+蘋果續費失敗時，尤其容易多花一筆錢。你看到會員失效，轉去官網買了一份。過了兩天，蘋果重試扣款成功。現在兩個平臺各有一份有效訂閱。想換渠道，先在原平臺取消續費，確認這一期已到期再訂。
 
-还有一种账单容易认错。开了 ChatGPT Plus，自己写程序调用 OpenAI API，后者仍然单独计费。
+還有一種賬單容易認錯。開了 ChatGPT Plus，自己寫程序調用 OpenAI API，後者仍然單獨計費。
 
-## 为什么苹果能管杂志续订，却管不了官网买的会员？
+## 為什麼蘋果能管雜誌續訂，卻管不了官網買的會員？
 
-2011 年，苹果在 App Store 推出订阅服务。当年新闻稿里举的例子是杂志、报纸、视频和音乐。出版商可以让读者在 App 里订，也可以让官网的老订户登录后接着读。
+2011 年，蘋果在 App Store 推出訂閱服務。當年新聞稿裡舉的例子是雜誌、報紙、視頻和音樂。出版商可以讓讀者在 App 裡訂，也可以讓官網的老訂戶登錄後接著讀。
 
-十几年过去，杂志换成了聊天机器人。你打开 App 都能用，背后却可能有两本账。这个区别连礼品卡能不能用都决定了。
+十幾年過去，雜誌換成了聊天機器人。你打開 App 都能用，背後卻可能有兩本賬。這個區別連禮品卡能不能用都決定了。
 
-苹果礼品卡兑换后，余额可以支付符合条件的苹果内购，有时还得登记其他付款方式。你在 Safari 里打开软件官网，商家读不到这笔余额。美区礼品卡也不能充进日区账号。
+蘋果禮品卡兌換後，餘額可以支付符合條件的蘋果內購，有時還得登記其他付款方式。你在 Safari 裡打開軟件官網，商家讀不到這筆餘額。美區禮品卡也不能充進日區賬號。
 
-### 两个人坐在一起，为什么看到的商店不一样？
+### 兩個人坐在一起，為什麼看到的商店不一樣？
 
-朋友发来一款日本公交 App。你们连着同一个 Wi-Fi，他能下载，你点进去却看到「你所在的国家或地区尚不提供此 App」。
+朋友發來一款日本公交 App。你們連著同一個 Wi-Fi，他能下載，你點進去卻看到「你所在的國家或地區尚不提供此 App」。
 
-看看「设置 → 你的名字 → 媒体与购买项目」。这里登录的 Apple 账号决定你逛哪个区的 App Store。它可以和管照片、通讯录、备份的 iCloud 账号不同。把手机语言改成日语，商店还在原来的区。
+看看「設置 → 你的名字 → 媒體與購買項目」。這裡登錄的 Apple 賬號決定你逛哪個區的 App Store。它可以和管照片、通訊錄、備份的 iCloud 賬號不同。把手機語言改成日語，商店還在原來的區。
 
-开发者可以选在哪些地区上架。装好以后，视频能不能播放、软件能不能用，还要看版权和服务范围。以 ChatGPT 官网为例，你所在的地区和银行卡的发行地区都要在支持范围内。至于商家怎么知道卡从哪儿发出来的，线索就在[卡号开头的几位数字](/blog/business/us-banking-ach-and-bin/)里。
+開發者可以選在哪些地區上架。裝好以後，視頻能不能播放、軟件能不能用，還要看版權和服務範圍。以 ChatGPT 官網為例，你所在的地區和銀行卡的發行地區都要在支持範圍內。至於商家怎麼知道卡從哪兒發出來的，線索就在[卡號開頭的幾位數字](/blog/business/us-banking-ach-and-bin/)裡。
 
-搬家转区前，先查账户余额、订阅和「家人共享」。苹果可能要求先用完余额，取消相关订阅并等到期，再提供新地区可用的付款方式。Google Play 的旧区余额也不能带去新区，旧订阅还可能继续扣款。
+搬家轉區前，先查賬戶餘額、訂閱和「家人共享」。蘋果可能要求先用完餘額，取消相關訂閱並等到期，再提供新地區可用的付款方式。Google Play 的舊區餘額也不能帶去新區，舊訂閱還可能繼續扣款。
 
-## 同样只听歌、存照片，为什么一个人该买 Apple One，另一个人该单订？
+## 同樣只聽歌、存照片，為什麼一個人該買 Apple One，另一個人該單訂？
 
-假设你和一位朋友分别住在美国和日本。你们每月都付两笔钱，一笔听 Apple Music，一笔买 50 GB 的 iCloud+ 存照片。你不玩游戏，也没打算追剧。Apple One 个人版把这两样和 Apple TV、Apple Arcade 打包卖，值不值得换？
+假設你和一位朋友分別住在美國和日本。你們每月都付兩筆錢，一筆聽 Apple Music，一筆買 50 GB 的 iCloud+ 存照片。你不玩遊戲，也沒打算追劇。Apple One 個人版把這兩樣和 Apple TV、Apple Arcade 打包賣，值不值得換？
 
-先别查汇率。把两个人各自的旧账单拿出来，看看换套餐以后，每个月多付还是少付。
+先別查匯率。把兩個人各自的舊賬單拿出來，看看換套餐以後，每個月多付還是少付。
 
-| 每月官网标价 | 美国 | 日本 |
+| 每月官網標價 | 美國 | 日本 |
 | --- | ---: | ---: |
-| Apple Music 个人版 | 11.99 美元 | 1,180 日元 |
+| Apple Music 個人版 | 11.99 美元 | 1,180 日元 |
 | iCloud+ 50 GB | 0.99 美元 | 180 日元 |
-| 两项单订合计 | 12.98 美元 | 1,360 日元 |
-| Apple One 个人版 | 21.95 美元 | 1,350 日元 |
-| 换套餐后 | 多付 8.97 美元 | 少付 10 日元 |
+| 兩項單訂合計 | 12.98 美元 | 1,360 日元 |
+| Apple One 個人版 | 21.95 美元 | 1,350 日元 |
+| 換套餐後 | 多付 8.97 美元 | 少付 10 日元 |
 
-按 2026 年 12 月 22 日两地官网标价计算，假设套餐完全替代原有两项服务，未计试用、折扣和结账时另收的税费。中国大陆有 Apple Music，苹果的服务清单暂未列出 Apple One。
+按 2026 年 12 月 22 日兩地官網標價計算，假設套餐完全替代原有兩項服務，未計試用、折扣和結賬時另收的稅費。中國大陸有 Apple Music，蘋果的服務清單暫未列出 Apple One。
 
-日本这位读者就算一集剧都不看，也能省下 10 日元。美国那位得想想，自己每个月愿不愿意花 8.97 美元看剧、玩游戏。
+日本這位讀者就算一集劇都不看，也能省下 10 日元。美國那位得想想，自己每個月願不願意花 8.97 美元看劇、玩遊戲。
 
-再改一个条件。日本这位读者的照片很少，免费空间就够。那原来的账单只剩 1,180 日元，换套餐反而多花 170 日元。**只删掉一行账单，答案就变了。**
+再改一個條件。日本這位讀者的照片很少，免費空間就夠。那原來的賬單只剩 1,180 日元，換套餐反而多花 170 日元。**只刪掉一行賬單，答案就變了。**
 
-年付也可以这样算。月付 30 元，年付 240 元，用满 8 个月打平，第 9 个月才开始省钱。要是只为做一个两个月的项目，月付一共 60 元。
+年付也可以這樣算。月付 30 元，年付 240 元，用滿 8 個月打平，第 9 個月才開始省錢。要是只為做一個兩個月的項目，月付一共 60 元。
 
-### 多卖一份会员，怎么反倒少收了钱？
+### 多賣一份會員，怎麼反倒少收了錢？
 
-先做一道跟汇率无关的算术题。假设小白在甲区，每月最多愿意付 30 元。小金在乙区，超过 10 元就不买。两人买到的服务一样，都只能在本区购买，会员也不能转卖。
+先做一道跟匯率無關的算術題。假設小白在甲區，每月最多願意付 30 元。小金在乙區，超過 10 元就不買。兩人買到的服務一樣，都只能在本區購買，會員也不能轉賣。
 
-| 商家怎么定价 | 谁会买 | 每月收入 |
+| 商家怎麼定價 | 誰會買 | 每月收入 |
 | --- | --- | ---: |
-| 两地都卖 30 元 | 小白 | 30 元 |
-| 两地都卖 10 元 | 小白和小金 | 20 元 |
-| 甲区 30 元，乙区 10 元 | 小白和小金 | 40 元 |
+| 兩地都賣 30 元 | 小白 | 30 元 |
+| 兩地都賣 10 元 | 小白和小金 | 20 元 |
+| 甲區 30 元，乙區 10 元 | 小白和小金 | 40 元 |
 
-统一降价以后，小金带来了 10 元，小白却少付了 20 元。商家想两笔都赚，就有理由在两地挂出不同的价签。
+統一降價以後，小金帶來了 10 元，小白卻少付了 20 元。商家想兩筆都賺，就有理由在兩地掛出不同的價籤。
 
-为什么特意说不能转卖？要是小金花 10 元买一张会员卡，转手 15 元卖给小白，两人都乐意，甲区的 30 元就很难维持了。
+為什麼特意說不能轉賣？要是小金花 10 元買一張會員卡，轉手 15 元賣給小白，兩人都樂意，甲區的 30 元就很難維持了。
 
-经济学把这类按支付意愿区别定价、又无法用成本差异解释的做法叫**价格歧视**。课本里分三种。一级是摸清每个人的底价，分别收他最多愿意付的钱。二级是摆出不同用量或期限的套餐，让顾客自己选。三级是按群体分价，比如学生票，或刚才的甲乙两区。
+經濟學把這類按支付意願區別定價、又無法用成本差異解釋的做法叫**價格歧視**。課本裡分三種。一級是摸清每個人的底價，分別收他最多願意付的錢。二級是擺出不同用量或期限的套餐，讓顧客自己選。三級是按群體分價，比如學生票，或剛才的甲乙兩區。
 
-表里算的只是收入。假如多服务小金一个月要花 12 元，收他 10 元，商家还少赚了 2 元。现实中，开发者还可以按汇率、税费调整地区价格，各地也可能有不同的内容版权。仅凭 Apple One 的两张价签，判断不了苹果为什么这么定价。
+表裡算的只是收入。假如多服務小金一個月要花 12 元，收他 10 元，商家還少賺了 2 元。現實中，開發者還可以按匯率、稅費調整地區價格，各地也可能有不同的內容版權。僅憑 Apple One 的兩張價籤，判斷不了蘋果為什麼這麼定價。
 
-## 还是这部 iPhone，房费要找苹果退吗？
+## 還是這部 iPhone，房費要找蘋果退嗎？
 
-到了日本，酒店前台把刷卡机递过来。你双击侧边按钮，用 Apple Pay 刷了一张香港银行发行的 Visa 信用卡。
+到了日本，酒店前臺把刷卡機遞過來。你雙擊側邊按鈕，用 Apple Pay 刷了一張香港銀行發行的 Visa 信用卡。
 
-这次要退房费，找实际收款的酒店或订房平台。**Apple Pay 让你用手机出示那张卡，苹果没卖给你一晚客房。**
+這次要退房費，找實際收款的酒店或訂房平臺。**Apple Pay 讓你用手機出示那張卡，蘋果沒賣給你一晚客房。**
 
-房价是 10,000 日元。退房时打开银行 App，昨晚一条 13,000 日元，今天又来一条 10,000 日元。住一晚，怎么花了 23,000 日元？
+房價是 10,000 日元。退房時打開銀行 App，昨晚一條 13,000 日元，今天又來一條 10,000 日元。住一晚，怎麼花了 23,000 日元？
 
-| 时间 | 金额 | 银行显示的状态 |
+| 時間 | 金額 | 銀行顯示的狀態 |
 | --- | ---: | --- |
-| 入住时 | 13,000 日元 | 待处理 |
-| 退房时 | 10,000 日元 | 已入账 |
+| 入住時 | 13,000 日元 | 待處理 |
+| 退房時 | 10,000 日元 | 已入賬 |
 
-先看最右边那一列。这时真正记进账单的只有 10,000 日元。
+先看最右邊那一列。這時真正記進賬單的只有 10,000 日元。
 
-酒店还不知道你会不会吃早餐、动迷你吧里的饮料，先请银行留出一笔额度，叫**预授权**。信用卡会少一块可用额度，借记卡则可能少一块能花的存款。酒店还没拿到这笔钱。
+酒店還不知道你會不會吃早餐、動迷你吧裡的飲料，先請銀行留出一筆額度，叫**預授權**。信用卡會少一塊可用額度，借記卡則可能少一塊能花的存款。酒店還沒拿到這筆錢。
 
-![小狗在酒店前台刷卡退房，打开的锁表示预授权占用的额度即将释放](https://img.jimmy42x.com/images/2026/12/business/app-store-regions-and-subscription-pricing/hotel-preauthorization.14f0eada.webp)
+![小狗在酒店前臺刷卡退房，打開的鎖表示預授權佔用的額度即將釋放](https://img.jimmy42x.com/images/2026/12/business/app-store-regions-and-subscription-pricing/hotel-preauthorization.14f0eada.webp)
 
-### 那 13,000 日元什么时候退？
+### 那 13,000 日元什麼時候退？
 
-有意思的地方在于，你可能永远看不到一条「退款」。
+有意思的地方在於，你可能永遠看不到一條「退款」。
 
-酒店可以从原来的预授权里收走 10,000 日元，释放多留的 3,000 日元。也可以像上表那样另收房费，再撤销整笔预授权。两件事有先后，银行 App 就可能暂时把两笔都列出来。等预授权解除，可用额度恢复，旧记录可能直接消失。
+酒店可以從原來的預授權裡收走 10,000 日元，釋放多留的 3,000 日元。也可以像上表那樣另收房費，再撤銷整筆預授權。兩件事有先後，銀行 App 就可能暫時把兩筆都列出來。等預授權解除，可用額度恢復，舊記錄可能直接消失。
 
-刷卡机几秒钟就响了，钱为什么还要等？因为当时酒店问的是「这张卡能不能付」。替酒店收款的**收单机构**把问题交给 Visa，Visa 再转交给你的银行，也就是**发卡行**。银行同意了，叫**授权**。
+刷卡機幾秒鐘就響了，錢為什麼還要等？因為當時酒店問的是「這張卡能不能付」。替酒店收款的**收單機構**把問題交給 Visa，Visa 再轉交給你的銀行，也就是**髮卡行**。銀行同意了，叫**授權**。
 
-等酒店报上最终金额，各家核对该收、该付多少，叫**清算**。机构之间把钱划过去，叫**结算**。这也解释了为什么前台已经能打印小票，银行里还是「待处理」。
+等酒店報上最終金額，各家核對該收、該付多少，叫**清算**。機構之間把錢划過去，叫**結算**。這也解釋了為什麼前臺已經能打印小票，銀行裡還是「待處理」。
 
-如果预授权迟迟没解除，向酒店要撤销记录，找发卡行查。要是两笔都变成「已入账」，就拿退房明细请酒店核对，重复收费没解决再向发卡行提出争议。完全不认识的交易，直接通过官方渠道联系发卡行，不用等它入账。
+如果預授權遲遲沒解除，向酒店要撤銷記錄，找髮卡行查。要是兩筆都變成「已入賬」，就拿退房明細請酒店核對，重複收費沒解決再向髮卡行提出爭議。完全不認識的交易，直接通過官方渠道聯繫髮卡行，不用等它入賬。
 
-### 刷卡机让你选日元或人民币，差多少钱？
+### 刷卡機讓你選日元或人民幣，差多少錢？
 
-换张用人民币记账的卡，同一晚房费，屏幕给出两个按钮。假设选日元后，银行按每 100 日元折合 5 元人民币换算。
+換張用人民幣記賬的卡，同一晚房費，屏幕給出兩個按鈕。假設選日元後，銀行按每 100 日元折合 5 元人民幣換算。
 
-| 你按哪个按钮 | 谁负责换汇 | 折合人民币 |
+| 你按哪個按鈕 | 誰負責換匯 | 折合人民幣 |
 | --- | --- | ---: |
-| 10,000 日元 | 卡组织和发卡行按各自规则换算 | 500 元 |
-| 530 元人民币 | 商户的换汇服务商当场报价 | 530 元 |
+| 10,000 日元 | 卡組織和髮卡行按各自規則換算 | 500 元 |
+| 530 元人民幣 | 商戶的換匯服務商當場報價 | 530 元 |
 
-第二种叫**动态货币转换（DCC）**。好处是当场看懂价格，代价可能藏在汇率里。这里差了 30 元，相当于 6%。费心挑一张返现 2% 的卡，刷 500 元也只返 10 元。
+第二種叫**動態貨幣轉換（DCC）**。好處是當場看懂價格，代價可能藏在匯率裡。這裡差了 30 元，相當於 6%。費心挑一張返現 2% 的卡，刷 500 元也只返 10 元。
 
-假如选日元另收 1.5% 境外交易费，总共 507.50 元，仍比 530 元便宜。选人民币也未必能免这笔费，有的银行还看商户所在地。看不懂现场报价时，我会选当地货币。
+假如選日元另收 1.5% 境外交易費，總共 507.50 元，仍比 530 元便宜。選人民幣也未必能免這筆費，有的銀行還看商戶所在地。看不懂現場報價時，我會選當地貨幣。
 
-出发前选卡也别漏掉年费。新卡每年贵 300 元，返现只多 1 个百分点，光靠返现就得刷满 30,000 元合资格消费才能打平，还要看上限。
+出發前選卡也別漏掉年費。新卡每年貴 300 元，返現只多 1 個百分點，光靠返現就得刷滿 30,000 元合資格消費才能打平，還要看上限。
 
-### 原路退回，怎么又少了 10 元？
+### 原路退回，怎麼又少了 10 元？
 
-假设另买了一件 10,000 日元的外套，入账 500 元。后来商家全额退回 10,000 日元，银行按退款时每 100 日元折合 4.9 元换算，到账就只有 490 元。汇率往反方向走也可能多退，手续费是否退还另看条款。
+假設另買了一件 10,000 日元的外套，入賬 500 元。後來商家全額退回 10,000 日元，銀行按退款時每 100 日元折合 4.9 元換算，到賬就只有 490 元。匯率往反方向走也可能多退，手續費是否退還另看條款。
 
-店员问卡号后四位时，用哪台设备付的，就在哪台设备的「钱包」里查 Apple Pay 卡号。掏出实体卡一看，尾号可能根本对不上。
+店員問卡號後四位時，用哪臺設備付的，就在哪臺設備的「錢包」裡查 Apple Pay 卡號。掏出實體卡一看，尾號可能根本對不上。
 
-## 第一次订阅要验证，以后每个月谁替我按的确认？
+## 第一次訂閱要驗證，以後每個月誰替我按的確認？
 
-回到那笔 ChatGPT 会员费。第一次网购，银行可能发短信，或请你打开银行 App 点确认。常见的在线支付验证机制叫 **3D Secure（3DS）**，有些交易在后台就能通过验证。
+回到那筆 ChatGPT 會員費。第一次網購，銀行可能發短信，或請你打開銀行 App 點確認。常見的在線支付驗證機制叫 **3D Secure（3DS）**，有些交易在後臺就能通過驗證。
 
-验证解决的是「是不是你」。银行还要看额度和交易限制，决定「能不能付」。所以验证码输对了，付款也可能失败。
+驗證解決的是「是不是你」。銀行還要看額度和交易限制，決定「能不能付」。所以驗證碼輸對了，付款也可能失敗。
 
-订阅时你已经同意定期扣款。到了续费日，商家可以按约定发起下一笔交易，你不用每月再按一次确认。银行仍有可能拒绝，或要求重新验证。
+訂閱時你已經同意定期扣款。到了續費日，商家可以按約定發起下一筆交易，你不用每月再按一次確認。銀行仍有可能拒絕，或要求重新驗證。
 
-付款失败时，可以从出错的那一步往回查。还没填卡就提示地区不可用，先查服务范围。提交卡号后被拒，核对账单地址、邮编和境外网购权限。卡在验证页，才轮到查银行登记的手机号和 App 通知。
+付款失敗時，可以從出錯的那一步往回查。還沒填卡就提示地區不可用，先查服務範圍。提交卡號後被拒，核對賬單地址、郵編和境外網購權限。卡在驗證頁，才輪到查銀行登記的手機號和 App 通知。
 
-下次发现多了一笔会员费，先搜收据，看看有没有两个平台在扣钱。要是酒店账单多了一行，先看它有没有从「待处理」变成「已入账」。这两次查账，最有用的信息恰好都在金额旁边。
+下次發現多了一筆會員費，先搜收據，看看有沒有兩個平臺在扣錢。要是酒店賬單多了一行，先看它有沒有從「待處理」變成「已入賬」。這兩次查賬，最有用的信息恰好都在金額旁邊。
 
-## 延伸阅读
+## 延伸閱讀
 
-- [在美国，刷信用卡和还信用卡，为什么用的是两套号码？](/blog/business/us-banking-ach-and-bin/) 一笔会员费怎么从卡号走到银行账户，为什么还款页面会教你读一张旧支票？
-- [为什么有人专门准备一台手机管理海外银行账户？](/blog/business/phone-for-overseas-banking/) 旅行流量满格，银行验证码却收不到。顺着手机号，一路能追到德国邮局。
-- [一张 U 卡是怎么把稳定币变成消费的？](/blog/business/stablecoin-card-payments/) 你少了几枚稳定币，咖啡店收的却是日元。中间谁换了钱？
+- [在美國，刷信用卡和還信用卡，為什麼用的是兩套號碼？](/blog/business/us-banking-ach-and-bin/) 一筆會員費怎麼從卡號走到銀行賬戶，為什麼還款頁面會教你讀一張舊支票？
+- [為什麼有人專門準備一臺手機管理海外銀行賬戶？](/blog/business/phone-for-overseas-banking/) 旅行流量滿格，銀行驗證碼卻收不到。順著手機號，一路能追到德國郵局。
+- [一張 U 卡是怎麼把穩定幣變成消費的？](/blog/business/stablecoin-card-payments/) 你少了幾枚穩定幣，咖啡店收的卻是日元。中間誰換了錢？
 
-## 参考资料
+## 參考資料
 
-- ChatGPT Plus 的[网页标价](https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus)和 App Store 内购标价（[美国](https://apps.apple.com/us/app/chatgpt/id6448311069)、[日本](https://apps.apple.com/jp/app/chatgpt/id6448311069)）
-- 苹果 2011 年[推出 App Store 订阅服务的公告](https://www.apple.com/newsroom/2011/02/15Apple-Launches-Subscriptions-on-the-App-Store/)
-- OpenAI 帮助中心 · [ChatGPT 与 API 账单](https://help.openai.com/en/articles/9039756-managing-billing-for-chatgpt-and-the-api-platform) · [找回订阅](https://help.openai.com/en/articles/20001056-troubleshooting-chatgpt-subscription-access-and-account-changes) · [避免重复扣款](https://help.openai.com/en/articles/20001043-how-do-i-avoid-being-charged-twice-if-i-subscribe-to-chatgpt-on-ios-android-and-the-web) · [申请退款](https://help.openai.com/en/articles/7232895-how-do-i-request-a-refund-for-my-chatgpt-subscription) · [付款被拒](https://help.openai.com/en/articles/7232916-why-was-my-credit-card-declined)
-- Apple 支持 · [iCloud 与购买账号](https://support.apple.com/zh-cn/108106) · [更改地区](https://support.apple.com/zh-cn/118283) · [礼品卡的地区限制](https://support.apple.com/zh-cn/108285) · [余额的用途](https://support.apple.com/zh-cn/118245)
-- Apple 开发者文档 · [App 的销售范围](https://developer.apple.com/cn/help/app-store-connect/manage-your-apps-availability/manage-availability-for-your-app-on-the-app-store/) · [自动续期订阅定价](https://developer.apple.com/cn/help/app-store-connect/manage-subscriptions/manage-pricing-for-auto-renewable-subscriptions/)
-- Apple One · [美国官网](https://www.apple.com/apple-one/) · [日本官网](https://www.apple.com/jp/apple-one/) · [各地区的媒体服务](https://support.apple.com/zh-cn/118205)
-- Apple Music 个人版[美国](https://www.apple.com/apple-music/)和[日本](https://www.apple.com/jp/apple-music/)价格 · iCloud+ [各地价格](https://support.apple.com/zh-cn/108047)和[日本官网](https://www.apple.com/jp/icloud/)
-- Google Play · [商店地区](https://support.google.com/googleplay/answer/7431675?hl=zh-Hans) · [管理订阅](https://support.google.com/googleplay/answer/7018481?hl=zh-Hans)
-- 康奈尔大学 Sid Banerjee · [定价与市场设计课程讲义，顾客分群与价格歧视](https://sidbanerjee.orie.cornell.edu/docs/ORIE4154/files/Lecture2.pdf#page=15)
-- Visa · [刷卡交易如何完成](https://www.visa.com/en-us/personal/cards/how-do-credit-cards-work) · [稳定币关联卡](https://www.visa.com/en-us/thought-leadership/innovation/stablecoin-linked-cards-monetize-money-movement) · [动态货币转换](https://www.visa.com/en-us/personal/travel/dynamic-currency-conversion) · [境外交易费](https://www.visa.com/en-us/personal/cards/what-is-a-foreign-transaction-fee)
-- Stripe · [交易授权和结算](https://stripe.com/resources/more/credit-card-payment-authorization-and-transaction-settlement-process) · [预授权如何影响可用额度](https://stripe.com/resources/more/authorization-holds-explained)
-- Apple 支持 · [Apple Pay 退款与卡号](https://support.apple.com/zh-cn/118270) · 美国运通 · [外币退款条款示例，第 11 条](https://www.americanexpress.com/content/dam/amex/au/staticassets/corporate/forms/Card-Member-Terms-Conditions-Limited-Liability_0626.pdf)
-- EMVCo · [3D Secure 验证](https://www.emvco.com/dynamic/emv-3-d-secure-whitepaper-v2/challenge-flow/business-overview/) · [定期扣款](https://www.emvco.com/dynamic/emv-3-d-secure-whitepaper-v2/recurring-and-installment-transactions/technical-features/)
+- ChatGPT Plus 的[網頁標價](https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus)和 App Store 內購標價（[美國](https://apps.apple.com/us/app/chatgpt/id6448311069)、[日本](https://apps.apple.com/jp/app/chatgpt/id6448311069)）
+- 蘋果 2011 年[推出 App Store 訂閱服務的公告](https://www.apple.com/newsroom/2011/02/15Apple-Launches-Subscriptions-on-the-App-Store/)
+- OpenAI 幫助中心 · [ChatGPT 與 API 賬單](https://help.openai.com/en/articles/9039756-managing-billing-for-chatgpt-and-the-api-platform) · [找回訂閱](https://help.openai.com/en/articles/20001056-troubleshooting-chatgpt-subscription-access-and-account-changes) · [避免重複扣款](https://help.openai.com/en/articles/20001043-how-do-i-avoid-being-charged-twice-if-i-subscribe-to-chatgpt-on-ios-android-and-the-web) · [申請退款](https://help.openai.com/en/articles/7232895-how-do-i-request-a-refund-for-my-chatgpt-subscription) · [付款被拒](https://help.openai.com/en/articles/7232916-why-was-my-credit-card-declined)
+- Apple 支持 · [iCloud 與購買賬號](https://support.apple.com/zh-cn/108106) · [更改地區](https://support.apple.com/zh-cn/118283) · [禮品卡的地區限制](https://support.apple.com/zh-cn/108285) · [餘額的用途](https://support.apple.com/zh-cn/118245)
+- Apple 開發者文檔 · [App 的銷售範圍](https://developer.apple.com/cn/help/app-store-connect/manage-your-apps-availability/manage-availability-for-your-app-on-the-app-store/) · [自動續期訂閱定價](https://developer.apple.com/cn/help/app-store-connect/manage-subscriptions/manage-pricing-for-auto-renewable-subscriptions/)
+- Apple One · [美國官網](https://www.apple.com/apple-one/) · [日本官網](https://www.apple.com/jp/apple-one/) · [各地區的媒體服務](https://support.apple.com/zh-cn/118205)
+- Apple Music 個人版[美國](https://www.apple.com/apple-music/)和[日本](https://www.apple.com/jp/apple-music/)價格 · iCloud+ [各地價格](https://support.apple.com/zh-cn/108047)和[日本官網](https://www.apple.com/jp/icloud/)
+- Google Play · [商店地區](https://support.google.com/googleplay/answer/7431675?hl=zh-Hans) · [管理訂閱](https://support.google.com/googleplay/answer/7018481?hl=zh-Hans)
+- 康奈爾大學 Sid Banerjee · [定價與市場設計課程講義，顧客分群與價格歧視](https://sidbanerjee.orie.cornell.edu/docs/ORIE4154/files/Lecture2.pdf#page=15)
+- Visa · [刷卡交易如何完成](https://www.visa.com/en-us/personal/cards/how-do-credit-cards-work) · [穩定幣關聯卡](https://www.visa.com/en-us/thought-leadership/innovation/stablecoin-linked-cards-monetize-money-movement) · [動態貨幣轉換](https://www.visa.com/en-us/personal/travel/dynamic-currency-conversion) · [境外交易費](https://www.visa.com/en-us/personal/cards/what-is-a-foreign-transaction-fee)
+- Stripe · [交易授權和結算](https://stripe.com/resources/more/credit-card-payment-authorization-and-transaction-settlement-process) · [預授權如何影響可用額度](https://stripe.com/resources/more/authorization-holds-explained)
+- Apple 支持 · [Apple Pay 退款與卡號](https://support.apple.com/zh-cn/118270) · 美國運通 · [外幣退款條款示例，第 11 條](https://www.americanexpress.com/content/dam/amex/au/staticassets/corporate/forms/Card-Member-Terms-Conditions-Limited-Liability_0626.pdf)
+- EMVCo · [3D Secure 驗證](https://www.emvco.com/dynamic/emv-3-d-secure-whitepaper-v2/challenge-flow/business-overview/) · [定期扣款](https://www.emvco.com/dynamic/emv-3-d-secure-whitepaper-v2/recurring-and-installment-transactions/technical-features/)

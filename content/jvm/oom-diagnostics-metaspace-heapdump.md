@@ -1,6 +1,6 @@
 ---
-title: JVM OOM 排查：Metaspace 泄漏定位与 K8s 环境 HeapDump 采集
-description: 在 Kubernetes 部署的 Java 服务上完成 OOM 取证与根因定位，覆盖 Metaspace 泄漏和堆内存 dump 采集 SOP
+title: JVM OOM 排查：Metaspace 洩漏定位與 K8s 環境 HeapDump 採集
+description: 在 Kubernetes 部署的 Java 服務上完成 OOM 取證與根因定位，覆蓋 Metaspace 洩漏和堆內存 dump 採集 SOP
 date: 2026-07-15
 updated: 2026-07-15
 topic: engineering
@@ -11,54 +11,54 @@ status: evergreen
 draft: false
 ---
 
-> 整理自 2025-07 至 2025-10 的生产排障笔记。
+> 整理自 2025-07 至 2025-10 的生產排障筆記。
 
-## 问题
+## 問題
 
-K8s 上的 Java 服务出现两类内存问题：
+K8s 上的 Java 服務出現兩類內存問題：
 
-1. `OutOfMemoryError: Metaspace`，调大参数只能止血，需要定位谁在泄漏类；
-2. 堆 OOM 后容器被重启，现场丢失，需要保证 dump 文件能落盘并被取走。
+1. `OutOfMemoryError: Metaspace`，調大參數只能止血，需要定位誰在洩漏類；
+2. 堆 OOM 後容器被重啟，現場丟失，需要保證 dump 文件能落盤並被取走。
 
-前置知识：JVM 内存分区（堆 / Metaspace）、K8s Volume 基本概念。
+前置知識：JVM 內存分區（堆 / Metaspace）、K8s Volume 基本概念。
 
-## 核心结论
+## 核心結論
 
-- **Metaspace OOM 的根因几乎都是 ClassLoader 泄漏**（动态生成类、热加载、反射代理未释放）；调大 `MaxMetaspaceSize` 只是应急。
-- **K8s 上 HeapDump 三要素**：OOM 时自动 dump 的 JVM 参数 + **可写挂载**（emptyDir/PVC）+ 告警联动"收集→下载→分析"的流程。
-- 排查入口命令：`jps -lv` 看进程与启动参数，`jcmd` 系列看类加载统计。
+- **Metaspace OOM 的根因幾乎都是 ClassLoader 洩漏**（動態生成類、熱加載、反射代理未釋放）；調大 `MaxMetaspaceSize` 只是應急。
+- **K8s 上 HeapDump 三要素**：OOM 時自動 dump 的 JVM 參數 + **可寫掛載**（emptyDir/PVC）+ 告警聯動"收集→下載→分析"的流程。
+- 排查入口命令：`jps -lv` 看進程與啟動參數，`jcmd` 系列看類加載統計。
 
 ## 原理
 
-### Metaspace 为什么会泄漏
+### Metaspace 為什麼會洩漏
 
-Metaspace 存放类元数据，随 ClassLoader 生命周期释放。只要 ClassLoader 被引用链持有（缓存、静态字段、线程上下文），它加载的所有类的元数据都无法回收。高发场景：
+Metaspace 存放類元數據，隨 ClassLoader 生命週期釋放。只要 ClassLoader 被引用鏈持有（緩存、靜態字段、線程上下文），它加載的所有類的元數據都無法回收。高發場景：
 
-- 框架**动态生成类**（CGLIB 代理、Groovy 脚本、表达式引擎）且无缓存上限；
-- **热部署/热加载**反复创建新 ClassLoader，旧的未释放；
-- 反射/代理对象缓存 key 里握着 ClassLoader 引用。
+- 框架**動態生成類**（CGLIB 代理、Groovy 腳本、表達式引擎）且無緩存上限；
+- **熱部署/熱加載**反覆創建新 ClassLoader，舊的未釋放；
+- 反射/代理對象緩存 key 裡握著 ClassLoader 引用。
 
-### 为什么 dump 路径必须是挂载卷
+### 為什麼 dump 路徑必須是掛載卷
 
-容器文件系统随 Pod 重启销毁；OOM 恰恰常触发重启。dump 写到 `emptyDir`（Pod 内共享、重启容器可保留）或 PVC（持久化）才能在事后取到。
+容器文件系統隨 Pod 重啟銷燬；OOM 恰恰常觸發重啟。dump 寫到 `emptyDir`（Pod 內共享、重啟容器可保留）或 PVC（持久化）才能在事後取到。
 
-## 实践与验证
+## 實踐與驗證
 
-### K8s HeapDump 配置范式
+### K8s HeapDump 配置範式
 
-JVM 参数：
+JVM 參數：
 
 ```bash
 -XX:+HeapDumpOnOutOfMemoryError \
 -XX:HeapDumpPath=/heapdumps
 ```
 
-Pod 挂载：
+Pod 掛載：
 
 ```yaml
 volumes:
   - name: heapdump
-    emptyDir: {}          # 需要跨 Pod 持久化则用 PVC
+    emptyDir: {}          # 需要跨 Pod 持久化則用 PVC
 containers:
   - name: app
     volumeMounts:
@@ -66,43 +66,43 @@ containers:
         mountPath: /heapdumps
 ```
 
-检查项：目录**可写**、**容量足够**（dump 大小≈堆大小）、OOM 告警里附带 dump 采集链路。
+檢查項：目錄**可寫**、**容量足夠**（dump 大小≈堆大小）、OOM 告警裡附帶 dump 採集鏈路。
 
-### Metaspace 排查路径
+### Metaspace 排查路徑
 
-1. **止血**（争取排查时间，不是修复）：
+1. **止血**（爭取排查時間，不是修復）：
 
    ```bash
    -XX:MetaspaceSize=256m -XX:MaxMetaspaceSize=512m
    ```
 
-2. **定位泄漏的 ClassLoader**：
+2. **定位洩漏的 ClassLoader**：
 
    ```bash
-   jcmd <pid> VM.classloader_stats     # 各 ClassLoader 加载类数与占用
-   jmap -clstats <pid>                 # ClassLoader 统计（旧版 JDK）
-   jcmd <pid> GC.class_histogram       # 类实例直方图，找异常增长的类
+   jcmd <pid> VM.classloader_stats     # 各 ClassLoader 加載類數與佔用
+   jmap -clstats <pid>                 # ClassLoader 統計（舊版 JDK）
+   jcmd <pid> GC.class_histogram       # 類實例直方圖，找異常增長的類
    ```
 
-   关注：数量持续增长的 ClassLoader、名字带 `$$`/`Proxy`/`GeneratedClass` 的动态类。
+   關注：數量持續增長的 ClassLoader、名字帶 `$$`/`Proxy`/`GeneratedClass` 的動態類。
 
-3. **修复**：给动态类生成加缓存上限；热加载场景确认旧 ClassLoader 无引用残留；升级已知泄漏的依赖。
+3. **修復**：給動態類生成加緩存上限；熱加載場景確認舊 ClassLoader 無引用殘留；升級已知洩漏的依賴。
 
-### 日常监控入口
+### 日常監控入口
 
 ```bash
-jps -lv          # 列出 Java 进程 + 启动参数（确认 dump 参数已生效）
+jps -lv          # 列出 Java 進程 + 啟動參數（確認 dump 參數已生效）
 ```
 
-结合容器指标（CPU、内存工作集、重启次数）判断短板；OOM 重启次数上升是最早的信号。
+結合容器指標（CPU、內存工作集、重啟次數）判斷短板；OOM 重啟次數上升是最早的信號。
 
-## 适用边界
+## 適用邊界
 
-- 命令以 **JDK 11+ 的 `jcmd`** 为主；`jmap -clstats` 在新版 JDK 中已被 `jcmd VM.classloader_stats` 取代。
-- `emptyDir` 在 **Pod 被驱逐/删除时同样丢失**，重要现场用 PVC。
-- 止血参数的数值（256m/512m）是经验值，应按实际类加载规模调整。
+- 命令以 **JDK 11+ 的 `jcmd`** 為主；`jmap -clstats` 在新版 JDK 中已被 `jcmd VM.classloader_stats` 取代。
+- `emptyDir` 在 **Pod 被驅逐/刪除時同樣丟失**，重要現場用 PVC。
+- 止血參數的數值（256m/512m）是經驗值，應按實際類加載規模調整。
 
-## 参考资料
+## 參考資料
 
-- JVM 排障工具 `jcmd` 文档：https://docs.oracle.com/en/java/javase/21/docs/specs/man/jcmd.html
+- JVM 排障工具 `jcmd` 文檔：https://docs.oracle.com/en/java/javase/21/docs/specs/man/jcmd.html
 - Kubernetes Volumes：https://kubernetes.io/docs/concepts/storage/volumes/

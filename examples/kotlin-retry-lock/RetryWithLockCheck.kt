@@ -10,7 +10,7 @@ private inline fun <reified T : Throwable> expectFailure(block: () -> Unit) {
 }
 
 fun main() {
-    // 旧分支返回 false 后正常结束，不会自动重试。
+    // 舊分支返回 false 後正常結束，不會自動重試。
     var oldAttempts = 0
     lockRetry().execute<Unit, Exception> {
         oldAttempts++
@@ -57,6 +57,6 @@ fun main() {
         }
     }
     check(attempts == 1 && releases == 0 && Thread.currentThread().isInterrupted)
-    Thread.interrupted() // 清理本检查设置的线程标记。
+    Thread.interrupted() // 清理本檢查設置的線程標記。
     println("PASS: normal-return, retry-success, exhausted, business-failure, interruption")
 }
